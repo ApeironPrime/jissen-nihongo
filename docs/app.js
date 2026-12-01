@@ -13,6 +13,7 @@
   const DEFAULT_STATE = {
     theme: "light",
     showFurigana: true,
+    showSakura: true,
     activeCa: 1,
     timers: {
       1: 60 * 60,
@@ -76,6 +77,125 @@
   let reflexTrapWarnings = [];
   let reflexMissingHint = "";
 
+  // Anime Companion & Combo State
+  let comboCount = 0;
+  let senpaiQuoteIdx = 0;
+  let senpaiCurrentLine = null;
+
+  const SENPAI_LINES = {
+    ca1: [
+      {
+        jpHtml:
+          "<ruby>今日<rt>きょう</rt></ruby>の<ruby>単語<rt>たんご</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めよう！<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>をゼロから<ruby>固<rt>かた</rt></ruby>めようね。",
+        jpPlain: "きょうのたんごから始めよう！かんじのよみかたをゼロからかためようね。",
+        vi: "Bắt đầu với từ vựng hôm nay nhé! Mình cùng khóa chặt cách đọc Kanji chuẩn từ gốc.",
+      },
+    ],
+    ca2: [
+      {
+        jpHtml:
+          "<ruby>動詞<rt>どうし</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>文<rt>ぶん</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>だよ！<ruby>骨格<rt>こっかく</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えれば<ruby>会話<rt>かいわ</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>楽<rt>らく</rt></ruby>になる！",
+        jpPlain: "どうしはかならずぶんのさいごだよ！こっかくをおぼえればかいわがいっきにらくになる！",
+        vi: "Động từ luôn chốt cuối câu nha! Nắm chắc khung xương là Kaiwa mượt lên ngay.",
+      },
+    ],
+    ca3: [
+      {
+        jpHtml:
+          "<ruby>耳<rt>みみ</rt></ruby>を<ruby>澄<rt>す</rt></ruby>ませて！キーワード<ruby>頼<rt>だ</rt></ruby>みを<ruby>卒業<rt>そつぎょう</rt></ruby>して、文<ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>聴<rt>き</rt></ruby>き<ruby>取<rt>と</rt></ruby>ろう。",
+        jpPlain: "みみをすませて！キーワードだのみをそつぎょうして、ぶんぜんたいをききとろう。",
+        vi: "Lắng tai nghe thật kỹ nhé! Tạm biệt kiểu đoán keyword, mình cùng nghe trọn cả câu.",
+      },
+    ],
+    ca4: [
+      {
+        jpHtml:
+          "3<ruby>秒<rt>びょう</rt></ruby><ruby>以内<rt>いない</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してみよう！IT<ruby>面接<rt>めんせつ</rt></ruby>まであと<ruby>半年<rt>はんとし</rt></ruby>、いけるよ！",
+        jpPlain: "さんびょういないにこえにだしてみよう！あいてぃーめんせつまであとはんとし、いけるよ！",
+        vi: "Bật thành tiếng trong dưới 3 giây nào! Còn 6 tháng tới vòng phỏng vấn IT Nhật, làm được mà!",
+      },
+    ],
+    correct: [
+      {
+        jpHtml: "いいね！その<ruby>調子<rt>ちょうし</rt></ruby>！めっちゃ正確だよ。",
+        jpPlain: "いいね！そのちょうし！めっちゃせいかくだよ。",
+        vi: "Chuẩn luôn! Giữ vững phong độ này nhé.",
+      },
+      {
+        jpHtml: "ナイス！<ruby>頭<rt>あたま</rt></ruby>にしっかり<ruby>入<rt>はい</rt></ruby>ってるね。",
+        jpPlain: "ナイス！あたまにしっかりはいってるね。",
+        vi: "Quá đỉnh! Kiến thức đã vào đầu rất chắc rồi.",
+      },
+      {
+        jpHtml: "すごい！プロっぽい<ruby>反応<rt>はんのう</rt></ruby><ruby>速度<rt>そくど</rt></ruby>だね！",
+        jpPlain: "すごい！プロっぽいはんのうそくどだね！",
+        vi: "Tuyệt vời! Tốc độ phản xạ đúng chuẩn dân chuyên luôn!",
+      },
+    ],
+    combo: [
+      {
+        jpHtml:
+          "<ruby>連続<rt>れんぞく</rt></ruby>コンボ<ruby>発動<rt>はつどう</rt></ruby>！<ruby>今日<rt>きょう</rt></ruby>のキミ、<ruby>最強<rt>さいきょう</rt></ruby>じゃない？",
+        jpPlain: "れんぞくコンボはつどう！きょうのキミ、さいきょうじゃない？",
+        vi: "Chuỗi COMBO bùng nổ! Hôm nay bạn đỉnh thực sự luôn đó!",
+      },
+      {
+        jpHtml:
+          "止まらないね！その<ruby>集中力<rt>しゅうちゅうりょく</rt></ruby>ならN3もIT<ruby>内定<rt>ないてい</rt></ruby>も<ruby>確実<rt>かくじつ</rt></ruby>だよ！",
+        jpPlain: "とまらないね！そのしゅうちゅうりょくなら、エヌさんも、あいてぃーないていもかくじつだよ！",
+        vi: "Không gì cản nổi! Tập trung thế này thì đỗ N3 tự lực lẫn offer IT Nhật đều nắm chắc!",
+      },
+      {
+        jpHtml:
+          "完璧すぎる…！もう<ruby>東京<rt>とうきょう</rt></ruby>のオフィスが<ruby>見<rt>み</rt></ruby>えてきたね！",
+        jpPlain: "かんぺきすぎる！もうとうきょうのオフィスがみえてきたね！",
+        vi: "Quá hoàn hảo! Văn phòng IT ở Tokyo đang ở ngay trước mắt rồi!",
+      },
+    ],
+    wrong: [
+      {
+        jpHtml:
+          "ドンマイ！ここで<ruby>間違<rt>まちが</rt></ruby>えたから、<ruby>本番<rt>ほんばん</rt></ruby>では<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れないよ。",
+        jpPlain: "ドンマイ！ここでまちがえたから、ほんばんではぜったいにわすれないよ。",
+        vi: "Không sao hết! Sai ở đây để tới hôm thi thật 04/07 không bao giờ dính lại nữa.",
+      },
+      {
+        jpHtml:
+          "もう<ruby>一回<rt>いっかい</rt></ruby>ゆっくり<ruby>音<rt>おと</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう！<ruby>焦<rt>あせ</rt></ruby>らなくていいよ。",
+        jpPlain: "もういっかいゆっくりおとをかくにんしよう！あせらなくていいよ。",
+        vi: "Mình nghe lại âm và kiểm tra chậm một nhịp nhé, không cần vội đâu!",
+      },
+    ],
+    complete: [
+      {
+        jpHtml:
+          "100%<ruby>達成<rt>たっせい</rt></ruby>おめでとう！<ruby>今日<rt>きょう</rt></ruby>の4<ruby>時間<rt>じかん</rt></ruby>、本当にお<ruby>疲<rt>つか</rt></ruby>れさま！",
+        jpPlain: "100パーセントたっせいおめでとう！きょうのよじかん、ほんとうにおつかれさま！",
+        vi: "Chúc mừng cán mốc 100%! Hôm nay bạn đã chiến trọn vẹn 4 giờ rồi!",
+      },
+    ],
+    poke: [
+      {
+        jpHtml:
+          "「14/12」からの<ruby>本気<rt>ほんき</rt></ruby>モード、<ruby>全力<rt>ぜんりょく</rt></ruby>で<ruby>応援<rt>おうえん</rt></ruby>してるよ！",
+        jpPlain: "じゅうよっかからのほんきモード、ぜんりょくでおうえんしてるよ！",
+        vi: "Chế độ tryhard từ 14/12, Aoi-senpai luôn cổ vũ bạn hết mình!",
+      },
+      {
+        jpHtml:
+          "7<ruby>月<rt>がつ</rt></ruby>4<ruby>日<rt>か</rt></ruby>のN3、<ruby>今度<rt>こんど</rt></ruby>こそ<ruby>自力<rt>じりき</rt></ruby>で<ruby>合格<rt>ごうかく</rt></ruby>しよう！",
+        jpPlain: "しちがつよっかのエヌさん、こんどこそじりきでごうかくしよう！",
+        vi: "Kỳ JLPT N3 ngày 04/07/2027, lần này nhất định tự lực đỗ rực rỡ!",
+      },
+      {
+        jpHtml:
+          "エンジニア×<ruby>日本語<rt>にほんご</rt></ruby>は<ruby>最強<rt>さいきょう</rt></ruby>の<ruby>武器<rt>ぶき</rt></ruby>だよ。<ruby>一歩<rt>いっぽ</rt></ruby>ずつ<ruby>進<rt>すす</rt></ruby>もう！",
+        jpPlain: "エンジニアかけるにほんごは、さいきょうのぶきだよ。いっぽずつすすもう！",
+        vi: "Kỹ sư IT + tiếng Nhật thực chiến là vũ khí tối thượng. Tiến từng bước vững chắc nhé!",
+      },
+    ],
+  };
+
   const audioPlayers = new Map();
   let activeAudioEl = null;
   const recordingBlobs = {};
@@ -137,11 +257,12 @@
         return {
           theme: normalizeTheme(parsed.theme),
           showFurigana: typeof parsed.showFurigana === "boolean" ? parsed.showFurigana : true,
+          showSakura: typeof parsed.showSakura === "boolean" ? parsed.showSakura : true,
           lastActiveDay: Number(parsed.lastActiveDay) || 1,
         };
       }
     } catch (_) {}
-    return { theme: "light", showFurigana: true, lastActiveDay: 1 };
+    return { theme: "light", showFurigana: true, showSakura: true, lastActiveDay: 1 };
   }
 
   function hydrateSummariesFromLocal(days) {
@@ -202,6 +323,7 @@
     if (prefs) {
       if (prefs.theme) state.theme = normalizeTheme(prefs.theme);
       if (typeof prefs.showFurigana === "boolean") state.showFurigana = prefs.showFurigana;
+      if (typeof prefs.showSakura === "boolean") state.showSakura = prefs.showSakura;
     }
     if (hasBackendApi) {
       try {
@@ -245,6 +367,7 @@
         JSON.stringify({
           theme: state.theme,
           showFurigana: state.showFurigana,
+          showSakura: state.showSakura,
           lastActiveDay: currentDayNum,
         })
       );
@@ -338,6 +461,105 @@
       btn.classList.toggle("is-off", !state.showFurigana);
       label.textContent = state.showFurigana ? "Furigana" : "Ẩn Furi";
     }
+  }
+
+  function initSakuraLayer() {
+    const layer = document.getElementById("sakura-layer");
+    if (!layer || layer.children.length > 0) return;
+    const specs = [
+      { left: 6, size: 11, dur: 14, delay: -2 },
+      { left: 15, size: 14, dur: 18, delay: -9 },
+      { left: 24, size: 10, dur: 13, delay: -5 },
+      { left: 33, size: 13, dur: 16, delay: -12 },
+      { left: 44, size: 9, dur: 12, delay: -3 },
+      { left: 53, size: 15, dur: 19, delay: -8 },
+      { left: 62, size: 11, dur: 15, delay: -14 },
+      { left: 71, size: 13, dur: 17, delay: -6 },
+      { left: 80, size: 10, dur: 13, delay: -10 },
+      { left: 88, size: 14, dur: 16, delay: -4 },
+      { left: 95, size: 11, dur: 14, delay: -11 },
+      { left: 39, size: 12, dur: 18, delay: -7 },
+    ];
+    layer.innerHTML = specs
+      .map(
+        (s) =>
+          `<span class="sakura-petal" style="left:${s.left}%;width:${s.size}px;height:${Math.round(
+            s.size * 0.72
+          )}px;animation-duration:${s.dur}s;animation-delay:${s.delay}s"></span>`
+      )
+      .join("");
+  }
+
+  function applySakura() {
+    const on = state.showSakura !== false;
+    document.body.classList.toggle("hide-sakura", !on);
+    const btn = document.getElementById("sakura-toggle-btn");
+    if (btn) btn.classList.toggle("is-sakura-on", on);
+  }
+
+  function computeAnimeRank(pct) {
+    if (pct >= 100) return { code: "RANK S", titleJp: "伝説の先輩" };
+    if (pct >= 75) return { code: "RANK A", titleJp: "エース候補" };
+    if (pct >= 45) return { code: "RANK B", titleJp: "実戦者" };
+    if (pct >= 15) return { code: "RANK C", titleJp: "努力の後輩" };
+    return { code: "RANK D", titleJp: "見習い生" };
+  }
+
+  function setSenpaiKind(kind) {
+    const pool = SENPAI_LINES[kind] || SENPAI_LINES.ca1;
+    senpaiQuoteIdx = (senpaiQuoteIdx + 1) % pool.length;
+    senpaiCurrentLine = pool[senpaiQuoteIdx];
+  }
+
+  function recordAttemptResult(isOk) {
+    if (isOk) {
+      comboCount += 1;
+      const comp = DATA ? computeCompletion() : { pct: 0 };
+      if (comp.pct >= 100) setSenpaiKind("complete");
+      else if (comboCount >= 3) setSenpaiKind("combo");
+      else setSenpaiKind("correct");
+    } else {
+      comboCount = 0;
+      setSenpaiKind("wrong");
+    }
+  }
+
+  function renderSenpaiWidgetHtml(compact = false) {
+    const comp = DATA ? computeCompletion() : { pct: 0, done: 0, total: 138 };
+    const rank = computeAnimeRank(comp.pct);
+    if (!senpaiCurrentLine) {
+      setSenpaiKind(`ca${state.activeCa || 1}`);
+    }
+    const line = senpaiCurrentLine || SENPAI_LINES.ca1[0];
+    return `
+      <div class="senpai-card ${compact ? "is-compact" : ""}" id="senpai-card">
+        <div class="senpai-row">
+          <div class="senpai-avatar-wrap">
+            <img
+              class="senpai-avatar js-senpai-poke"
+              src="./assets/senpai_mentor.webp"
+              alt="Aoi-senpai"
+              title="Bấm để Aoi-senpai tiếp thêm động lực (Illustration: Kasuga, CC BY-SA 3.0)"
+            />
+          </div>
+          <div class="senpai-body">
+            <div class="senpai-top">
+              <div class="senpai-badges">
+                <span class="senpai-name">葵先輩 · AOI</span>
+                <span class="senpai-rank jp">${rank.code} · ${rank.titleJp}</span>
+                <span class="combo-pill ${comboCount >= 2 ? "is-hot" : ""}" id="senpai-combo-pill">COMBO ×${comboCount}</span>
+              </div>
+              <button class="senpai-speak-btn js-senpai-speak" type="button" title="Nghe Aoi-senpai nói tiếng Nhật">🔊 Nghe</button>
+            </div>
+            <div class="senpai-jp jp">${line.jpHtml}</div>
+            <div class="senpai-vi">${escapeHtml(line.vi)}</div>
+          </div>
+        </div>
+        <div class="senpai-exp-track" title="Tiến độ Ngày ${String(currentDayNum).padStart(2, "0")}: ${comp.done}/${comp.total} (${comp.pct}%)">
+          <div class="senpai-exp-fill" style="width:${comp.pct}%"></div>
+        </div>
+      </div>
+    `;
   }
 
   function formatMMSS(sec) {
@@ -620,9 +842,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca2">
-        <div class="pane-main">
+        <div class="pane-main" data-watermark="語彙">
           <div class="pane-header">
             <div>
+              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 語彙覚醒 · VOCAB</div>
               <p class="eyebrow">${v.eyebrow}</p>
               <h1 class="pane-title">${v.title}</h1>
               <p class="pane-subtitle">${v.subtitle}</p>
@@ -788,6 +1011,7 @@
         </div>
 
         <aside class="pane-side">
+          ${renderSenpaiWidgetHtml(false)}
           <div class="panel">
             <div class="quiz-mode-tabs">
               <button class="quiz-mode-btn ${quizMode === "meaning" ? "is-active" : ""} js-quiz-mode" data-mode="meaning" type="button">
@@ -982,6 +1206,7 @@
       } else {
         state.vocab.studiedIds.push(card.id);
         speakJapanese(card.reading);
+        recordAttemptResult(true);
         const nextUnstudied = groupCards.find(
           (c) => c.id !== card.id && !state.vocab.studiedIds.includes(c.id)
         );
@@ -1034,6 +1259,7 @@
       } else {
         meaningQueue.push(currentMeaning.id);
       }
+      recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
@@ -1093,6 +1319,7 @@
       } else {
         readingQueue.push(currentReading.id);
       }
+      recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
@@ -1138,9 +1365,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca1">
-        <div class="pane-main">
+        <div class="pane-main" data-watermark="文法">
           <div class="pane-header">
             <div>
+              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 文法構造 · GRAMMAR</div>
               <p class="eyebrow">${g.eyebrow}</p>
               <h1 class="pane-title">${g.title}</h1>
               <p class="pane-subtitle">${g.subtitle}</p>
@@ -1321,6 +1549,7 @@
         </div>
 
         <aside class="pane-side">
+          ${renderSenpaiWidgetHtml(false)}
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">Luyện Phản Xạ 36 Câu (Không Trắc Nghiệm)</h2>
@@ -1431,6 +1660,7 @@
       } else {
         grammarQueue.push(currentDrill.id);
       }
+      recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
@@ -1515,6 +1745,8 @@
             <span class="tag ${masteredSet.size === c.tracks.length ? "tag-ok" : "tag-solid"} mono">${masteredSet.size}/${c.tracks.length}</span>
           </div>
 
+          ${renderSenpaiWidgetHtml(true)}
+
           <div class="rail-list">
             ${c.tracks
               .map((item, idx) => {
@@ -1539,9 +1771,10 @@
           </div>
         </aside>
 
-        <div class="pane-main">
+        <div class="pane-main" data-watermark="聴解">
           <div class="pane-header">
             <div>
+              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 聴解実戦 · LISTENING</div>
               <p class="eyebrow">${tr.group}</p>
               <h1 class="pane-title">${activeIdx + 1}/${c.tracks.length} · ${tr.title}</h1>
               <p class="pane-subtitle">${tr.context}</p>
@@ -1692,6 +1925,7 @@
         const cIdx = Number(btn.dataset.choiceIdx);
         const ok = !!tr.blindChoices[cIdx].correct;
         state.listening.blindAnswered[trackId] = { selected: cIdx, correct: ok };
+        recordAttemptResult(ok);
         persistState();
         renderCurrentCa();
       });
@@ -1725,6 +1959,7 @@
           (state.listening.dictationAttempts[tr.id] || 0) + 1;
         listeningDictFeedback = "wrong";
       }
+      recordAttemptResult(ok);
       persistState();
       renderCurrentCa();
     });
@@ -1847,9 +2082,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca4">
-        <div class="pane-main">
+        <div class="pane-main" data-watermark="実戦">
           <div class="pane-header">
             <div>
+              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 反射神経 · REFLEX</div>
               <p class="eyebrow">${c.eyebrow}</p>
               <h1 class="pane-title">${c.title}</h1>
               <p class="pane-subtitle">${c.subtitle}</p>
@@ -1922,6 +2158,7 @@
         </div>
 
         <aside class="pane-side">
+          ${renderSenpaiWidgetHtml(false)}
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">Danh Sách ${total} Câu Phản Xạ</h2>
@@ -2000,6 +2237,7 @@
 
       reflexCanPass = reflexTrapWarnings.length === 0 && missingGroups.length === 0;
       reflexRevealed = true;
+      recordAttemptResult(reflexCanPass);
       renderCurrentCa();
       speakJapanese(current.modelPlain);
     });
@@ -2025,6 +2263,7 @@
       reflexCanPass = false;
       reflexTrapWarnings = [];
       reflexMissingHint = "";
+      recordAttemptResult(true);
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
@@ -2077,6 +2316,19 @@
     container.querySelectorAll(".js-goto-ca").forEach((btn) => {
       btn.addEventListener("click", () => switchCa(Number(btn.dataset.ca)));
     });
+
+    container.querySelector(".js-senpai-speak")?.addEventListener("click", () => {
+      if (senpaiCurrentLine?.jpPlain) speakJapanese(senpaiCurrentLine.jpPlain, 1.0);
+    });
+
+    container.querySelector(".js-senpai-poke")?.addEventListener("click", () => {
+      setSenpaiKind("poke");
+      const jpEl = container.querySelector(".senpai-jp");
+      const viEl = container.querySelector(".senpai-vi");
+      if (jpEl && senpaiCurrentLine) jpEl.innerHTML = senpaiCurrentLine.jpHtml;
+      if (viEl && senpaiCurrentLine) viEl.textContent = senpaiCurrentLine.vi;
+      if (senpaiCurrentLine?.jpPlain) speakJapanese(senpaiCurrentLine.jpPlain, 1.0);
+    });
   }
 
   function switchCa(caNum) {
@@ -2091,6 +2343,7 @@
     reflexCanPass = false;
     reflexTrapWarnings = [];
     reflexMissingHint = "";
+    setSenpaiKind(`ca${caNum}`);
     persistState();
     updateHeaderProgress();
     renderTimer();
@@ -2199,6 +2452,12 @@
       persistState();
     });
 
+    document.getElementById("sakura-toggle-btn")?.addEventListener("click", () => {
+      state.showSakura = !state.showSakura;
+      applySakura();
+      persistState();
+    });
+
     document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
       state.theme = state.theme === "light" ? "dark" : "light";
       applyTheme();
@@ -2288,6 +2547,7 @@
         rebuildQueues();
         applyTheme();
         applyFurigana();
+        applySakura();
         updateHeaderProgress();
         renderTimer();
         renderCurrentCa();
@@ -2325,6 +2585,9 @@
     rebuildQueues();
     applyTheme();
     applyFurigana();
+    initSakuraLayer();
+    applySakura();
+    setSenpaiKind(`ca${state.activeCa || 1}`);
     updateDayLabel();
     renderRoadmapModal();
     bindGlobalControls();
