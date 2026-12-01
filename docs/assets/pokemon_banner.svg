@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="pkSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="38%" stop-color="#38BDF8" />
+      <stop offset="76%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#FEF3C7" />
+    </linearGradient>
+    <radialGradient id="pkSun" cx="85%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="30%" stop-color="#FEF08A" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.40" />
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#15803D" stop-opacity="0.65" />
+    </linearGradient>
+  </defs>
+
+  <!-- Kanto Sky Backdrop -->
+  <rect width="1600" height="420" fill="url(#pkSky)" />
+  <rect width="1600" height="420" fill="url(#pkSun)" />
+
+  <!-- Billowing Clouds (Right Half) -->
+  <g fill="#FFFFFF" opacity="0.90">
+    <circle cx="960" cy="240" r="82" />
+    <circle cx="1055" cy="195" r="102" />
+    <circle cx="1165" cy="220" r="95" />
+    <circle cx="1445" cy="175" r="92" />
+    <circle cx="1540" cy="225" r="86" />
+    <rect x="880" y="235" width="720" height="120" />
+  </g>
+
+  <!-- Iconic Geometric PokéBall Crest (Right Focal Area) -->
+  <g transform="translate(1325, 205)" opacity="0.26">
+    <circle cx="0" cy="0" r="165" fill="#FFFFFF" stroke="#0F172A" stroke-width="10" />
+    <path d="M-165,0 A165,165 0 0,1 165,0 Z" fill="#DC2626" stroke="#0F172A" stroke-width="10" />
+    <rect x="-165" y="-12" width="330" height="24" fill="#0F172A" />
+    <circle cx="0" cy="0" r="48" fill="#FFFFFF" stroke="#0F172A" stroke-width="12" />
+    <circle cx="0" cy="0" r="22" fill="#FBBF24" />
+  </g>
+
+  <!-- Mt. Silver / Indigo Plateau Peaks -->
+  <path d="M740,420 L920,285 L1045,355 L1190,255 L1335,345 L1470,275 L1600,360 L1600,420 Z" fill="url(#hillBack)" />
+
+  <!-- Rolling Kanto Route Emerald Hills -->
+  <path d="M720,420 Q920,335 1130,375 T1600,350 L1600,420 Z" fill="url(#hillFront)" />
+
+  <!-- Flying Charizard Silhouette in Distant Sky -->
+  <g transform="translate(1075, 118) scale(0.95)" fill="#1E293B" opacity="0.24">
+    <path d="M0,12 C-18,-8 -42,-16 -56,-6 C-36,-2 -24,6 -12,18 C-2,24 14,22 24,14 C36,4 48,-10 62,-8 C44,-20 20,-14 6,6 C2,10 -2,10 0,12 Z" />
+    <path d="M-4,16 L-28,34 L-12,26 Z" />
+  </g>
+
+  <!-- Pikachu Sparkle & Bolt Accents -->
+  <g fill="#FBBF24" opacity="0.88">
+    <polygon points="940,68 946,84 962,90 946,96 940,112 934,96 918,90 934,84" />
+    <polygon points="1510,56 1515,69 1528,74 1515,79 1510,92 1505,79 1492,74 1505,69" />
+    <polygon points="1180,50 1170,72 1181,72 1173,92 1192,66 1181,66" />
+    <polygon points="1455,260 1460,271 1471,276 1460,281 1455,292 1450,281 1439,276 1450,271" opacity="0.75" />
+  </g>
+</svg>

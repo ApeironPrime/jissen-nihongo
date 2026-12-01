@@ -14,6 +14,7 @@
     theme: "light",
     showFurigana: true,
     showSakura: true,
+    starterPokemon: "electric",
     activeCa: 1,
     timers: {
       1: 60 * 60,
@@ -77,121 +78,162 @@
   let reflexTrapWarnings = [];
   let reflexMissingHint = "";
 
-  // Anime Companion & Combo State
+  // Pokémon Partner & Combo State
   let comboCount = 0;
   let senpaiQuoteIdx = 0;
   let senpaiCurrentLine = null;
+  let lastEvoStage = 1;
+
+  const POKEMON_STARTERS = {
+    electric: {
+      icon: "⚡",
+      title: "Hệ Điện · Pikachu",
+      stages: [
+        { minPct: 0, stage: 1, id: 25, jp: "ピカチュウ", en: "Pikachu", nextHint: "Tiến hóa ở 35%" },
+        { minPct: 35, stage: 2, id: 26, jp: "ライチュウ", en: "Raichu", nextHint: "Tiến hóa cuối ở 80%" },
+        { minPct: 80, stage: 3, id: 10094, jp: "サトシのピカチュウ", en: "Partner Pikachu", nextHint: "MAX · Cộng sự Huyền Thoại!" },
+      ],
+    },
+    fire: {
+      icon: "🔥",
+      title: "Hệ Lửa · Charmander",
+      stages: [
+        { minPct: 0, stage: 1, id: 4, jp: "ヒトカゲ", en: "Charmander", nextHint: "Tiến hóa ở 35%" },
+        { minPct: 35, stage: 2, id: 5, jp: "リザード", en: "Charmeleon", nextHint: "Tiến hóa cuối ở 80%" },
+        { minPct: 80, stage: 3, id: 6, jp: "リザードン", en: "Charizard", nextHint: "MAX · Vua Bầu Trời!" },
+      ],
+    },
+    water: {
+      icon: "💧",
+      title: "Hệ Nước · Froakie",
+      stages: [
+        { minPct: 0, stage: 1, id: 656, jp: "ケロマツ", en: "Froakie", nextHint: "Tiến hóa ở 35%" },
+        { minPct: 35, stage: 2, id: 657, jp: "ゲコガシラ", en: "Frogadier", nextHint: "Tiến hóa cuối ở 80%" },
+        { minPct: 80, stage: 3, id: 658, jp: "ゲッコウガ", en: "Greninja", nextHint: "MAX · Nhẫn Giả Thủy Tộc!" },
+      ],
+    },
+    grass: {
+      icon: "🌿",
+      title: "Hệ Cỏ · Bulbasaur",
+      stages: [
+        { minPct: 0, stage: 1, id: 1, jp: "フシギダネ", en: "Bulbasaur", nextHint: "Tiến hóa ở 35%" },
+        { minPct: 35, stage: 2, id: 2, jp: "フシギソウ", en: "Ivysaur", nextHint: "Tiến hóa cuối ở 80%" },
+        { minPct: 80, stage: 3, id: 3, jp: "フシギバナ", en: "Venusaur", nextHint: "MAX · Bá Chủ Rừng Xanh!" },
+      ],
+    },
+  };
 
   const SENPAI_LINES = {
     ca1: [
       {
         jpHtml:
-          "<ruby>今日<rt>きょう</rt></ruby>の<ruby>単語<rt>たんご</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めよう！<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>をゼロから<ruby>固<rt>かた</rt></ruby>めようね。",
-        jpPlain: "きょうのたんごから始めよう！かんじのよみかたをゼロからかためようね。",
-        vi: "Bắt đầu với từ vựng hôm nay nhé! Mình cùng khóa chặt cách đọc Kanji chuẩn từ gốc.",
+          "ロトム<ruby>図鑑<rt>ずかん</rt></ruby><ruby>起動<rt>きどう</rt></ruby>！<ruby>今日<rt>きょう</rt></ruby>の45<ruby>語<rt>ご</rt></ruby>をすべてゲットだぜ！",
+        jpPlain: "ロトムずかんきどう！きょうのよんじゅうごごをすべてゲットだぜ！",
+        vi: "Khởi động Rotom Pokédex! Hôm nay cùng thu phục trọn bộ 45 từ vựng nhé!",
       },
     ],
     ca2: [
       {
         jpHtml:
-          "<ruby>動詞<rt>どうし</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず<ruby>文<rt>ぶん</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>だよ！<ruby>骨格<rt>こっかく</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えれば<ruby>会話<rt>かいわ</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>楽<rt>らく</rt></ruby>になる！",
-        jpPlain: "どうしはかならずぶんのさいごだよ！こっかくをおぼえればかいわがいっきにらくになる！",
-        vi: "Động từ luôn chốt cuối câu nha! Nắm chắc khung xương là Kaiwa mượt lên ngay.",
+          "わざマシン<ruby>修行<rt>しゅぎょう</rt></ruby>スタート！<ruby>動詞<rt>どうし</rt></ruby>は<ruby>文<rt>ぶん</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>決<rt>き</rt></ruby>めるのが<ruby>鉄則<rt>てっそく</rt></ruby>だ！",
+        jpPlain: "わざマシンしゅぎょうスタート！どうしはぶんのさいごにきめるのがてっそくだ！",
+        vi: "Bắt đầu luyện Chiêu Thức (TM)! Thiết luật bất di bất dịch: động từ chốt cuối câu!",
       },
     ],
     ca3: [
       {
         jpHtml:
-          "<ruby>耳<rt>みみ</rt></ruby>を<ruby>澄<rt>す</rt></ruby>ませて！キーワード<ruby>頼<rt>だ</rt></ruby>みを<ruby>卒業<rt>そつぎょう</rt></ruby>して、文<ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>聴<rt>き</rt></ruby>き<ruby>取<rt>と</rt></ruby>ろう。",
-        jpPlain: "みみをすませて！キーワードだのみをそつぎょうして、ぶんぜんたいをききとろう。",
-        vi: "Lắng tai nghe thật kỹ nhé! Tạm biệt kiểu đoán keyword, mình cùng nghe trọn cả câu.",
+          "ポケギア<ruby>受信中<rt>じゅしんちゅう</rt></ruby>！キーワード<ruby>頼<rt>だ</rt></ruby>みをやめて、<ruby>会話<rt>かいわ</rt></ruby>まるごと<ruby>聴<rt>き</rt></ruby>き<ruby>取<rt>と</rt></ruby>ろう！",
+        jpPlain: "ポケギアじゅしんちゅう！キーワードだのみをやめて、かいわまるごとききとろう！",
+        vi: "PokéGear đang thu sóng! Bỏ thói quen bắt keyword mò mẫm, nghe trọn cả câu nào!",
       },
     ],
     ca4: [
       {
         jpHtml:
-          "3<ruby>秒<rt>びょう</rt></ruby><ruby>以内<rt>いない</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してみよう！IT<ruby>面接<rt>めんせつ</rt></ruby>まであと<ruby>半年<rt>はんとし</rt></ruby>、いけるよ！",
-        jpPlain: "さんびょういないにこえにだしてみよう！あいてぃーめんせつまであとはんとし、いけるよ！",
-        vi: "Bật thành tiếng trong dưới 3 giây nào! Còn 6 tháng tới vòng phỏng vấn IT Nhật, làm được mà!",
+          "<ruby>四天王<rt>してんのう</rt></ruby>バトル！3<ruby>秒<rt>びょう</rt></ruby><ruby>以内<rt>いない</rt></ruby>の<ruby>電光石火<rt>でんこうせっか</rt></ruby>でIT<ruby>面接<rt>めんせつ</rt></ruby>も<ruby>突破<rt>とっぱ</rt></ruby>しよう！",
+        jpPlain: "してんのうバトル！さんびょういないのでんこうせっかで、あいてぃーめんせつもとっぱしよう！",
+        vi: "Thử thách Tứ Thiên Vương! Bật câu dưới 3 giây nhanh như Tốc Độ Ánh Sáng (Denkou Sekka)!",
       },
     ],
     correct: [
       {
-        jpHtml: "いいね！その<ruby>調子<rt>ちょうし</rt></ruby>！めっちゃ正確だよ。",
-        jpPlain: "いいね！そのちょうし！めっちゃせいかくだよ。",
-        vi: "Chuẩn luôn! Giữ vững phong độ này nhé.",
+        jpHtml: "こうかは ばつぐんだ！<ruby>見事<rt>みごと</rt></ruby>な<ruby>一撃<rt>いちげき</rt></ruby>！",
+        jpPlain: "こうかは ばつぐんだ！みごとのいちげき！",
+        vi: "Super Effective! Một đòn quá chuẩn xác!",
       },
       {
-        jpHtml: "ナイス！<ruby>頭<rt>あたま</rt></ruby>にしっかり<ruby>入<rt>はい</rt></ruby>ってるね。",
-        jpPlain: "ナイス！あたまにしっかりはいってるね。",
-        vi: "Quá đỉnh! Kiến thức đã vào đầu rất chắc rồi.",
+        jpHtml: "やったぜ！<ruby>単語<rt>たんご</rt></ruby>をゲットした！",
+        jpPlain: "やったぜ！たんごをゲットした！",
+        vi: "Gotcha! Đã thu phục thành công!",
       },
       {
-        jpHtml: "すごい！プロっぽい<ruby>反応<rt>はんのう</rt></ruby><ruby>速度<rt>そくど</rt></ruby>だね！",
-        jpPlain: "すごい！プロっぽいはんのうそくどだね！",
-        vi: "Tuyệt vời! Tốc độ phản xạ đúng chuẩn dân chuyên luôn!",
+        jpHtml: "ナイスファイト！経験値（EXP）がぐんぐん<ruby>上<rt>あ</rt></ruby>がっているぞ！",
+        jpPlain: "ナイスファイト！けいけんちがぐんぐんあがっているぞ！",
+        vi: "Quá hay! Thanh EXP đang tăng vọt từng giây!",
       },
     ],
     combo: [
       {
-        jpHtml:
-          "<ruby>連続<rt>れんぞく</rt></ruby>コンボ<ruby>発動<rt>はつどう</rt></ruby>！<ruby>今日<rt>きょう</rt></ruby>のキミ、<ruby>最強<rt>さいきょう</rt></ruby>じゃない？",
-        jpPlain: "れんぞくコンボはつどう！きょうのキミ、さいきょうじゃない？",
-        vi: "Chuỗi COMBO bùng nổ! Hôm nay bạn đỉnh thực sự luôn đó!",
+        jpHtml: "きゅうしょに あたった！<ruby>連続<rt>れんぞく</rt></ruby>コンボで<ruby>相手<rt>あいて</rt></ruby>を<ruby>圧倒<rt>あっとう</rt></ruby>だ！",
+        jpPlain: "きゅうしょに あたった！れんぞくコンボであいてを圧倒だ！",
+        vi: "Critical Hit! Chuỗi COMBO đang áp đảo hoàn toàn!",
       },
       {
         jpHtml:
-          "止まらないね！その<ruby>集中力<rt>しゅうちゅうりょく</rt></ruby>ならN3もIT<ruby>内定<rt>ないてい</rt></ruby>も<ruby>確実<rt>かくじつ</rt></ruby>だよ！",
-        jpPlain: "とまらないね！そのしゅうちゅうりょくなら、エヌさんも、あいてぃーないていもかくじつだよ！",
-        vi: "Không gì cản nổi! Tập trung thế này thì đỗ N3 tự lực lẫn offer IT Nhật đều nắm chắc!",
-      },
-      {
-        jpHtml:
-          "完璧すぎる…！もう<ruby>東京<rt>とうきょう</rt></ruby>のオフィスが<ruby>見<rt>み</rt></ruby>えてきたね！",
-        jpPlain: "かんぺきすぎる！もうとうきょうのオフィスがみえてきたね！",
-        vi: "Quá hoàn hảo! Văn phòng IT ở Tokyo đang ở ngay trước mắt rồi!",
+          "すごいスピードだ！この<ruby>調子<rt>ちょうし</rt></ruby>ならN3ジムバッジもIT<ruby>内定<rt>ないてい</rt></ruby>も<ruby>楽勝<rt>らくしょう</rt></ruby>！",
+        jpPlain: "すごいスピードだ！このちょうしならエヌさんジムバッジもあいてぃーないていもらくしょう！",
+        vi: "Tốc độ quá khủng! Phong độ này lấy Huy hiệu N3 lẫn offer IT Nhật quá nhẹ!",
       },
     ],
     wrong: [
       {
         jpHtml:
-          "ドンマイ！ここで<ruby>間違<rt>まちが</rt></ruby>えたから、<ruby>本番<rt>ほんばん</rt></ruby>では<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れないよ。",
-        jpPlain: "ドンマイ！ここでまちがえたから、ほんばんではぜったいにわすれないよ。",
-        vi: "Không sao hết! Sai ở đây để tới hôm thi thật 04/07 không bao giờ dính lại nữa.",
+          "モンスターボールから<ruby>出<rt>で</rt></ruby>てしまった！もう<ruby>一度<rt>いちど</rt></ruby>ねらおう！",
+        jpPlain: "モンスターボールからでてしまった！もういちどねらおう！",
+        vi: "Trượt khỏi PokéBall mất rồi! Canh chuẩn lại một nhịp rồi ném lại nhé!",
       },
       {
         jpHtml:
-          "もう<ruby>一回<rt>いっかい</rt></ruby>ゆっくり<ruby>音<rt>おと</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう！<ruby>焦<rt>あせ</rt></ruby>らなくていいよ。",
-        jpPlain: "もういっかいゆっくりおとをかくにんしよう！あせらなくていいよ。",
-        vi: "Mình nghe lại âm và kiểm tra chậm một nhịp nhé, không cần vội đâu!",
+          "こうかは いまひとつ…でも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>、<ruby>次<rt>つぎ</rt></ruby>で<ruby>必<rt>かなら</rt></ruby>ず<ruby>決<rt>き</rt></ruby>めるぞ！",
+        jpPlain: "こうかは いまひとつ、でもだいじょうぶ、つぎでかならずきめるぞ！",
+        vi: "Hiệu quả chưa cao lắm... Không sao, lượt sau chắc chắn hạ gục gọn!",
+      },
+    ],
+    evolved: [
+      {
+        jpHtml:
+          "おや…！？ <ruby>相棒<rt>あいぼう</rt></ruby>のようすが…！おめでとう、<ruby>進化<rt>しんか</rt></ruby>したぞ！！",
+        jpPlain: "おや？あいぼうのようすが！おめでとう、しんかしたぞ！",
+        vi: "Ồ...?! Cộng sự vừa TIẾN HÓA lên dạng mạnh hơn rồi kìa!!",
       },
     ],
     complete: [
       {
         jpHtml:
-          "100%<ruby>達成<rt>たっせい</rt></ruby>おめでとう！<ruby>今日<rt>きょう</rt></ruby>の4<ruby>時間<rt>じかん</rt></ruby>、本当にお<ruby>疲<rt>つか</rt></ruby>れさま！",
-        jpPlain: "100パーセントたっせいおめでとう！きょうのよじかん、ほんとうにおつかれさま！",
-        vi: "Chúc mừng cán mốc 100%! Hôm nay bạn đã chiến trọn vẹn 4 giờ rồi!",
+          "ポケモンリーグ<ruby>制覇<rt>せいは</rt></ruby>！<ruby>今日<rt>きょう</rt></ruby>のキミは<ruby>正真正銘<rt>しょうしんしょうめい</rt></ruby>のチャンピオンだ！",
+        jpPlain: "ポケモンリーグせいは！きょうのキミはしょうしんしょうめいのチャンピオンだ！",
+        vi: "Chinh phục Pokémon League 100%! Hôm nay bạn chính thức bước vào Đại Sảnh Danh Vọng!",
       },
     ],
     poke: [
       {
         jpHtml:
-          "「14/12」からの<ruby>本気<rt>ほんき</rt></ruby>モード、<ruby>全力<rt>ぜんりょく</rt></ruby>で<ruby>応援<rt>おうえん</rt></ruby>してるよ！",
-        jpPlain: "じゅうよっかからのほんきモード、ぜんりょくでおうえんしてるよ！",
-        vi: "Chế độ tryhard từ 14/12, Aoi-senpai luôn cổ vũ bạn hết mình!",
+          "12<ruby>月<rt>がつ</rt></ruby>14<ruby>日<rt>か</rt></ruby>からの<ruby>旅立<rt>たびだ</rt></ruby>ち、<ruby>最強<rt>さいきょう</rt></ruby>の<ruby>相棒<rt>あいぼう</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>突<rt>つ</rt></ruby>き<ruby>進<rt>すす</rt></ruby>もう！",
+        jpPlain: "じゅうにがつじゅうよっかからのたびだち、さいきょうのあいぼうといっしょにつきすすもう！",
+        vi: "Hành trình từ 14/12, cùng cộng sự mạnh nhất tiến thẳng về phía trước nào!",
       },
       {
         jpHtml:
-          "7<ruby>月<rt>がつ</rt></ruby>4<ruby>日<rt>か</rt></ruby>のN3、<ruby>今度<rt>こんど</rt></ruby>こそ<ruby>自力<rt>じりき</rt></ruby>で<ruby>合格<rt>ごうかく</rt></ruby>しよう！",
-        jpPlain: "しちがつよっかのエヌさん、こんどこそじりきでごうかくしよう！",
-        vi: "Kỳ JLPT N3 ngày 04/07/2027, lần này nhất định tự lực đỗ rực rỡ!",
+          "7<ruby>月<rt>がつ</rt></ruby>4<ruby>日<rt>か</rt></ruby>のN3バッジ、この<ruby>手<rt>て</rt></ruby>で<ruby>掴<rt>つか</rt></ruby>み<ruby>取<rt>と</rt></ruby>るぜ！",
+        jpPlain: "しちがつよっかのエヌさんバッジ、このてでつかみとるぜ！",
+        vi: "Huy hiệu JLPT N3 ngày 04/07/2027, nhất định tự tay mình giành lấy!",
       },
       {
         jpHtml:
-          "エンジニア×<ruby>日本語<rt>にほんご</rt></ruby>は<ruby>最強<rt>さいきょう</rt></ruby>の<ruby>武器<rt>ぶき</rt></ruby>だよ。<ruby>一歩<rt>いっぽ</rt></ruby>ずつ<ruby>進<rt>すす</rt></ruby>もう！",
-        jpPlain: "エンジニアかけるにほんごは、さいきょうのぶきだよ。いっぽずつすすもう！",
-        vi: "Kỹ sư IT + tiếng Nhật thực chiến là vũ khí tối thượng. Tiến từng bước vững chắc nhé!",
+          "「100まんボルト」<ruby>級<rt>きゅう</rt></ruby>の<ruby>集中力<rt>しゅうちゅうりょく</rt></ruby>で、東京のIT企業をゲットだぜ！",
+        jpPlain: "ひゃくまんボルトきゅうのしゅうちゅうりょくで、とうきょうのあいてぃーきぎょうをゲットだぜ！",
+        vi: "Tập trung cỡ chiêu Thunderbolt 100 vạn Vôn, thu phục luôn công ty IT ở Tokyo!",
       },
     ],
   };
@@ -258,11 +300,21 @@
           theme: normalizeTheme(parsed.theme),
           showFurigana: typeof parsed.showFurigana === "boolean" ? parsed.showFurigana : true,
           showSakura: typeof parsed.showSakura === "boolean" ? parsed.showSakura : true,
+          starterPokemon:
+            typeof parsed.starterPokemon === "string" && parsed.starterPokemon
+              ? parsed.starterPokemon
+              : "electric",
           lastActiveDay: Number(parsed.lastActiveDay) || 1,
         };
       }
     } catch (_) {}
-    return { theme: "light", showFurigana: true, showSakura: true, lastActiveDay: 1 };
+    return {
+      theme: "light",
+      showFurigana: true,
+      showSakura: true,
+      starterPokemon: "electric",
+      lastActiveDay: 1,
+    };
   }
 
   function hydrateSummariesFromLocal(days) {
@@ -324,6 +376,7 @@
       if (prefs.theme) state.theme = normalizeTheme(prefs.theme);
       if (typeof prefs.showFurigana === "boolean") state.showFurigana = prefs.showFurigana;
       if (typeof prefs.showSakura === "boolean") state.showSakura = prefs.showSakura;
+      if (prefs.starterPokemon) state.starterPokemon = prefs.starterPokemon;
     }
     if (hasBackendApi) {
       try {
@@ -368,6 +421,7 @@
           theme: state.theme,
           showFurigana: state.showFurigana,
           showSakura: state.showSakura,
+          starterPokemon: state.starterPokemon,
           lastActiveDay: currentDayNum,
         })
       );
@@ -483,9 +537,7 @@
     layer.innerHTML = specs
       .map(
         (s) =>
-          `<span class="sakura-petal" style="left:${s.left}%;width:${s.size}px;height:${Math.round(
-            s.size * 0.72
-          )}px;animation-duration:${s.dur}s;animation-delay:${s.delay}s"></span>`
+          `<span class="sakura-petal" style="left:${s.left}%;width:${s.size}px;height:${s.size}px;animation-duration:${s.dur}s;animation-delay:${s.delay}s"></span>`
       )
       .join("");
   }
@@ -498,11 +550,22 @@
   }
 
   function computeAnimeRank(pct) {
-    if (pct >= 100) return { code: "RANK S", titleJp: "伝説の先輩" };
-    if (pct >= 75) return { code: "RANK A", titleJp: "エース候補" };
-    if (pct >= 45) return { code: "RANK B", titleJp: "実戦者" };
-    if (pct >= 15) return { code: "RANK C", titleJp: "努力の後輩" };
-    return { code: "RANK D", titleJp: "見習い生" };
+    if (pct >= 100) return { code: "CHAMPION", titleJp: "殿堂入り" };
+    if (pct >= 80) return { code: "MASTER", titleJp: "四天王クラス" };
+    if (pct >= 60) return { code: "ULTRA", titleJp: "エリートトレーナー" };
+    if (pct >= 35) return { code: "THUNDER", titleJp: "ジムチャレンジャー" };
+    if (pct >= 15) return { code: "BOULDER", titleJp: "タケシ突破" };
+    return { code: "ROOKIE", titleJp: "新人トレーナー" };
+  }
+
+  function getPartnerPokemon(pct) {
+    const key = POKEMON_STARTERS[state.starterPokemon] ? state.starterPokemon : "electric";
+    const line = POKEMON_STARTERS[key];
+    let stageInfo = line.stages[0];
+    for (const s of line.stages) {
+      if (pct >= s.minPct) stageInfo = s;
+    }
+    return { key, ...stageInfo };
   }
 
   function setSenpaiKind(kind) {
@@ -515,9 +578,17 @@
     if (isOk) {
       comboCount += 1;
       const comp = DATA ? computeCompletion() : { pct: 0 };
-      if (comp.pct >= 100) setSenpaiKind("complete");
-      else if (comboCount >= 3) setSenpaiKind("combo");
-      else setSenpaiKind("correct");
+      const curPoke = getPartnerPokemon(comp.pct);
+      if (curPoke.stage > lastEvoStage) {
+        lastEvoStage = curPoke.stage;
+        setSenpaiKind("evolved");
+      } else if (comp.pct >= 100) {
+        setSenpaiKind("complete");
+      } else if (comboCount >= 3) {
+        setSenpaiKind("combo");
+      } else {
+        setSenpaiKind("correct");
+      }
     } else {
       comboCount = 0;
       setSenpaiKind("wrong");
@@ -527,35 +598,51 @@
   function renderSenpaiWidgetHtml(compact = false) {
     const comp = DATA ? computeCompletion() : { pct: 0, done: 0, total: 138 };
     const rank = computeAnimeRank(comp.pct);
+    const poke = getPartnerPokemon(comp.pct);
+    const lv = Math.max(5, Math.min(100, 5 + Math.round(comp.pct * 0.95)));
     if (!senpaiCurrentLine) {
       setSenpaiKind(`ca${state.activeCa || 1}`);
     }
     const line = senpaiCurrentLine || SENPAI_LINES.ca1[0];
+    const starterBtns = Object.entries(POKEMON_STARTERS)
+      .map(
+        ([k, info]) =>
+          `<button class="starter-btn ${k === poke.key ? "is-active" : ""} js-pick-starter" data-starter="${k}" type="button" title="${info.title}">${info.icon}</button>`
+      )
+      .join("");
+
     return `
       <div class="senpai-card ${compact ? "is-compact" : ""}" id="senpai-card">
         <div class="senpai-row">
-          <div class="senpai-avatar-wrap">
+          <div class="senpai-avatar-wrap" data-elem="${poke.key}">
             <img
               class="senpai-avatar js-senpai-poke"
-              src="./assets/senpai_mentor.webp"
-              alt="Aoi-senpai"
-              title="Bấm để Aoi-senpai tiếp thêm động lực (Illustration: Kasuga, CC BY-SA 3.0)"
+              src="./assets/pokemon/${poke.id}.webp"
+              alt="${escapeHtml(poke.en)}"
+              title="Lv.${lv} ${escapeHtml(poke.jp)} — Bấm để cổ vũ!"
             />
           </div>
           <div class="senpai-body">
             <div class="senpai-top">
               <div class="senpai-badges">
-                <span class="senpai-name">葵先輩 · AOI</span>
+                <span class="senpai-name jp">Lv.${lv} ${escapeHtml(poke.jp)}</span>
                 <span class="senpai-rank jp">${rank.code} · ${rank.titleJp}</span>
                 <span class="combo-pill ${comboCount >= 2 ? "is-hot" : ""}" id="senpai-combo-pill">COMBO ×${comboCount}</span>
               </div>
-              <button class="senpai-speak-btn js-senpai-speak" type="button" title="Nghe Aoi-senpai nói tiếng Nhật">🔊 Nghe</button>
+              <div class="senpai-actions">
+                <div class="starter-switcher" title="Chọn Pokémon đồng hành">${starterBtns}</div>
+                <button class="senpai-speak-btn js-senpai-speak" type="button" title="Nghe câu thoại Pokémon">🔊</button>
+              </div>
             </div>
             <div class="senpai-jp jp">${line.jpHtml}</div>
             <div class="senpai-vi">${escapeHtml(line.vi)}</div>
           </div>
         </div>
-        <div class="senpai-exp-track" title="Tiến độ Ngày ${String(currentDayNum).padStart(2, "0")}: ${comp.done}/${comp.total} (${comp.pct}%)">
+        <div class="senpai-exp-meta">
+          <span>EXP ${comp.done}/${comp.total} (${comp.pct}%)</span>
+          <span>${escapeHtml(poke.nextHint)}</span>
+        </div>
+        <div class="senpai-exp-track">
           <div class="senpai-exp-fill" style="width:${comp.pct}%"></div>
         </div>
       </div>
@@ -842,10 +929,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca2">
-        <div class="pane-main" data-watermark="語彙">
+        <div class="pane-main" data-watermark="図鑑">
           <div class="pane-header">
             <div>
-              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 語彙覚醒 · VOCAB</div>
+              <div class="ep-badge">DEX #${String(currentDayNum).padStart(2, "0")} // ポケモン図鑑 · POKÉDEX LAB</div>
               <p class="eyebrow">${v.eyebrow}</p>
               <h1 class="pane-title">${v.title}</h1>
               <p class="pane-subtitle">${v.subtitle}</p>
@@ -1365,10 +1452,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca1">
-        <div class="pane-main" data-watermark="文法">
+        <div class="pane-main" data-watermark="技練">
           <div class="pane-header">
             <div>
-              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 文法構造 · GRAMMAR</div>
+              <div class="ep-badge">GYM #${String(currentDayNum).padStart(2, "0")} // わざマシン · TM DOJO</div>
               <p class="eyebrow">${g.eyebrow}</p>
               <h1 class="pane-title">${g.title}</h1>
               <p class="pane-subtitle">${g.subtitle}</p>
@@ -1774,7 +1861,7 @@
         <div class="pane-main" data-watermark="聴解">
           <div class="pane-header">
             <div>
-              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 聴解実戦 · LISTENING</div>
+              <div class="ep-badge">GYM #${String(currentDayNum).padStart(2, "0")} // ロトム通信 · ROTOM RADIO</div>
               <p class="eyebrow">${tr.group}</p>
               <h1 class="pane-title">${activeIdx + 1}/${c.tracks.length} · ${tr.title}</h1>
               <p class="pane-subtitle">${tr.context}</p>
@@ -2082,10 +2169,10 @@
 
     root.innerHTML = `
       <div class="split-shell split-ca4">
-        <div class="pane-main" data-watermark="実戦">
+        <div class="pane-main" data-watermark="勝負">
           <div class="pane-header">
             <div>
-              <div class="ep-badge">EP.${String(currentDayNum).padStart(2, "0")} // 反射神経 · REFLEX</div>
+              <div class="ep-badge">LEAGUE #${String(currentDayNum).padStart(2, "0")} // 四天王バトル · ELITE FOUR</div>
               <p class="eyebrow">${c.eyebrow}</p>
               <h1 class="pane-title">${c.title}</h1>
               <p class="pane-subtitle">${c.subtitle}</p>
@@ -2329,6 +2416,19 @@
       if (viEl && senpaiCurrentLine) viEl.textContent = senpaiCurrentLine.vi;
       if (senpaiCurrentLine?.jpPlain) speakJapanese(senpaiCurrentLine.jpPlain, 1.0);
     });
+
+    container.querySelectorAll(".js-pick-starter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.starter;
+        if (!POKEMON_STARTERS[chosen]) return;
+        state.starterPokemon = chosen;
+        setSenpaiKind(`ca${state.activeCa || 1}`);
+        persistState();
+        renderCurrentCa();
+        const poke = getPartnerPokemon(computeCompletion().pct);
+        speakJapanese(poke.jp, 1.0);
+      });
+    });
   }
 
   function switchCa(caNum) {
@@ -2430,6 +2530,8 @@
     DATA = await loadDayScript(dayNum, entry.file);
     await loadState(dayNum, null);
     rebuildQueues();
+    lastEvoStage = getPartnerPokemon(computeCompletion().pct).stage;
+    setSenpaiKind(`ca${state.activeCa || 1}`);
     updateDayLabel();
     renderRoadmapModal();
     updateHeaderProgress();
@@ -2583,6 +2685,7 @@
     DATA = await loadDayScript(currentDayNum, targetEntry.file);
     await loadState(currentDayNum, prefs);
     rebuildQueues();
+    lastEvoStage = getPartnerPokemon(computeCompletion().pct).stage;
     applyTheme();
     applyFurigana();
     initSakuraLayer();

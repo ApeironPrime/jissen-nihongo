@@ -1,28 +1,28 @@
 /* ==========================================================================
-   JISSEN — Full-Bleed Modern Anime Academy UI ("Ao-Haru Sky" / "Shibuya Night")
+   JISSEN — Full-Bleed Rotom Pokédex & Kanto League UI (Light / Dark)
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --bg: #F5F9FF;
-  --bg-subtle: #E8F1FD;
+  --bg: #F7F8FC;
+  --bg-subtle: #ECEFF6;
   --surface: #FFFFFF;
-  --surface-hover: #EDF5FF;
-  --border: #C9DBF2;
-  --border-strong: #96B8E2;
-  --text: #0C1829;
-  --text-muted: #3E5470;
-  --text-faint: #647D9C;
-  --primary: #0284C7;
-  --primary-hover: #0369A1;
+  --surface-hover: #FFF5F5;
+  --border: #D5DCE8;
+  --border-strong: #9AA6BA;
+  --text: #111827;
+  --text-muted: #475569;
+  --text-faint: #64748B;
+  --primary: #DC2626;
+  --primary-hover: #B91C1C;
   --primary-fg: #FFFFFF;
-  --accent-sakura: #E11D48;
-  --accent-sakura-soft: #FFF1F4;
-  --accent-sakura-border: #FECDD6;
-  --accent-gold: #D97706;
-  --cel-shadow: 3px 3px 0px rgba(2, 132, 199, 0.13);
-  --cel-shadow-sm: 2px 2px 0px rgba(2, 132, 199, 0.14);
-  --hero-overlay: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(247,251,255,0.92) 52%, rgba(235,245,255,0.42) 100%);
+  --accent-sakura: #F59E0B;
+  --accent-sakura-soft: #FFFBEB;
+  --accent-sakura-border: #FDE68A;
+  --accent-gold: #F59E0B;
+  --cel-shadow: 3px 3px 0px rgba(17, 24, 39, 0.10);
+  --cel-shadow-sm: 2px 2px 0px rgba(17, 24, 39, 0.13);
+  --hero-overlay: linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(248,250,255,0.93) 53%, rgba(255,255,255,0.22) 100%);
   --danger: #DC2626;
   --danger-bg: #FEF2F2;
   --danger-border: #FECACA;
@@ -35,25 +35,25 @@
 }
 
 [data-theme="dark"] {
-  --bg: #080E1C;
-  --bg-subtle: #0D1629;
-  --surface: #121E36;
-  --surface-hover: #192947;
-  --border: #1F3356;
-  --border-strong: #2F4E80;
-  --text: #F0F6FF;
-  --text-muted: #9BB2D1;
-  --text-faint: #6882A6;
-  --primary: #38BDF8;
-  --primary-hover: #7DD3FC;
-  --primary-fg: #05101F;
-  --accent-sakura: #FB7185;
-  --accent-sakura-soft: rgba(251, 113, 133, 0.13);
-  --accent-sakura-border: rgba(251, 113, 133, 0.35);
+  --bg: #0B101B;
+  --bg-subtle: #111827;
+  --surface: #172033;
+  --surface-hover: #1F2B42;
+  --border: #283650;
+  --border-strong: #3D5278;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+  --primary: #EF4444;
+  --primary-hover: #DC2626;
+  --primary-fg: #FFFFFF;
+  --accent-sakura: #FBBF24;
+  --accent-sakura-soft: rgba(251, 191, 36, 0.14);
+  --accent-sakura-border: rgba(251, 191, 36, 0.38);
   --accent-gold: #FBBF24;
-  --cel-shadow: 3px 3px 0px rgba(0, 0, 0, 0.45);
-  --cel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.45);
-  --hero-overlay: linear-gradient(90deg, rgba(13,22,41,0.96) 0%, rgba(16,28,50,0.90) 54%, rgba(13,22,41,0.48) 100%);
+  --cel-shadow: 3px 3px 0px rgba(0, 0, 0, 0.50);
+  --cel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.50);
+  --hero-overlay: linear-gradient(90deg, rgba(17,24,39,0.97) 0%, rgba(23,32,51,0.91) 54%, rgba(17,24,39,0.34) 100%);
   --danger: #F87171;
   --danger-bg: rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.32);
@@ -161,20 +161,13 @@ body.hide-furigana ruby:hover rt {
 }
 
 .brand-mark {
-  width: 28px;
+  width: 26px;
   height: 26px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, var(--primary), var(--accent-sakura));
-  color: #FFFFFF;
-  font-family: "Noto Sans JP", sans-serif;
-  font-weight: 800;
-  font-size: 11px;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: var(--cel-shadow-sm);
-  transform: skewX(-6deg);
 }
 
 .brand-name {
@@ -285,11 +278,11 @@ body.hide-furigana ruby:hover rt {
 }
 
 .ca-tab.is-active .ca-tab-check {
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 [data-theme="dark"] .ca-tab.is-active .ca-tab-check {
-  background: rgba(9, 9, 11, 0.45);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .ca-tab-check.is-done {
@@ -428,7 +421,7 @@ body.hide-furigana ruby:hover rt {
 
 .cockpit-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), #38BDF8, var(--accent-sakura));
+  background: linear-gradient(90deg, #DC2626 0%, #F59E0B 50%, #16A34A 100%);
   transition: width 0.25s ease;
 }
 
@@ -578,7 +571,7 @@ body.hide-furigana ruby:hover rt {
   border: 1.5px solid var(--border-strong);
   box-shadow: var(--cel-shadow);
   background-color: var(--surface);
-  background-image: var(--hero-overlay), url("./assets/anime_sky_banner.svg");
+  background-image: var(--hero-overlay), url("./assets/pokemon_banner.svg");
   background-size: cover;
   background-position: center right;
   display: flex;
@@ -592,7 +585,7 @@ body.hide-furigana ruby:hover rt {
   align-items: center;
   gap: 6px;
   padding: 2px 9px;
-  background: linear-gradient(135deg, var(--primary), var(--accent-sakura));
+  background: linear-gradient(135deg, #DC2626, #EA580C);
   color: #FFFFFF;
   font-family: "JetBrains Mono", "Noto Sans JP", monospace;
   font-size: 10.5px;
@@ -1826,7 +1819,7 @@ body.hide-furigana ruby:hover rt {
 }
 
 /* ==========================================================================
-   Anime Aoi-Senpai Companion Card & Combo / EXP Motivation UI
+   Partner Pokémon Evolution Card & Rotom Pokédex Motivation UI
    ========================================================================== */
 .senpai-card {
   position: relative;
@@ -1846,26 +1839,49 @@ body.hide-furigana ruby:hover rt {
 }
 
 .senpai-avatar-wrap {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   position: relative;
+  border-radius: 10px;
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--cel-shadow-sm);
+  overflow: hidden;
+}
+
+.senpai-avatar-wrap[data-elem="electric"] {
+  background: radial-gradient(circle at 50% 42%, #FEF08A 0%, #FDE047 55%, #F59E0B 100%);
+  border-color: #D97706;
+}
+
+.senpai-avatar-wrap[data-elem="fire"] {
+  background: radial-gradient(circle at 50% 42%, #FED7AA 0%, #FB923C 55%, #DC2626 100%);
+  border-color: #DC2626;
+}
+
+.senpai-avatar-wrap[data-elem="water"] {
+  background: radial-gradient(circle at 50% 42%, #BAE6FD 0%, #38BDF8 55%, #0284C7 100%);
+  border-color: #0284C7;
+}
+
+.senpai-avatar-wrap[data-elem="grass"] {
+  background: radial-gradient(circle at 50% 42%, #BBF7D0 0%, #4ADE80 55%, #15803D 100%);
+  border-color: #15803D;
 }
 
 .senpai-avatar {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 9px;
-  border: 2px solid var(--primary);
-  box-shadow: var(--cel-shadow-sm);
+  object-fit: contain;
+  padding: 3px;
+  background: transparent;
   cursor: pointer;
   display: block;
   transition: transform 0.14s ease;
 }
 
 .senpai-avatar:hover {
-  transform: scale(1.04);
+  transform: scale(1.07);
 }
 
 .senpai-body {
@@ -1889,11 +1905,57 @@ body.hide-furigana ruby:hover rt {
   gap: 5px;
 }
 
+.senpai-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.starter-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.starter-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.starter-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.starter-btn.is-active {
+  opacity: 1;
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
 .senpai-name {
   font-family: "JetBrains Mono", "Noto Sans JP", monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--primary);
 }
 
@@ -1928,7 +1990,7 @@ body.hide-furigana ruby:hover rt {
 .combo-pill.is-hot {
   background: var(--accent-sakura);
   border-color: var(--accent-sakura);
-  color: #FFFFFF;
+  color: #111827;
 }
 
 .senpai-speak-btn {
@@ -1937,7 +1999,7 @@ body.hide-furigana ruby:hover rt {
   background: var(--bg-subtle);
   color: var(--text);
   border-radius: 5px;
-  height: 22px;
+  height: 24px;
   padding: 0 7px;
   font-size: 11px;
   font-family: inherit;
@@ -1969,22 +2031,32 @@ body.hide-furigana ruby:hover rt {
   line-height: 1.4;
 }
 
+.senpai-exp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 8px;
+}
+
 .senpai-exp-track {
-  height: 4px;
+  height: 5px;
   border-radius: 999px;
   background: var(--bg-subtle);
   overflow: hidden;
-  margin-top: 9px;
+  margin-top: 3px;
   border: 1px solid var(--border);
 }
 
 .senpai-exp-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), #38BDF8, var(--accent-sakura));
+  background: linear-gradient(90deg, #DC2626 0%, #F59E0B 50%, #16A34A 100%);
   transition: width 0.25s ease;
 }
 
-/* Compact Senpai Variant inside Ca 3 Left Rail */
+/* Compact Partner Variant inside Ca 3 Left Rail */
 .senpai-card.is-compact {
   padding: 10px 11px 9px;
   margin-bottom: 12px;
@@ -1995,8 +2067,8 @@ body.hide-furigana ruby:hover rt {
 }
 
 .senpai-card.is-compact .senpai-avatar-wrap {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
 }
 
 .senpai-card.is-compact .senpai-jp {
@@ -2009,7 +2081,7 @@ body.hide-furigana ruby:hover rt {
 }
 
 /* ==========================================================================
-   Floating Sakura Breeze FX Layer (GPU Transform Only, Zero Layout Shift)
+   Floating Pokémon Star & Spark FX Layer (GPU Transform Only, Zero Shift)
    ========================================================================== */
 .sakura-layer {
   position: fixed;
@@ -2026,16 +2098,15 @@ body.hide-sakura .sakura-layer {
 .sakura-petal {
   position: absolute;
   top: -28px;
-  border-radius: 80% 10% 80% 15%;
-  background: linear-gradient(135deg, #FFE4E6 0%, #FDA4AF 55%, #FB7185 100%);
-  opacity: 0.68;
-  box-shadow: 0 0 6px rgba(251, 113, 133, 0.28);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%);
+  opacity: 0.62;
   will-change: transform;
   animation: sakuraFall linear infinite;
 }
 
 [data-theme="dark"] .sakura-petal {
-  opacity: 0.42;
+  opacity: 0.45;
 }
 
 @keyframes sakuraFall {
