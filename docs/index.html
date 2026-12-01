@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>実戦 JISSEN — Kho Tài Liệu &amp; Thực Chiến Tiếng Nhật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="cockpit-bar">
+    <div class="cockpit-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">実戦</div>
+        <span class="brand-name">JISSEN</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <button class="day-switcher-btn mono" id="day-switcher-btn" type="button" title="Mở Kho Lưu Trữ Các Ngày Học">
+          <span id="current-day-label">NGÀY 01</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <span class="overall-pct mono" id="overall-progress-pct">0%</span>
+      </div>
+
+      <nav class="ca-tabs" aria-label="4 Ca học trong ngày">
+        <button class="ca-tab is-active" data-ca="1" type="button">
+          <span class="ca-tab-check" data-ca-check="1"></span>
+          <span class="ca-tab-label">01 · Từ vựng</span>
+          <span class="ca-tab-dur mono">60p</span>
+        </button>
+        <button class="ca-tab" data-ca="2" type="button">
+          <span class="ca-tab-check" data-ca-check="2"></span>
+          <span class="ca-tab-label">02 · Ngữ pháp</span>
+          <span class="ca-tab-dur mono">90p</span>
+        </button>
+        <button class="ca-tab" data-ca="3" type="button">
+          <span class="ca-tab-check" data-ca-check="3"></span>
+          <span class="ca-tab-label">03 · Nghe &amp; Nhại</span>
+          <span class="ca-tab-dur mono">60p</span>
+        </button>
+        <button class="ca-tab" data-ca="4" type="button">
+          <span class="ca-tab-check" data-ca-check="4"></span>
+          <span class="ca-tab-label">04 · Phản xạ</span>
+          <span class="ca-tab-dur mono">30p</span>
+        </button>
+      </nav>
+
+      <div class="cockpit-controls">
+        <span id="save-status" class="save-status mono" aria-live="polite">Đã lưu</span>
+
+        <div class="timer-pill" id="timer-pill" title="Đồng hồ đếm ngược phiên học">
+          <span class="timer-dot" id="timer-dot"></span>
+          <span class="timer-readout mono" id="timer-readout">60:00</span>
+          <button class="icon-btn" id="timer-toggle-btn" type="button" title="Bắt đầu / Tạm dừng đồng hồ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </button>
+          <button class="icon-btn" id="timer-reset-btn" type="button" title="Đặt lại đồng hồ cho Ca hiện tại">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button class="ctrl-pill" id="furigana-toggle-btn" type="button" title="Bật hoặc ẩn Furigana để tự kiểm tra Kanji">
+          <span class="jp-glyph">あ</span>
+          <span id="furigana-label">Furigana</span>
+        </button>
+
+        <button class="icon-btn-box" id="roadmap-btn" type="button" title="Xem nhanh Lộ trình 24 tuần">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 6h11"></path>
+            <path d="M9 12h11"></path>
+            <path d="M9 18h11"></path>
+            <path d="M5 6h.01"></path>
+            <path d="M5 12h.01"></path>
+            <path d="M5 18h.01"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn-box" id="zen-toggle-btn" type="button" title="Chế độ tập trung toàn màn hình (Zen)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6"></path>
+            <path d="M9 21H3v-6"></path>
+            <path d="M21 3l-7 7"></path>
+            <path d="M3 21l7-7"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn-box" id="theme-toggle-btn" type="button" title="Đổi giao diện Sáng / Tối">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="cockpit-progress-line" aria-hidden="true">
+      <div class="cockpit-progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <section id="ca-container" class="ca-container"></section>
+  </main>
+
+  <div class="modal-backdrop" id="archive-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">KHO LƯU TRỮ LỘ TRÌNH · TÍCH LŨY VĨNH VIỄN</p>
+          <h2 id="archive-title">Danh Sách Các Ngày Học Đã Mở Khóa</h2>
+        </div>
+        <button class="icon-btn-box" id="archive-close-btn" type="button" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="drill-hint" style="margin-bottom:10px">
+          Tiến độ, từ vựng và các câu tự viết của từng ngày được lưu tự động trên trình duyệt và có thể xuất/khôi phục file <span class="mono">.json</span> bất kỳ lúc nào.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <button class="btn btn-sm" id="export-backup-btn" type="button">Xuất file sao lưu (.json)</button>
+          <button class="btn btn-sm" id="import-backup-btn" type="button">Khôi phục từ file (.json)</button>
+          <input type="file" id="import-backup-input" accept=".json" hidden />
+        </div>
+        <div id="archive-list" class="archive-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="roadmap-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="roadmap-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">TỔNG QUAN 180 NGÀY</p>
+          <h2 id="roadmap-title">Lộ Trình 24 Tuần — Từ Mất Gốc N5 → Phỏng Vấn IT Nhật</h2>
+        </div>
+        <button class="icon-btn-box" id="roadmap-close-btn" type="button" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="roadmap-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

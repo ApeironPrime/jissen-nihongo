@@ -1,0 +1,2337 @@
+/* ==========================================================================
+   JISSEN — Day 1 Complete 4-Hour Cockpit (Vocab → Grammar → Listening → Reflex)
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  let DATA = null;
+  let currentDayNum = 1;
+  let availableDays = [];
+  let hasBackendApi = false;
+
+  const DEFAULT_STATE = {
+    theme: "light",
+    showFurigana: true,
+    activeCa: 1,
+    timers: {
+      1: 60 * 60,
+      2: 90 * 60,
+      3: 60 * 60,
+      4: 30 * 60,
+    },
+    vocab: {
+      activeTab: "flashcard",
+      activeGroup: "g1",
+      activeCardId: "v1",
+      blindMeaning: false,
+      meaningRevealed: false,
+      searchQuery: "",
+      studiedIds: [],
+      quizMode: "meaning",
+      meaningMastered: [],
+      readingMastered: [],
+    },
+    grammar: {
+      subTab: "all",
+      drillMastered: [],
+      personalOutputs: { p1: "", p2: "", p3: "", p4: "", p5: "" },
+    },
+    listening: {
+      activeTrackId: "tr1",
+      blindAnswered: {},
+      dictationPassed: {},
+      dictationDrafts: {},
+      dictationAttempts: {},
+      scriptRevealed: {},
+      shadowMastered: [],
+    },
+    reflex: {
+      mastered: [],
+      retryCount: {},
+      drafts: {},
+    },
+  };
+
+  let state = structuredClone(DEFAULT_STATE);
+  let saveTimeout = null;
+  let timerInterval = null;
+  let timerRunning = false;
+
+  // Ephemeral drill queues
+  let meaningQueue = [];
+  let meaningLastResult = null;
+
+  let readingQueue = [];
+  let readingLastResult = null;
+
+  let grammarQueue = [];
+  let grammarLastResult = null;
+
+  let listeningDictFeedback = null;
+
+  let reflexQueue = [];
+  let reflexRevealed = false;
+  let reflexCanPass = false;
+  let reflexTrapWarnings = [];
+  let reflexMissingHint = "";
+
+  const audioPlayers = new Map();
+  let activeAudioEl = null;
+  const recordingBlobs = {};
+  let mediaRecorder = null;
+  let recordingTrackId = null;
+  let recordingChunks = [];
+
+  /* ------------------------------------------------------------------------
+     State Persistence
+     ------------------------------------------------------------------------ */
+  function normalizeTheme(theme) {
+    if (theme === "sumi" || theme === "dark") return "dark";
+    return "light";
+  }
+
+  function deepMerge(target, source) {
+    if (!source || typeof source !== "object") return target;
+    for (const key of Object.keys(source)) {
+      if (
+        source[key] &&
+        typeof source[key] === "object" &&
+        !Array.isArray(source[key]) &&
+        target[key] &&
+        typeof target[key] === "object" &&
+        !Array.isArray(target[key])
+      ) {
+        deepMerge(target[key], source[key]);
+      } else {
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  function loadDayScript(dayNum, fileName) {
+    if (window.JISSEN_DAYS && window.JISSEN_DAYS[dayNum]) {
+      return Promise.resolve(window.JISSEN_DAYS[dayNum]);
+    }
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = `./days/${encodeURIComponent(fileName)}?t=${Date.now()}`;
+      script.onload = () => {
+        if (window.JISSEN_DAYS && window.JISSEN_DAYS[dayNum]) {
+          resolve(window.JISSEN_DAYS[dayNum]);
+        } else {
+          reject(new Error(`Day ${dayNum} did not register in window.JISSEN_DAYS`));
+        }
+      };
+      script.onerror = () => reject(new Error(`Failed to load ./days/${fileName}`));
+      document.head.appendChild(script);
+    });
+  }
+
+  function readLocalPrefs() {
+    try {
+      const raw = localStorage.getItem("jissen_global_prefs");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          theme: normalizeTheme(parsed.theme),
+          showFurigana: typeof parsed.showFurigana === "boolean" ? parsed.showFurigana : true,
+          lastActiveDay: Number(parsed.lastActiveDay) || 1,
+        };
+      }
+    } catch (_) {}
+    return { theme: "light", showFurigana: true, lastActiveDay: 1 };
+  }
+
+  function hydrateSummariesFromLocal(days) {
+    return days.map((d) => {
+      let summary = d.summary || { done: 0, total: 0, pct: 0 };
+      try {
+        const raw = localStorage.getItem(`jissen_state_day_${d.day}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed._summary) summary = parsed._summary;
+        }
+      } catch (_) {}
+      return { ...d, summary };
+    });
+  }
+
+  async function loadDaysManifest() {
+    const isLocalHost =
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost";
+
+    if (isLocalHost) {
+      try {
+        const res = await fetch("./api/days", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          hasBackendApi = true;
+          availableDays = Array.isArray(data.days) ? data.days : [];
+          return data;
+        }
+      } catch (_) {}
+    }
+
+    hasBackendApi = false;
+    try {
+      const res = await fetch("./days/manifest.json", { cache: "no-store" });
+      if (res.ok) {
+        const m = await res.json();
+        const rawDays = Array.isArray(m.days) ? m.days : [];
+        availableDays = hydrateSummariesFromLocal(rawDays);
+        return { days: availableDays, prefs: readLocalPrefs() };
+      }
+    } catch (_) {}
+
+    availableDays = hydrateSummariesFromLocal([
+      {
+        day: 1,
+        file: "day_001.js",
+        title: "45 Từ vựng lõi · Khung câu N5–N4 · Irodori Bài 1–2",
+        summary: { done: 0, total: 138, pct: 0 },
+      },
+    ]);
+    return { days: availableDays, prefs: readLocalPrefs() };
+  }
+
+  async function loadState(dayNum, prefs) {
+    state = structuredClone(DEFAULT_STATE);
+    if (prefs) {
+      if (prefs.theme) state.theme = normalizeTheme(prefs.theme);
+      if (typeof prefs.showFurigana === "boolean") state.showFurigana = prefs.showFurigana;
+    }
+    if (hasBackendApi) {
+      try {
+        const res = await fetch(`./api/state?day=${dayNum}`, { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && Object.keys(remote).length > 0 && remote.vocab) {
+            state = deepMerge(structuredClone(DEFAULT_STATE), remote);
+            state.theme = normalizeTheme(state.theme);
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+    try {
+      const local = localStorage.getItem(`jissen_state_day_${dayNum}`);
+      if (local) {
+        state = deepMerge(structuredClone(DEFAULT_STATE), JSON.parse(local));
+        state.theme = normalizeTheme(state.theme);
+      }
+    } catch (_) {}
+  }
+
+  function setSaveStatus(text) {
+    const el = document.getElementById("save-status");
+    if (el) el.textContent = text;
+  }
+
+  function persistState() {
+    if (!DATA) return;
+    setSaveStatus("Đang lưu...");
+    const comp = computeCompletion();
+    state._summary = { done: comp.done, total: comp.total, pct: comp.pct };
+    const cached = availableDays.find((d) => d.day === currentDayNum);
+    if (cached) cached.summary = state._summary;
+
+    try {
+      localStorage.setItem(`jissen_state_day_${currentDayNum}`, JSON.stringify(state));
+      localStorage.setItem(
+        "jissen_global_prefs",
+        JSON.stringify({
+          theme: state.theme,
+          showFurigana: state.showFurigana,
+          lastActiveDay: currentDayNum,
+        })
+      );
+    } catch (_) {}
+
+    if (!hasBackendApi) {
+      setSaveStatus("Đã lưu");
+      return;
+    }
+
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(async () => {
+      try {
+        const res = await fetch(`./api/state?day=${currentDayNum}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state),
+        });
+        setSaveStatus(res.ok ? "Đã lưu" : "Lưu cục bộ");
+      } catch (_) {
+        setSaveStatus("Lưu cục bộ");
+      }
+    }, 250);
+  }
+
+  /* ------------------------------------------------------------------------
+     Japanese Normalization & Validation Helpers
+     ------------------------------------------------------------------------ */
+  function normalizeJp(str) {
+    return (str || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[\s\u3000。、．，,.!?！？「」『』()（）・…〜～\-]/g, "")
+      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  }
+
+  function hasKanji(str) {
+    return /[\u4e00-\u9faf\u3400-\u4dbf]/.test(str || "");
+  }
+
+  function hasJapaneseChars(str) {
+    return /[\u3040-\u30ff\u4e00-\u9faf]/.test(str || "");
+  }
+
+  function isPersonalSentenceValid(str) {
+    const t = (str || "").trim();
+    return t.length >= 8 && hasJapaneseChars(t);
+  }
+
+  function speakJapanese(text, rate = 0.92) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "ja-JP";
+    utter.rate = rate;
+    const voices = window.speechSynthesis.getVoices();
+    const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
+    if (jpVoice) utter.voice = jpVoice;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function escapeHtml(str) {
+    return (str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ------------------------------------------------------------------------
+     Top Bar Controls
+     ------------------------------------------------------------------------ */
+  function applyTheme() {
+    state.theme = normalizeTheme(state.theme);
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const icon = document.getElementById("theme-icon");
+    if (!icon) return;
+    if (state.theme === "dark") {
+      icon.innerHTML =
+        '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+    } else {
+      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+  }
+
+  function applyFurigana() {
+    document.body.classList.toggle("hide-furigana", !state.showFurigana);
+    const btn = document.getElementById("furigana-toggle-btn");
+    const label = document.getElementById("furigana-label");
+    if (btn && label) {
+      btn.classList.toggle("is-off", !state.showFurigana);
+      label.textContent = state.showFurigana ? "Furigana" : "Ẩn Furi";
+    }
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function renderTimer() {
+    const readout = document.getElementById("timer-readout");
+    const pill = document.getElementById("timer-pill");
+    const toggleBtn = document.getElementById("timer-toggle-btn");
+    const sec = state.timers[state.activeCa] ?? 0;
+    if (readout) readout.textContent = formatMMSS(sec);
+    if (pill) pill.classList.toggle("is-running", timerRunning);
+    if (toggleBtn) {
+      toggleBtn.innerHTML = timerRunning
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    }
+  }
+
+  function stopTimer() {
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    renderTimer();
+  }
+
+  function toggleTimer() {
+    if (timerRunning) {
+      stopTimer();
+      return;
+    }
+    timerRunning = true;
+    renderTimer();
+    timerInterval = setInterval(() => {
+      const ca = state.activeCa;
+      if ((state.timers[ca] ?? 0) > 0) {
+        state.timers[ca] -= 1;
+        renderTimer();
+        if (state.timers[ca] % 10 === 0) persistState();
+      } else {
+        stopTimer();
+        persistState();
+      }
+    }, 1000);
+  }
+
+  function resetCurrentTimer() {
+    stopTimer();
+    state.timers[state.activeCa] = DATA.meta.caDurationsMinutes[state.activeCa] * 60;
+    renderTimer();
+    persistState();
+  }
+
+  function computeCompletion() {
+    const c1Total =
+      DATA.vocabSession.meaningRecallQuiz.length + DATA.vocabSession.readingQuiz.length;
+    const c1Done =
+      state.vocab.meaningMastered.length + state.vocab.readingMastered.length;
+
+    const c2Total =
+      DATA.grammarSession.verbDrills.length + DATA.grammarSession.personalOutputs.length;
+    const c2PoDone = DATA.grammarSession.personalOutputs.filter((po) =>
+      isPersonalSentenceValid(state.grammar.personalOutputs[po.id])
+    ).length;
+    const c2Done = state.grammar.drillMastered.length + c2PoDone;
+
+    const c3Total = DATA.listeningSession.tracks.length;
+    const c3Done = state.listening.shadowMastered.length;
+
+    const c4Total = DATA.reflexSession.drills.length;
+    const c4Done = state.reflex.mastered.length;
+
+    const total = c1Total + c2Total + c3Total + c4Total;
+    const done = c1Done + c2Done + c3Done + c4Done;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    return {
+      pct,
+      done,
+      total,
+      byCa: {
+        1: c1Done >= c1Total,
+        2: c2Done >= c2Total,
+        3: c3Done >= c3Total,
+        4: c4Done >= c4Total,
+      },
+      counts: {
+        1: `${c1Done}/${c1Total}`,
+        2: `${c2Done}/${c2Total}`,
+        3: `${c3Done}/${c3Total}`,
+        4: `${c4Done}/${c4Total}`,
+      },
+    };
+  }
+
+  function updateHeaderProgress() {
+    const comp = computeCompletion();
+    const fill = document.getElementById("overall-progress-fill");
+    const pctEl = document.getElementById("overall-progress-pct");
+    if (fill) fill.style.width = `${comp.pct}%`;
+    if (pctEl) pctEl.textContent = `${comp.pct}%`;
+
+    document.querySelectorAll(".ca-tab").forEach((tab) => {
+      const ca = Number(tab.dataset.ca);
+      tab.classList.toggle("is-active", ca === state.activeCa);
+      const dot = tab.querySelector("[data-ca-check]");
+      if (dot) dot.classList.toggle("is-done", !!comp.byCa[ca]);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Audio Bar
+     ------------------------------------------------------------------------ */
+  function cleanupAudioPlayers() {
+    audioPlayers.forEach((p) => {
+      try {
+        p.audio.pause();
+      } catch (_) {}
+    });
+    audioPlayers.clear();
+    activeAudioEl = null;
+  }
+
+  function createAudioBarHtml(playerId, fileName, label) {
+    const src = `./audio/${encodeURIComponent(fileName)}`;
+    return `
+      <div class="audio-bar" data-player-id="${playerId}" data-src="${src}">
+        <button class="audio-play-btn" type="button" data-audio-action="toggle" title="Phát / Tạm dừng">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button class="audio-pill-btn" type="button" data-audio-action="rewind" title="Lùi 3 giây">-3s</button>
+        <div class="audio-scrub-wrap">
+          <input class="audio-range" type="range" min="0" max="100" step="0.5" value="0" aria-label="${escapeHtml(label || fileName)}" />
+        </div>
+        <span class="audio-time mono">00:00 / 00:00</span>
+        <button class="audio-pill-btn" type="button" data-audio-action="speed" title="Đổi tốc độ 1.0x / 0.8x">1.0x</button>
+        <button class="audio-pill-btn" type="button" data-audio-action="loop" title="Lặp lại liên tục">Loop</button>
+      </div>
+    `;
+  }
+
+  function bindAudioBars(container) {
+    container.querySelectorAll(".audio-bar").forEach((bar) => {
+      const id = bar.dataset.playerId;
+      const src = bar.dataset.src;
+      const audio = new Audio(src);
+      audio.preload = "metadata";
+
+      const playBtn = bar.querySelector('[data-audio-action="toggle"]');
+      const rewindBtn = bar.querySelector('[data-audio-action="rewind"]');
+      const speedBtn = bar.querySelector('[data-audio-action="speed"]');
+      const loopBtn = bar.querySelector('[data-audio-action="loop"]');
+      const range = bar.querySelector(".audio-range");
+      const timeEl = bar.querySelector(".audio-time");
+
+      const updatePlayIcon = () => {
+        playBtn.innerHTML = audio.paused
+          ? '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+      };
+
+      const updateTime = () => {
+        const cur = audio.currentTime || 0;
+        const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+        timeEl.textContent = `${formatMMSS(cur)} / ${formatMMSS(dur)}`;
+        if (dur > 0) range.value = String((cur / dur) * 100);
+      };
+
+      audio.addEventListener("loadedmetadata", updateTime);
+      audio.addEventListener("timeupdate", updateTime);
+      audio.addEventListener("play", updatePlayIcon);
+      audio.addEventListener("pause", updatePlayIcon);
+      audio.addEventListener("ended", updatePlayIcon);
+
+      playBtn.addEventListener("click", () => {
+        if (activeAudioEl && activeAudioEl !== audio && !activeAudioEl.paused) {
+          activeAudioEl.pause();
+        }
+        activeAudioEl = audio;
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+
+      rewindBtn.addEventListener("click", () => {
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 3);
+        updateTime();
+      });
+
+      speedBtn.addEventListener("click", () => {
+        const next = audio.playbackRate === 1 ? 0.8 : 1;
+        audio.playbackRate = next;
+        speedBtn.textContent = next === 1 ? "1.0x" : "0.8x";
+        speedBtn.classList.toggle("is-active", next !== 1);
+      });
+
+      loopBtn.addEventListener("click", () => {
+        audio.loop = !audio.loop;
+        loopBtn.classList.toggle("is-active", audio.loop);
+      });
+
+      range.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(range.value) / 100) * audio.duration;
+        }
+      });
+
+      audioPlayers.set(id, { audio, bar });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Queues
+     ------------------------------------------------------------------------ */
+  function rebuildQueues() {
+    const mm = new Set(state.vocab.meaningMastered);
+    meaningQueue = DATA.vocabSession.meaningRecallQuiz
+      .map((d) => d.id)
+      .filter((id) => !mm.has(id));
+
+    const rm = new Set(state.vocab.readingMastered);
+    readingQueue = DATA.vocabSession.readingQuiz
+      .map((d) => d.id)
+      .filter((id) => !rm.has(id));
+
+    const gm = new Set(state.grammar.drillMastered);
+    grammarQueue = DATA.grammarSession.verbDrills
+      .map((d) => d.id)
+      .filter((id) => !gm.has(id));
+
+    const rx = new Set(state.reflex.mastered);
+    reflexQueue = DATA.reflexSession.drills
+      .map((d) => d.id)
+      .filter((id) => !rx.has(id));
+  }
+
+  /* ------------------------------------------------------------------------
+     CA 1 — 60p · Vocabulary Cockpit (45 Words + 5 Stations + 25 Meaning + 36 Reading)
+     ------------------------------------------------------------------------ */
+  function renderCa1Vocab(root) {
+    const v = DATA.vocabSession;
+    const studiedSet = new Set(state.vocab.studiedIds);
+    const activeTab = state.vocab.activeTab || "flashcard";
+    const activeGroup = state.vocab.activeGroup || "g1";
+    const groupCards = v.vocabDeck.filter((c) => c.group === activeGroup);
+
+    let cardIdx = groupCards.findIndex((c) => c.id === state.vocab.activeCardId);
+    if (cardIdx < 0) cardIdx = 0;
+    const card = groupCards[cardIdx] || v.vocabDeck[0];
+    state.vocab.activeCardId = card.id;
+    const isCardStudied = studiedSet.has(card.id);
+    const hideMeaning = state.vocab.blindMeaning && !state.vocab.meaningRevealed;
+
+    const quizMode = state.vocab.quizMode || "meaning";
+    const meaningDone = state.vocab.meaningMastered.length;
+    const meaningTotal = v.meaningRecallQuiz.length;
+    const readingDone = state.vocab.readingMastered.length;
+    const readingTotal = v.readingQuiz.length;
+
+    const currentMeaning = meaningQueue.length
+      ? v.meaningRecallQuiz.find((q) => q.id === meaningQueue[0])
+      : null;
+    const currentReading = readingQueue.length
+      ? v.readingQuiz.find((q) => q.id === readingQueue[0])
+      : null;
+
+    const searchQ = (state.vocab.searchQuery || "").trim().toLowerCase();
+    const filteredDeck = searchQ
+      ? v.vocabDeck.filter(
+          (w) =>
+            w.vi.toLowerCase().includes(searchQ) ||
+            w.kanji.toLowerCase().includes(searchQ) ||
+            w.reading.toLowerCase().includes(searchQ) ||
+            w.note.toLowerCase().includes(searchQ)
+        )
+      : v.vocabDeck;
+
+    root.innerHTML = `
+      <div class="split-shell split-ca2">
+        <div class="pane-main">
+          <div class="pane-header">
+            <div>
+              <p class="eyebrow">${v.eyebrow}</p>
+              <h1 class="pane-title">${v.title}</h1>
+              <p class="pane-subtitle">${v.subtitle}</p>
+            </div>
+            <span class="tag tag-solid mono">${studiedSet.size}/${v.vocabDeck.length} từ đã xem</span>
+          </div>
+
+          <div class="subtab-bar">
+            <button class="subtab-btn ${activeTab === "flashcard" ? "is-active" : ""} js-vocab-tab" data-vtab="flashcard" type="button">Học Flashcard (45 từ)</button>
+            <button class="subtab-btn ${activeTab === "table" ? "is-active" : ""} js-vocab-tab" data-vtab="table" type="button">Bảng Tra 45 Từ</button>
+            <button class="subtab-btn ${activeTab === "counters" ? "is-active" : ""} js-vocab-tab" data-vtab="counters" type="button">5 Trạm Đếm Số (MP3 Irodori)</button>
+          </div>
+
+          ${
+            activeTab === "flashcard"
+              ? `
+            <div class="group-pills">
+              ${v.vocabGroups
+                .map((grp) => {
+                  const cardsInG = v.vocabDeck.filter((c) => c.group === grp.id);
+                  const doneInG = cardsInG.filter((c) => studiedSet.has(c.id)).length;
+                  return `<button class="subtab-btn ${grp.id === activeGroup ? "is-active" : ""} js-vocab-group" data-gid="${grp.id}" type="button">${grp.label} (${doneInG}/${cardsInG.length})</button>`;
+                })
+                .join("")}
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="fc-top">
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="tag mono">Từ ${cardIdx + 1}/${groupCards.length}</span>
+                  <span class="tag">${escapeHtml(card.pos)}</span>
+                  ${isCardStudied ? '<span class="tag tag-ok">Đã thuộc ✓</span>' : ""}
+                </div>
+                <button class="btn btn-sm ${state.vocab.blindMeaning ? "btn-primary" : ""} js-toggle-blind-fc" type="button">
+                  ${state.vocab.blindMeaning ? "Lật thẻ: Đang bật" : "Chế độ Lật thẻ"}
+                </button>
+              </div>
+
+              <div class="fc-word-row">
+                <div class="fc-word jp">${card.wordHtml}</div>
+                <span class="fc-reading-pill jp">${escapeHtml(card.reading)}</span>
+                <button class="btn btn-sm js-speak" data-text="${escapeHtml(card.reading)}" type="button">Nghe từ</button>
+              </div>
+
+              ${
+                hideMeaning
+                  ? `
+                <div class="script-locked" style="margin-bottom:14px">
+                  <p style="margin:0 0 10px">Hãy thử nhớ nghĩa tiếng Việt của từ này trước khi mở.</p>
+                  <button class="btn btn-sm btn-primary js-reveal-fc-meaning" type="button">Hiện nghĩa &amp; Ví dụ</button>
+                </div>
+              `
+                  : `
+                <div class="fc-meaning-box">
+                  <div class="fc-meaning-vi">${escapeHtml(card.vi)}</div>
+                  <div class="fc-note">${escapeHtml(card.note)}</div>
+                </div>
+
+                <div class="fc-example-box">
+                  <div class="fc-ex-head">
+                    <span class="tag">Ví dụ thực chiến</span>
+                    <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(card.exPlain)}" type="button">Nghe câu ví dụ</button>
+                  </div>
+                  <div class="fc-ex-jp jp">${card.exHtml}</div>
+                  <div class="fc-ex-vi">${escapeHtml(card.exVi)}</div>
+                </div>
+              `
+              }
+
+              <div class="fc-actions">
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm js-step-fc" data-dir="-1" type="button" ${cardIdx === 0 ? "disabled" : ""}>← Từ trước</button>
+                  <button class="btn btn-sm js-step-fc" data-dir="1" type="button" ${cardIdx === groupCards.length - 1 ? "disabled" : ""}>Tiếp →</button>
+                </div>
+                <button class="btn btn-sm ${isCardStudied ? "btn-ok" : "btn-primary"} js-mark-fc-studied" type="button">
+                  ${isCardStudied ? "Đã thuộc từ này ✓ (Bấm để bỏ)" : "Đánh dấu Đã thuộc & Sang từ tiếp ✓"}
+                </button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2 class="section-title">Danh sách ${groupCards.length} từ trong nhóm (Bấm để nhảy nhanh)</h2>
+            </div>
+            <div class="mini-vocab-grid">
+              ${groupCards
+                .map((c) => {
+                  const done = studiedSet.has(c.id);
+                  const active = c.id === card.id;
+                  return `
+                    <button class="mini-vocab-btn ${active ? "is-active" : ""} ${done ? "is-studied" : ""} js-pick-fc" data-cid="${c.id}" type="button">
+                      <div class="mini-vocab-top jp">
+                        <span>${escapeHtml(c.kanji)}</span>
+                        <span style="font-size:11px;font-weight:500">${done ? "✓" : escapeHtml(c.reading)}</span>
+                      </div>
+                      <div class="mini-vocab-vi">${escapeHtml(c.vi)}</div>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          `
+              : activeTab === "table"
+                ? `
+            <div style="margin-bottom:12px">
+              <input id="vocab-search-input" class="text-input" type="text" value="${escapeHtml(state.vocab.searchQuery || "")}" placeholder="Tìm nhanh tiếng Việt, Hiragana hoặc Kanji (45 từ)..." autocomplete="off" />
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Từ vựng</th><th>Hiragana</th><th>Loại từ</th><th>Nghĩa &amp; Lưu ý</th><th>Ví dụ</th><th></th></tr>
+              </thead>
+              <tbody>
+                ${filteredDeck
+                  .map(
+                    (w) => `
+                  <tr>
+                    <td class="jp" style="font-weight:700;white-space:nowrap">${w.wordHtml}</td>
+                    <td class="jp" style="white-space:nowrap">${escapeHtml(w.reading)}</td>
+                    <td style="font-size:12px;color:var(--text-muted);white-space:nowrap">${escapeHtml(w.pos)}</td>
+                    <td><strong>${escapeHtml(w.vi)}</strong><div style="font-size:12px;color:var(--text-muted)">${escapeHtml(w.note)}</div></td>
+                    <td class="jp" style="font-size:12.5px">${w.exHtml}<div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(w.exVi)}</div></td>
+                    <td><button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(w.reading)}" type="button">Nghe</button></td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `
+                : `
+            <div class="section-head">
+              <h2 class="section-title">5 Trạm Âm Thanh Đếm Số &amp; Từ Vựng Băng Gốc Irodori</h2>
+              <span class="tag tag-danger">Ô viền đỏ = bẫy đọc sai</span>
+            </div>
+            <div class="stations-grid">
+              ${v.counterStations
+                .map(
+                  (st) => `
+                <div class="station-card">
+                  <strong style="font-size:13.5px">${st.title}</strong>
+                  <p class="drill-hint" style="margin:3px 0 6px;font-size:12.5px">${st.desc}</p>
+                  ${st.audioFile ? createAudioBarHtml(`ca1-${st.id}-1`, st.audioFile, st.title) : ""}
+                  ${st.secondaryAudioFile ? createAudioBarHtml(`ca1-${st.id}-2`, st.secondaryAudioFile, `${st.title} phần 2`) : ""}
+                  <div class="chip-grid">
+                    ${st.items
+                      .map(
+                        (it) => `
+                      <button class="sound-chip ${it.trap ? "is-trap" : ""} js-speak" data-text="${escapeHtml(it.reading.split("/")[0].trim())}" type="button">
+                        <span class="jp" style="font-weight:700">${it.jp}</span>
+                        <span class="jp" style="font-weight:600">${it.reading}</span>
+                        <span class="sound-chip-sub">${it.vi}</span>
+                      </button>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          }
+        </div>
+
+        <aside class="pane-side">
+          <div class="panel">
+            <div class="quiz-mode-tabs">
+              <button class="quiz-mode-btn ${quizMode === "meaning" ? "is-active" : ""} js-quiz-mode" data-mode="meaning" type="button">
+                Bước 1 · Nhớ Từ (${meaningDone}/${meaningTotal})
+              </button>
+              <button class="quiz-mode-btn ${quizMode === "reading" ? "is-active" : ""} js-quiz-mode" data-mode="reading" type="button">
+                Bước 2 · Đọc Âm (${readingDone}/${readingTotal})
+              </button>
+            </div>
+
+            ${
+              quizMode === "meaning"
+                ? `
+              <div class="section-head">
+                <h2 class="section-title">Kiểm Tra Nhớ Từ (Việt → Nhật)</h2>
+                <span class="tag ${meaningDone === meaningTotal ? "tag-ok" : "tag-solid"} mono">${meaningDone}/${meaningTotal}</span>
+              </div>
+              ${
+                currentMeaning
+                  ? `
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="tag mono">Còn ${meaningQueue.length} từ</span>
+                  <span class="tag">${escapeHtml(currentMeaning.posHint)}</span>
+                </div>
+                <div class="drill-prompt">${escapeHtml(currentMeaning.viPrompt)}</div>
+                <p class="drill-hint jp">Ngữ cảnh: ${escapeHtml(currentMeaning.contextClue)}</p>
+                <div class="input-row">
+                  <input id="ca1-meaning-input" class="text-input" type="text" placeholder="Gõ Hiragana hoặc Kanji..." autocomplete="off" />
+                  <button id="ca1-meaning-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                </div>
+                ${
+                  meaningLastResult
+                    ? `
+                  <div class="feedback-box ${meaningLastResult.ok ? "is-ok" : "is-err"}">
+                    <strong>${meaningLastResult.ok ? "Chuẩn xác!" : "Chưa đúng — từ này được xếp lặp lại."}</strong>
+                    <div class="feedback-ans jp">${meaningLastResult.display}</div>
+                  </div>
+                `
+                    : ""
+                }
+              `
+                  : `
+                <div class="feedback-box is-ok" style="margin-top:0">
+                  <strong>Hoàn thành ${meaningTotal}/${meaningTotal} từ vựng chủ động!</strong>
+                  <p style="margin:6px 0 10px">Hãy chuyển sang Tab "Bước 2 · Đọc Âm" ngay phía trên để kiểm tra 36 thẻ Kanji → Hiragana.</p>
+                  <button id="ca1-meaning-reset" class="btn btn-sm" type="button">Ôn lại từ đầu</button>
+                </div>
+              `
+              }
+            `
+                : `
+              <div class="section-head">
+                <h2 class="section-title">Kiểm Tra Gõ Hiragana Thuần</h2>
+                <span class="tag ${readingDone === readingTotal ? "tag-ok" : "tag-solid"} mono">${readingDone}/${readingTotal}</span>
+              </div>
+              ${
+                currentReading
+                  ? `
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="tag mono">Còn ${readingQueue.length} thẻ</span>
+                  <span class="tag">Cấm đổi sang Kanji</span>
+                </div>
+                <div class="drill-prompt jp" style="font-size:30px;margin-top:10px">${escapeHtml(currentReading.prompt)}</div>
+                <p class="drill-hint">Nghĩa: ${escapeHtml(currentReading.hint)}</p>
+                <div class="input-row">
+                  <input id="ca1-reading-input" class="text-input" type="text" placeholder="Gõ Hiragana thuần (vd: よにん)..." autocomplete="off" />
+                  <button id="ca1-reading-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                </div>
+                ${
+                  readingLastResult
+                    ? `
+                  <div class="feedback-box ${readingLastResult.status}">
+                    <strong>${readingLastResult.title}</strong>
+                    ${
+                      readingLastResult.answer
+                        ? `<div class="feedback-ans jp">${readingLastResult.prompt} → ${readingLastResult.answer}</div>`
+                        : ""
+                    }
+                    <div>${escapeHtml(readingLastResult.explain)}</div>
+                  </div>
+                `
+                    : ""
+                }
+              `
+                  : `
+                <div class="feedback-box is-ok" style="margin-top:0">
+                  <strong>Đã xóa mù ${readingTotal}/${readingTotal} âm đọc Ngày 01!</strong>
+                  <p style="margin:6px 0 10px">Bạn đã đọc chuẩn toàn bộ số đếm, thời gian và từ vựng Bài 1–2.</p>
+                  <button id="ca1-reading-reset" class="btn btn-sm" type="button">Kiểm tra lại từ đầu</button>
+                </div>
+              `
+              }
+            `
+            }
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">
+                ${quizMode === "meaning" ? `Trạng Thái ${meaningTotal} Từ Nhớ Nghĩa` : `Trạng Thái ${readingTotal} Thẻ Đọc Âm`}
+              </h2>
+            </div>
+            <div class="status-grid">
+              ${
+                quizMode === "meaning"
+                  ? v.meaningRecallQuiz
+                      .map((q) => {
+                        const done = state.vocab.meaningMastered.includes(q.id);
+                        const cur = currentMeaning && currentMeaning.id === q.id;
+                        return `<span class="status-pill ${done ? "is-done" : ""} ${cur ? "is-current" : ""}">${done ? "✓ " : ""}${escapeHtml(q.viPrompt)}</span>`;
+                      })
+                      .join("")
+                  : v.readingQuiz
+                      .map((q) => {
+                        const done = state.vocab.readingMastered.includes(q.id);
+                        const cur = currentReading && currentReading.id === q.id;
+                        return `<span class="status-pill jp ${done ? "is-done" : ""} ${cur ? "is-current" : ""}">${done ? "✓ " : ""}${escapeHtml(q.prompt)}</span>`;
+                      })
+                      .join("")
+              }
+            </div>
+          </div>
+
+          <div class="pane-footer-nav">
+            <span class="mono" style="font-size:11.5px;color:var(--text-faint)">Ca 1 / 4 · Từ vựng</span>
+            <button class="btn btn-primary js-goto-ca" data-ca="2" type="button">Sang Ca 2 · Ngữ pháp (90p) →</button>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    bindAudioBars(root);
+
+    root.querySelectorAll(".js-vocab-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vocab.activeTab = btn.dataset.vtab;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-vocab-group").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vocab.activeGroup = btn.dataset.gid;
+        const firstInG = v.vocabDeck.find((c) => c.group === btn.dataset.gid);
+        if (firstInG) state.vocab.activeCardId = firstInG.id;
+        state.vocab.meaningRevealed = false;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-pick-fc").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vocab.activeCardId = btn.dataset.cid;
+        state.vocab.meaningRevealed = false;
+        persistState();
+        renderCurrentCa();
+        const picked = v.vocabDeck.find((c) => c.id === btn.dataset.cid);
+        if (picked) speakJapanese(picked.reading);
+      });
+    });
+
+    root.querySelectorAll(".js-step-fc").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextIdx = cardIdx + Number(btn.dataset.dir);
+        if (nextIdx >= 0 && nextIdx < groupCards.length) {
+          state.vocab.activeCardId = groupCards[nextIdx].id;
+          state.vocab.meaningRevealed = false;
+          persistState();
+          renderCurrentCa();
+        }
+      });
+    });
+
+    root.querySelector(".js-toggle-blind-fc")?.addEventListener("click", () => {
+      state.vocab.blindMeaning = !state.vocab.blindMeaning;
+      state.vocab.meaningRevealed = false;
+      persistState();
+      renderCurrentCa();
+    });
+
+    root.querySelector(".js-reveal-fc-meaning")?.addEventListener("click", () => {
+      state.vocab.meaningRevealed = true;
+      renderCurrentCa();
+    });
+
+    root.querySelector(".js-mark-fc-studied")?.addEventListener("click", () => {
+      const idx = state.vocab.studiedIds.indexOf(card.id);
+      if (idx >= 0) {
+        state.vocab.studiedIds.splice(idx, 1);
+      } else {
+        state.vocab.studiedIds.push(card.id);
+        speakJapanese(card.reading);
+        const nextUnstudied = groupCards.find(
+          (c) => c.id !== card.id && !state.vocab.studiedIds.includes(c.id)
+        );
+        if (nextUnstudied) {
+          state.vocab.activeCardId = nextUnstudied.id;
+          state.vocab.meaningRevealed = false;
+        }
+      }
+      persistState();
+      renderCurrentCa();
+    });
+
+    const searchInput = document.getElementById("vocab-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        state.vocab.searchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderCurrentCa();
+        const fresh = document.getElementById("vocab-search-input");
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    root.querySelectorAll(".js-quiz-mode").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vocab.quizMode = btn.dataset.mode;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    // Meaning Recall Quiz Handlers
+    const mInput = document.getElementById("ca1-meaning-input");
+    const mSubmit = document.getElementById("ca1-meaning-submit");
+    const handleMeaning = () => {
+      if (!currentMeaning || !mInput) return;
+      const val = normalizeJp(mInput.value);
+      if (!val) return;
+      const ok = currentMeaning.accepted.some((a) => normalizeJp(a) === val);
+      meaningLastResult = { ok, display: currentMeaning.display };
+      meaningQueue.shift();
+      if (ok) {
+        if (!state.vocab.meaningMastered.includes(currentMeaning.id)) {
+          state.vocab.meaningMastered.push(currentMeaning.id);
+        }
+        speakJapanese(currentMeaning.reading);
+      } else {
+        meaningQueue.push(currentMeaning.id);
+      }
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    };
+    mSubmit?.addEventListener("click", handleMeaning);
+    if (mInput) {
+      mInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleMeaning();
+        }
+      });
+      if (meaningLastResult) mInput.focus();
+    }
+    document.getElementById("ca1-meaning-reset")?.addEventListener("click", () => {
+      state.vocab.meaningMastered = [];
+      meaningLastResult = null;
+      rebuildQueues();
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    });
+
+    // Reading Quiz Handlers
+    const rInput = document.getElementById("ca1-reading-input");
+    const rSubmit = document.getElementById("ca1-reading-submit");
+    const handleReading = () => {
+      if (!currentReading || !rInput) return;
+      const raw = rInput.value.trim();
+      if (!raw) return;
+      if (hasKanji(raw)) {
+        readingLastResult = {
+          status: "is-warn",
+          title: "Bạn đang nhập chữ Kanji!",
+          answer: "",
+          explain: "Hãy gõ bằng Hiragana thuần (không bấm Space đổi Kanji) để kiểm tra chính xác trường âm và xúc âm!",
+        };
+        renderCurrentCa();
+        return;
+      }
+      const norm = normalizeJp(raw);
+      const valid = [currentReading.answer, ...(currentReading.alts || [])].map(normalizeJp);
+      const ok = valid.includes(norm);
+      readingLastResult = {
+        status: ok ? "is-ok" : "is-err",
+        title: ok ? "Chính xác!" : "Chưa đúng âm đọc — đã xếp lặp lại.",
+        prompt: currentReading.prompt,
+        answer: currentReading.answer,
+        explain: currentReading.explain,
+      };
+      readingQueue.shift();
+      if (ok) {
+        if (!state.vocab.readingMastered.includes(currentReading.id)) {
+          state.vocab.readingMastered.push(currentReading.id);
+        }
+        speakJapanese(currentReading.answer);
+      } else {
+        readingQueue.push(currentReading.id);
+      }
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    };
+    rSubmit?.addEventListener("click", handleReading);
+    if (rInput) {
+      rInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleReading();
+        }
+      });
+      if (readingLastResult) rInput.focus();
+    }
+    document.getElementById("ca1-reading-reset")?.addEventListener("click", () => {
+      state.vocab.readingMastered = [];
+      readingLastResult = null;
+      rebuildQueues();
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     CA 2 — 90p · Grammar & Conjugation
+     ------------------------------------------------------------------------ */
+  function renderCa2Grammar(root) {
+    const g = DATA.grammarSession;
+    const sub = state.grammar.subTab || "all";
+    const masteredCount = state.grammar.drillMastered.length;
+    const totalDrills = g.verbDrills.length;
+    const currentDrill = grammarQueue.length
+      ? g.verbDrills.find((d) => d.id === grammarQueue[0])
+      : null;
+    const poDone = g.personalOutputs.filter((po) =>
+      isPersonalSentenceValid(state.grammar.personalOutputs[po.id])
+    ).length;
+
+    const showSpine = sub === "all" || sub === "spine";
+    const showParticles = sub === "all" || sub === "particles";
+    const showVerbs = sub === "all" || sub === "verbs";
+
+    root.innerHTML = `
+      <div class="split-shell split-ca1">
+        <div class="pane-main">
+          <div class="pane-header">
+            <div>
+              <p class="eyebrow">${g.eyebrow}</p>
+              <h1 class="pane-title">${g.title}</h1>
+              <p class="pane-subtitle">${g.subtitle}</p>
+            </div>
+            <span class="tag tag-solid">${masteredCount + poDone}/${totalDrills + g.personalOutputs.length} mục</span>
+          </div>
+
+          <div class="subtab-bar">
+            <button class="subtab-btn ${sub === "all" ? "is-active" : ""} js-ca2-sub" data-sub="all" type="button">Tất cả</button>
+            <button class="subtab-btn ${sub === "spine" ? "is-active" : ""} js-ca2-sub" data-sub="spine" type="button">Khung câu &amp; Lỗi test</button>
+            <button class="subtab-btn ${sub === "particles" ? "is-active" : ""} js-ca2-sub" data-sub="particles" type="button">8 Trợ từ &amp; Tính từ</button>
+            <button class="subtab-btn ${sub === "verbs" ? "is-active" : ""} js-ca2-sub" data-sub="verbs" type="button">Động từ &amp; 5 Mẫu lõi</button>
+          </div>
+
+          ${
+            showSpine
+              ? `
+            <section class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">1. Khung Xương Câu Vàng (5 Vị Trí Cố Định)</h2>
+                <span class="tag">Động từ luôn chốt cuối câu</span>
+              </div>
+              <div class="spine-grid">
+                ${g.spineNodes
+                  .map(
+                    (n, idx) => `
+                  <div class="spine-cell ${n.anchor ? "is-anchor" : ""}">
+                    <span class="spine-idx mono">0${idx + 1}</span>
+                    <div class="spine-label">
+                      <span>${n.label}</span>
+                      <span class="spine-particle jp">${n.particle}</span>
+                    </div>
+                    <div class="spine-ex jp">${n.example}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">2. Giải Phẫu 3 Lỗi Thực Tế Từ Bài Test</h2>
+                <span class="tag tag-danger">Sửa tận gốc</span>
+              </div>
+              <div class="autopsy-table">
+                ${g.autopsies
+                  .map(
+                    (a) => `
+                  <div class="autopsy-entry">
+                    <div class="autopsy-cols">
+                      <div class="autopsy-col-bad">
+                        <span class="autopsy-kicker">Câu test vừa làm</span>
+                        <div class="autopsy-jp jp">${escapeHtml(a.bad)}</div>
+                      </div>
+                      <div class="autopsy-col-good">
+                        <div class="autopsy-kicker">
+                          <span>Câu chuẩn dùng thật</span>
+                          <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(a.goodPlain)}" type="button">Nghe</button>
+                        </div>
+                        <div class="autopsy-jp jp">${a.good}</div>
+                      </div>
+                    </div>
+                    <p class="autopsy-why">${a.explain}</p>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+          `
+              : ""
+          }
+
+          ${
+            showParticles
+              ? `
+            <section class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">3. 8 Trợ Từ Xương Sống (N5–N4)</h2>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Trợ từ</th><th>Chức năng</th><th>Ví dụ chuẩn</th></tr>
+                </thead>
+                <tbody>
+                  ${g.particles
+                    .map(
+                      (pt) => `
+                    <tr>
+                      <td class="jp" style="font-weight:700;white-space:nowrap">${pt.p}</td>
+                      <td>${pt.role}</td>
+                      <td class="jp">${pt.ex}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </section>
+
+            <section class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">4. Chia Tính Từ い / な &amp; Danh Từ (Hiện tại · Phủ định · Quá khứ)</h2>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Loại</th><th>Hiện tại</th><th>Quá khứ</th><th>Quy tắc</th></tr>
+                </thead>
+                <tbody>
+                  ${g.adjTable
+                    .map(
+                      (ad) => `
+                    <tr>
+                      <td style="font-weight:600">${ad.type}</td>
+                      <td class="jp">${ad.present}</td>
+                      <td class="jp">${ad.past}</td>
+                      <td>${ad.note}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </section>
+          `
+              : ""
+          }
+
+          ${
+            showVerbs
+              ? `
+            <section class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">5. Chia 3 Nhóm Động Từ Sang Thể て &amp; 5 Mẫu Lõi</h2>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Nhóm</th><th>Quy tắc nhận diện</th><th>Ví dụ đọc to</th></tr>
+                </thead>
+                <tbody>
+                  ${g.verbGroups
+                    .map(
+                      (vg) => `
+                    <tr>
+                      <td style="font-weight:600;white-space:nowrap">${vg.group}</td>
+                      <td>${vg.rule}</td>
+                      <td class="jp">${vg.examples.join(" · ")}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+
+              <div class="pattern-strip">
+                ${g.corePatterns
+                  .map(
+                    (p) => `
+                  <div class="pattern-cell">
+                    <div class="pattern-formula jp">${p.formula}</div>
+                    <div class="pattern-meaning">${p.meaning}</div>
+                    <div class="pattern-ex jp">
+                      ${p.ex}
+                      <div style="margin-top:6px">
+                        <button class="btn btn-sm js-speak" data-text="${escapeHtml(p.exPlain)}" type="button">Nghe mẫu</button>
+                      </div>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+          `
+              : ""
+          }
+        </div>
+
+        <aside class="pane-side">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">Luyện Phản Xạ 36 Câu (Không Trắc Nghiệm)</h2>
+              <span class="tag ${masteredCount === totalDrills ? "tag-ok" : "tag-solid"} mono">${masteredCount}/${totalDrills}</span>
+            </div>
+
+            ${
+              currentDrill
+                ? `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <span class="tag">${escapeHtml(currentDrill.stage)}</span>
+                <span class="tag mono">Còn ${grammarQueue.length} câu</span>
+                <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(currentDrill.reading)}" type="button">Nghe gợi ý</button>
+              </div>
+              <div class="drill-prompt jp">${escapeHtml(currentDrill.prompt)}</div>
+              <p class="drill-hint">${escapeHtml(currentDrill.target)}</p>
+              <div class="input-row">
+                <input id="ca2-drill-input" class="text-input" type="text" placeholder="Gõ tiếng Nhật rồi nhấn Enter..." autocomplete="off" />
+                <button id="ca2-drill-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+              </div>
+              ${
+                grammarLastResult
+                  ? `
+                <div class="feedback-box ${grammarLastResult.ok ? "is-ok" : "is-err"}">
+                  <strong>${grammarLastResult.ok ? "Chuẩn xác!" : "Chưa khớp — đã đẩy lại cuối hàng đợi."}</strong>
+                  <div class="feedback-ans jp">${grammarLastResult.display} (${grammarLastResult.reading})</div>
+                  <div>${escapeHtml(grammarLastResult.note)}</div>
+                </div>
+              `
+                  : ""
+              }
+            `
+                : `
+              <div class="feedback-box is-ok" style="margin-top:0">
+                <strong>Hoàn thành 36/36 bài tập Ngữ pháp!</strong>
+                <p style="margin:6px 0 10px">Bạn đã làm chủ chia thể, danh từ hóa V-ること, tính từ quá khứ và 10 trợ từ lõi.</p>
+                <button id="ca2-drill-reset" class="btn btn-sm" type="button">Làm lại lượt mới</button>
+              </div>
+            `
+            }
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">Tự Đặt 5 Câu Thật Về Bản Thân</h2>
+              <span class="tag ${poDone === g.personalOutputs.length ? "tag-ok" : ""} mono">${poDone}/${g.personalOutputs.length} đạt</span>
+            </div>
+            <p class="drill-hint" style="margin-bottom:10px">Bắt buộc viết bằng tiếng Nhật (ít nhất 8 ký tự) để được tính hoàn thành.</p>
+            <div>
+              ${g.personalOutputs
+                .map((po) => {
+                  const val = state.grammar.personalOutputs[po.id] || "";
+                  const valid = isPersonalSentenceValid(val);
+                  return `
+                  <div class="prompt-item">
+                    <div class="prompt-item-head">
+                      <strong style="font-size:13px">${po.label}</strong>
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <span class="tag ${valid ? "tag-ok" : ""}" data-po-badge="${po.id}">${valid ? "✓ Đạt" : "Chưa đủ"}</span>
+                        <button class="btn btn-sm btn-ghost js-speak-input" data-target="po-${po.id}" type="button">Đọc thử</button>
+                      </div>
+                    </div>
+                    <p class="drill-hint" style="margin-bottom:6px">${po.guide}</p>
+                    <textarea id="po-${po.id}" class="text-area js-po-input" data-po-id="${po.id}" placeholder="Nhập câu tiếng Nhật của bạn...">${escapeHtml(val)}</textarea>
+                    <div class="prompt-sample jp">${po.sample}</div>
+                  </div>
+                `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <div class="pane-footer-nav">
+            <button class="btn js-goto-ca" data-ca="1" type="button">← Quay lại Ca 1 · Từ vựng</button>
+            <button class="btn btn-primary js-goto-ca" data-ca="3" type="button">Sang Ca 3 · Nghe &amp; Nhại →</button>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    root.querySelectorAll(".js-ca2-sub").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.grammar.subTab = btn.dataset.sub;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    const drillInput = document.getElementById("ca2-drill-input");
+    const drillSubmit = document.getElementById("ca2-drill-submit");
+    const handleDrillSubmit = () => {
+      if (!currentDrill || !drillInput) return;
+      const val = normalizeJp(drillInput.value);
+      if (!val) return;
+      const ok = currentDrill.accepted.some((a) => normalizeJp(a) === val);
+      grammarLastResult = {
+        ok,
+        display: currentDrill.display,
+        reading: currentDrill.reading,
+        note: currentDrill.note,
+      };
+      grammarQueue.shift();
+      if (ok) {
+        if (!state.grammar.drillMastered.includes(currentDrill.id)) {
+          state.grammar.drillMastered.push(currentDrill.id);
+        }
+        speakJapanese(currentDrill.reading);
+      } else {
+        grammarQueue.push(currentDrill.id);
+      }
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    };
+
+    if (drillSubmit) drillSubmit.addEventListener("click", handleDrillSubmit);
+    if (drillInput) {
+      drillInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleDrillSubmit();
+        }
+      });
+      if (grammarLastResult) drillInput.focus();
+    }
+
+    document.getElementById("ca2-drill-reset")?.addEventListener("click", () => {
+      state.grammar.drillMastered = [];
+      grammarLastResult = null;
+      rebuildQueues();
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    });
+
+    root.querySelectorAll(".js-po-input").forEach((el) => {
+      el.addEventListener("input", (e) => {
+        const id = e.target.dataset.poId;
+        state.grammar.personalOutputs[id] = e.target.value;
+        const valid = isPersonalSentenceValid(e.target.value);
+        const badge = root.querySelector(`[data-po-badge="${id}"]`);
+        if (badge) {
+          badge.className = `tag ${valid ? "tag-ok" : ""}`;
+          badge.textContent = valid ? "✓ Đạt" : "Chưa đủ";
+        }
+        persistState();
+        updateHeaderProgress();
+      });
+    });
+
+    root.querySelectorAll(".js-speak-input").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target && target.value.trim()) speakJapanese(target.value.trim());
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     CA 3 — 60p · Listening & Dictation Studio (16 Tracks)
+     ------------------------------------------------------------------------ */
+  function renderCa3Listening(root) {
+    const c = DATA.listeningSession;
+    const masteredSet = new Set(state.listening.shadowMastered);
+    const activeIdx = Math.max(
+      0,
+      c.tracks.findIndex((t) => t.id === state.listening.activeTrackId)
+    );
+    const tr = c.tracks[activeIdx] || c.tracks[0];
+    state.listening.activeTrackId = tr.id;
+
+    const blindState = state.listening.blindAnswered[tr.id];
+    const blindOk = !!(blindState && blindState.correct);
+    const dictOk = !!state.listening.dictationPassed[tr.id];
+    const dictAttempts = state.listening.dictationAttempts[tr.id] || 0;
+    const dictDraft = state.listening.dictationDrafts[tr.id] || "";
+    const canComplete = blindOk && dictOk;
+
+    const isRevealed = !!state.listening.scriptRevealed[tr.id] || (blindOk && dictOk);
+    const isMastered = masteredSet.has(tr.id);
+    const recUrl = recordingBlobs[tr.id];
+    const isRecordingThis = recordingTrackId === tr.id;
+
+    root.innerHTML = `
+      <div class="split-shell split-ca3">
+        <aside class="pane-rail">
+          <div class="rail-head">
+            <div>
+              <p class="eyebrow" style="margin:0">CA 3 · 60 PHÚT</p>
+              <strong style="font-size:13.5px">${c.tracks.length} Track Bài 1 &amp; 2</strong>
+            </div>
+            <span class="tag ${masteredSet.size === c.tracks.length ? "tag-ok" : "tag-solid"} mono">${masteredSet.size}/${c.tracks.length}</span>
+          </div>
+
+          <div class="rail-list">
+            ${c.tracks
+              .map((item, idx) => {
+                const done = masteredSet.has(item.id);
+                const active = item.id === tr.id;
+                return `
+                  <button class="rail-item ${active ? "is-active" : ""} js-select-track" data-track-id="${item.id}" type="button">
+                    <div>
+                      <div class="rail-item-title">${idx + 1}. ${escapeHtml(item.title.replace(/^Track\s+[\d-]+\s*·\s*/, ""))}</div>
+                      <div class="rail-item-meta mono">${escapeHtml(item.file.replace("Y_[", "").replace("].mp3", ""))}</div>
+                    </div>
+                    <span class="rail-dot ${done ? "is-done" : ""}"></span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <div class="pane-footer-nav" style="margin-top:14px">
+            <button class="btn btn-sm js-goto-ca" data-ca="2" type="button">← Ca 2</button>
+            <button class="btn btn-sm btn-primary js-goto-ca" data-ca="4" type="button">Ca 4 →</button>
+          </div>
+        </aside>
+
+        <div class="pane-main">
+          <div class="pane-header">
+            <div>
+              <p class="eyebrow">${tr.group}</p>
+              <h1 class="pane-title">${activeIdx + 1}/${c.tracks.length} · ${tr.title}</h1>
+              <p class="pane-subtitle">${tr.context}</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <button class="btn btn-sm js-step-track" data-dir="-1" type="button" ${activeIdx === 0 ? "disabled" : ""}>← Trước</button>
+              <button class="btn btn-sm js-step-track" data-dir="1" type="button" ${activeIdx === c.tracks.length - 1 ? "disabled" : ""}>Tiếp →</button>
+              <button class="btn btn-sm ${isMastered ? "btn-ok" : "btn-primary"} js-toggle-master-track" data-track-id="${tr.id}" type="button" ${!canComplete && !isMastered ? "disabled" : ""} title="${canComplete ? "Chốt hoàn thành track" : "Cần qua Bước 1 và Bước 2 trước"}">
+                ${isMastered ? "Đã chốt Track ✓" : "Chốt hoàn thành Track ✓"}
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head" style="margin-bottom:4px">
+              <strong style="font-size:13.5px">Băng Phòng Thu Irodori (${tr.file})</strong>
+              <span class="tag">${canComplete ? "Đã mở khóa chốt Track" : "Cần xong Bước 1 + Bước 2 để chốt Track"}</span>
+            </div>
+            ${createAudioBarHtml(`ca3-${tr.id}`, tr.file, tr.title)}
+          </div>
+
+          <div class="studio-columns">
+            <div>
+              <div class="panel">
+                <div class="section-head">
+                  <h2 class="section-title">Bước 1 · Nghe Chay Chọn Ý</h2>
+                  <span class="tag ${blindOk ? "tag-ok" : ""}">${blindOk ? "✓ Đạt" : "Bắt buộc"}</span>
+                </div>
+                <p style="margin:0;font-size:13.5px;font-weight:500">${tr.blindQuestion}</p>
+                <div class="choice-stack">
+                  ${tr.blindChoices
+                    .map((ch, cIdx) => {
+                      let cls = "";
+                      if (blindState && blindState.selected === cIdx) {
+                        cls = ch.correct ? "is-correct" : "is-wrong";
+                      }
+                      return `<button class="choice-btn ${cls} js-blind-choice" data-track-id="${tr.id}" data-choice-idx="${cIdx}" type="button">${escapeHtml(ch.label)}</button>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="section-head">
+                  <h2 class="section-title">Bước 2 · Nghe Chép Chính Tả (Dictation)</h2>
+                  <span class="tag ${dictOk ? "tag-ok" : ""}">${dictOk ? "✓ Đạt" : "Bắt buộc"}</span>
+                </div>
+                <p class="drill-hint" style="margin-bottom:8px">${tr.dictationPrompt}</p>
+                <div class="input-row">
+                  <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật..." autocomplete="off" />
+                  <button id="ca3-dict-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                </div>
+                ${
+                  dictOk
+                    ? `<div class="feedback-box is-ok"><strong>Chuẩn xác!</strong> <span class="jp">${escapeHtml(tr.dictationDisplay)}</span></div>`
+                    : listeningDictFeedback
+                      ? `<div class="feedback-box is-err"><strong>Chưa khớp hoàn toàn.</strong> ${dictAttempts >= 2 ? `Gợi ý đáp án: <span class="jp"><strong>${escapeHtml(tr.dictationDisplay)}</strong></span> — hãy tự gõ lại để qua bước này.` : "Hãy bấm -3s nghe kỹ lại phần cuối câu rồi gõ lại."}</div>`
+                      : ""
+                }
+              </div>
+
+              <div class="panel">
+                <div class="section-head">
+                  <h2 class="section-title">Bước 4 · Thu Âm Giọng Bạn (Shadowing)</h2>
+                  <span class="tag">So với băng gốc</span>
+                </div>
+                <p class="drill-hint" style="margin-bottom:10px">Bật Loop trên thanh phát phía trên, nhại đuổi theo tốc độ thật rồi bấm thu âm để nghe lại chính mình.</p>
+                <button class="btn ${isRecordingThis ? "btn-primary" : ""} js-rec-btn" data-track-id="${tr.id}" type="button">
+                  ${isRecordingThis ? '<span class="rec-dot"></span> Dừng thu âm' : "Bắt đầu thu âm giọng mình"}
+                </button>
+                ${
+                  recUrl
+                    ? `<audio class="self-audio" controls src="${recUrl}" title="Nghe lại giọng bạn"></audio>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div>
+              <div class="panel">
+                <div class="section-head">
+                  <h2 class="section-title">Bước 3 · Script &amp; Nghĩa Chi Tiết</h2>
+                  ${
+                    isRevealed
+                      ? `<button class="btn btn-sm btn-ghost js-hide-script" data-track-id="${tr.id}" type="button">Ẩn lại để nghe chay</button>`
+                      : `<span class="tag">Đang che</span>`
+                  }
+                </div>
+
+                ${
+                  isRevealed
+                    ? `
+                  <div>
+                    ${tr.lines
+                      .map(
+                        (ln) => `
+                      <div class="dialogue-line">
+                        <div class="dialogue-jp jp"><strong>${ln.speaker}:</strong> ${ln.jp}</div>
+                        <div class="dialogue-vi">${ln.vi}</div>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                    <p class="track-note">${tr.note}</p>
+                  </div>
+                `
+                    : `
+                  <div class="script-locked">
+                    <p style="margin:0 0 12px">Script tự động mở khi bạn vượt qua Bước 1 + Bước 2. Nếu bí quá vẫn có thể mở xem trước, nhưng nút "Chốt hoàn thành Track" vẫn yêu cầu bạn gõ xong chính tả.</p>
+                    <button class="btn btn-sm js-reveal-script" data-track-id="${tr.id}" type="button">Mở Script xem trước</button>
+                  </div>
+                `
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    bindAudioBars(root);
+
+    root.querySelectorAll(".js-select-track").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.listening.activeTrackId = btn.dataset.trackId;
+        listeningDictFeedback = null;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-step-track").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dir = Number(btn.dataset.dir);
+        const nextIdx = activeIdx + dir;
+        if (nextIdx >= 0 && nextIdx < c.tracks.length) {
+          state.listening.activeTrackId = c.tracks[nextIdx].id;
+          listeningDictFeedback = null;
+          persistState();
+          renderCurrentCa();
+        }
+      });
+    });
+
+    root.querySelectorAll(".js-blind-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const trackId = btn.dataset.trackId;
+        const cIdx = Number(btn.dataset.choiceIdx);
+        const ok = !!tr.blindChoices[cIdx].correct;
+        state.listening.blindAnswered[trackId] = { selected: cIdx, correct: ok };
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    const dictInput = document.getElementById("ca3-dict-input");
+    const dictSubmit = document.getElementById("ca3-dict-submit");
+    if (dictInput) {
+      dictInput.addEventListener("input", (e) => {
+        state.listening.dictationDrafts[tr.id] = e.target.value;
+      });
+      dictInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          dictSubmit?.click();
+        }
+      });
+    }
+
+    dictSubmit?.addEventListener("click", () => {
+      const val = normalizeJp(dictInput ? dictInput.value : "");
+      if (!val) return;
+      const ok = tr.dictationAccepted.some((a) => normalizeJp(a) === val);
+      if (ok) {
+        state.listening.dictationPassed[tr.id] = true;
+        listeningDictFeedback = null;
+        if (blindOk) state.listening.scriptRevealed[tr.id] = true;
+      } else {
+        state.listening.dictationPassed[tr.id] = false;
+        state.listening.dictationAttempts[tr.id] =
+          (state.listening.dictationAttempts[tr.id] || 0) + 1;
+        listeningDictFeedback = "wrong";
+      }
+      persistState();
+      renderCurrentCa();
+    });
+
+    root.querySelectorAll(".js-reveal-script").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.listening.scriptRevealed[btn.dataset.trackId] = true;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-hide-script").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.listening.scriptRevealed[btn.dataset.trackId] = false;
+        persistState();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-toggle-master-track").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.trackId;
+        const list = state.listening.shadowMastered;
+        const idx = list.indexOf(id);
+        if (idx >= 0) list.splice(idx, 1);
+        else if (canComplete) list.push(id);
+        persistState();
+        updateHeaderProgress();
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-rec-btn").forEach((btn) => {
+      btn.addEventListener("click", () => toggleRecording(btn.dataset.trackId));
+    });
+  }
+
+  async function toggleRecording(trackId) {
+    if (recordingTrackId && mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      if (recordingTrackId === trackId) return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("Trình duyệt không hỗ trợ ghi âm hoặc bị chặn quyền Micro.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordingTrackId = trackId;
+      recordingChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordingChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (recordingChunks.length > 0) {
+          const blob = new Blob(recordingChunks, { type: "audio/webm" });
+          if (recordingBlobs[trackId]) URL.revokeObjectURL(recordingBlobs[trackId]);
+          recordingBlobs[trackId] = URL.createObjectURL(blob);
+        }
+        recordingTrackId = null;
+        mediaRecorder = null;
+        renderCurrentCa();
+      };
+
+      mediaRecorder.start();
+      renderCurrentCa();
+    } catch (_) {
+      recordingTrackId = null;
+      alert("Không truy cập được Micro. Bạn vẫn có thể nhại theo băng gốc bình thường.");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     CA 4 — 30p · Reflex Production Arena (20 Drills + 138-Item Report)
+     ------------------------------------------------------------------------ */
+  function buildDay1Report() {
+    const comp = computeCompletion();
+    const retryItems = DATA.reflexSession.drills
+      .filter((d) => (state.reflex.retryCount[d.id] || 0) > 0)
+      .map((d) => `- ${d.vi} (lặp lại ${state.reflex.retryCount[d.id]} lần)`);
+
+    const pLines = DATA.grammarSession.personalOutputs.map((po, i) => {
+      const val = state.grammar.personalOutputs[po.id]?.trim() || "(chưa nhập)";
+      return `${i + 1}. ${po.label}: ${val}`;
+    });
+
+    const dayPad = String(currentDayNum).padStart(2, "0");
+    return [
+      `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / 180 ===`,
+      `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục)`,
+      `- Ca 1 (Từ vựng 25 nhớ nghĩa + 36 đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/45)`,
+      `- Ca 2 (Ngữ pháp 36 câu + 5 câu cá nhân): ${comp.counts[2]}`,
+      `- Ca 3 (Nghe & Chép chính tả 16 Track): ${comp.counts[3]}`,
+      `- Ca 4 (Phản xạ Việt → Nhật 20 câu): ${comp.counts[4]}`,
+      ``,
+      `[5 câu tự viết về bản thân trong Ca 2 để nhờ sửa]:`,
+      ...pLines,
+      ``,
+      `[Các câu phản xạ còn vấp cần lưu ý]:`,
+      retryItems.length ? retryItems.join("\n") : "- Không có câu nào phải lặp lại!",
+    ].join("\n");
+  }
+
+  function renderCa4Reflex(root) {
+    const c = DATA.reflexSession;
+    const masteredSet = new Set(state.reflex.mastered);
+    const masteredCount = masteredSet.size;
+    const total = c.drills.length;
+    const current = reflexQueue.length
+      ? c.drills.find((d) => d.id === reflexQueue[0])
+      : null;
+    const draftVal = current ? state.reflex.drafts[current.id] || "" : "";
+
+    root.innerHTML = `
+      <div class="split-shell split-ca4">
+        <div class="pane-main">
+          <div class="pane-header">
+            <div>
+              <p class="eyebrow">${c.eyebrow}</p>
+              <h1 class="pane-title">${c.title}</h1>
+              <p class="pane-subtitle">${c.subtitle}</p>
+            </div>
+            <span class="tag ${masteredCount === total ? "tag-ok" : "tag-solid"} mono">${masteredCount}/${total} đạt</span>
+          </div>
+
+          <div class="panel">
+            ${
+              current
+                ? `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <span class="tag">${escapeHtml(current.round)}</span>
+                <span class="tag mono">Còn ${reflexQueue.length} câu</span>
+                <button class="btn btn-sm btn-ghost" id="ca4-hint-toggle" type="button">Gợi ý từ khóa</button>
+              </div>
+              <div class="arena-prompt-vi">${escapeHtml(current.vi)}</div>
+              <p class="drill-hint" id="ca4-hint-text" hidden>${escapeHtml(current.hint)}</p>
+
+              <textarea id="ca4-input" class="text-area" style="min-height:96px" placeholder="Nói to bằng miệng trước, rồi gõ câu tiếng Nhật đầy đủ tại đây...">${escapeHtml(draftVal)}</textarea>
+
+              <div class="arena-actions">
+                <button id="ca4-check-btn" class="btn btn-primary" type="button">Kiểm tra &amp; So sánh đáp án</button>
+                <button id="ca4-speak-draft" class="btn" type="button">Nghe thử câu tôi vừa gõ</button>
+              </div>
+
+              ${
+                reflexRevealed
+                  ? `
+                <div class="feedback-box ${reflexCanPass ? "is-ok" : "is-warn"}">
+                  ${
+                    reflexTrapWarnings.length
+                      ? `<div style="margin-bottom:8px"><strong>Phát hiện bẫy cần sửa lại:</strong><ul style="margin:4px 0 0;padding-left:18px">${reflexTrapWarnings
+                          .map((w) => `<li>${escapeHtml(w)}</li>`)
+                          .join("")}</ul></div>`
+                      : reflexMissingHint
+                        ? `<div style="margin-bottom:8px"><strong>Chưa đủ ý bắt buộc:</strong> ${escapeHtml(reflexMissingHint)}</div>`
+                        : `<strong>Đạt đủ từ khóa &amp; không dính bẫy! Đối chiếu với câu chuẩn:</strong>`
+                  }
+                  <div class="feedback-ans jp">${current.modelHtml}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+                    <button class="btn btn-sm js-speak" data-text="${escapeHtml(current.modelPlain)}" type="button">Nghe câu chuẩn</button>
+                    <button id="ca4-retry-btn" class="btn btn-sm" type="button">Cần lặp lại (đẩy xuống cuối)</button>
+                    <button id="ca4-pass-btn" class="btn btn-sm btn-ok" type="button" ${reflexCanPass ? "" : "disabled"}>Đã bật ra &lt; 3s ✓</button>
+                  </div>
+                  ${
+                    reflexCanPass
+                      ? ""
+                      : `<p class="lock-hint">Hãy sửa lại câu phía trên cho đủ từ khóa/hết lỗi bẫy rồi bấm "Kiểm tra" lại để mở khóa nút qua câu.</p>`
+                  }
+                </div>
+              `
+                  : ""
+              }
+            `
+                : `
+              <div class="feedback-box is-ok" style="margin-top:0">
+                <strong>Chúc mừng! Bạn đã chốt xong 20/20 câu phản xạ Ngày 01!</strong>
+                <p style="margin:6px 0 10px">Nếu tổng tiến độ đạt 100%, bạn đã chính thức hoàn thành trọn vẹn Ngày 01 (138/138 mục). Hãy copy báo cáo bên phải gửi vào khung chat nhé.</p>
+                <button id="ca4-reset-btn" class="btn btn-sm" type="button">Luyện lại vòng mới</button>
+              </div>
+            `
+            }
+          </div>
+
+          <div class="pane-footer-nav">
+            <button class="btn js-goto-ca" data-ca="3" type="button">← Quay lại Ca 3</button>
+            <span class="mono" style="font-size:12px;color:var(--text-faint)">Ngày 01 / 180 · JISSEN</span>
+          </div>
+        </div>
+
+        <aside class="pane-side">
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">Danh Sách ${total} Câu Phản Xạ</h2>
+              <span class="tag mono">${masteredCount}/${total}</span>
+            </div>
+            <div class="status-grid">
+              ${c.drills
+                .map((d, idx) => {
+                  const done = masteredSet.has(d.id);
+                  const cur = current && current.id === d.id;
+                  const retries = state.reflex.retryCount[d.id] || 0;
+                  return `<span class="status-pill ${done ? "is-done" : ""} ${cur ? "is-current" : ""}" title="${escapeHtml(d.vi)}">${done ? "✓ " : ""}Câu ${idx + 1}${retries ? ` (×${retries})` : ""}</span>`;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">Tổng Kết &amp; Xuất Báo Cáo Ngày 01</h2>
+              <button id="copy-report-btn" class="btn btn-sm btn-primary" type="button">Copy Báo Cáo</button>
+            </div>
+            <p class="drill-hint" style="margin-bottom:6px">Bấm Copy và gửi lại vào cuộc trò chuyện sau khi hoàn thành Ngày 01.</p>
+            <div class="report-box" id="day1-report-box">${escapeHtml(buildDay1Report())}</div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    const inputEl = document.getElementById("ca4-input");
+    if (inputEl && current) {
+      inputEl.addEventListener("input", (e) => {
+        state.reflex.drafts[current.id] = e.target.value;
+        persistState();
+      });
+    }
+
+    document.getElementById("ca4-hint-toggle")?.addEventListener("click", () => {
+      const hintText = document.getElementById("ca4-hint-text");
+      if (hintText) hintText.hidden = !hintText.hidden;
+    });
+
+    document.getElementById("ca4-speak-draft")?.addEventListener("click", () => {
+      if (inputEl && inputEl.value.trim()) speakJapanese(inputEl.value.trim());
+    });
+
+    document.getElementById("ca4-check-btn")?.addEventListener("click", () => {
+      if (!current) return;
+      const raw = inputEl ? inputEl.value.trim() : "";
+      const norm = normalizeJp(raw);
+      reflexTrapWarnings = [];
+      reflexMissingHint = "";
+
+      if (raw.length < 6 || !hasJapaneseChars(raw)) {
+        reflexMissingHint =
+          "Bạn cần tự gõ câu tiếng Nhật đầy đủ (tối thiểu 6 ký tự tiếng Nhật) trước khi so sánh.";
+        reflexCanPass = false;
+        reflexRevealed = true;
+        renderCurrentCa();
+        return;
+      }
+
+      for (const trap of current.traps || []) {
+        if (raw.includes(trap.pattern)) reflexTrapWarnings.push(trap.msg);
+      }
+
+      const missingGroups = (current.requiredGroups || []).filter(
+        (grp) => !grp.some((tok) => norm.includes(normalizeJp(tok)))
+      );
+
+      if (missingGroups.length > 0) {
+        reflexMissingHint = `Câu của bạn đang thiếu ${missingGroups.length} mảnh từ khóa quan trọng (${missingGroups
+          .map((g) => g[0])
+          .join(" / ")}). Hãy đối chiếu câu chuẩn bên dưới và sửa lại câu của bạn.`;
+      }
+
+      reflexCanPass = reflexTrapWarnings.length === 0 && missingGroups.length === 0;
+      reflexRevealed = true;
+      renderCurrentCa();
+      speakJapanese(current.modelPlain);
+    });
+
+    document.getElementById("ca4-retry-btn")?.addEventListener("click", () => {
+      if (!current) return;
+      state.reflex.retryCount[current.id] = (state.reflex.retryCount[current.id] || 0) + 1;
+      reflexQueue.shift();
+      reflexQueue.push(current.id);
+      reflexRevealed = false;
+      reflexCanPass = false;
+      reflexTrapWarnings = [];
+      reflexMissingHint = "";
+      persistState();
+      renderCurrentCa();
+    });
+
+    document.getElementById("ca4-pass-btn")?.addEventListener("click", () => {
+      if (!current || !reflexCanPass) return;
+      if (!state.reflex.mastered.includes(current.id)) state.reflex.mastered.push(current.id);
+      reflexQueue.shift();
+      reflexRevealed = false;
+      reflexCanPass = false;
+      reflexTrapWarnings = [];
+      reflexMissingHint = "";
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    });
+
+    document.getElementById("ca4-reset-btn")?.addEventListener("click", () => {
+      state.reflex.mastered = [];
+      reflexRevealed = false;
+      reflexCanPass = false;
+      reflexTrapWarnings = [];
+      reflexMissingHint = "";
+      rebuildQueues();
+      persistState();
+      updateHeaderProgress();
+      renderCurrentCa();
+    });
+
+    const copyBtn = document.getElementById("copy-report-btn");
+    copyBtn?.addEventListener("click", async () => {
+      const report = buildDay1Report();
+      try {
+        await navigator.clipboard.writeText(report);
+        copyBtn.textContent = "Đã Copy ✓";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Báo Cáo";
+        }, 1800);
+      } catch (_) {
+        alert("Không copy tự động được, bạn hãy bôi đen khung báo cáo để copy nhé.");
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     View Switcher & Global Controls
+     ------------------------------------------------------------------------ */
+  function renderCurrentCa() {
+    cleanupAudioPlayers();
+    const container = document.getElementById("ca-container");
+    if (!container) return;
+
+    if (state.activeCa === 1) renderCa1Vocab(container);
+    else if (state.activeCa === 2) renderCa2Grammar(container);
+    else if (state.activeCa === 3) renderCa3Listening(container);
+    else renderCa4Reflex(container);
+
+    container.querySelectorAll(".js-speak").forEach((btn) => {
+      btn.addEventListener("click", () => speakJapanese(btn.dataset.text));
+    });
+
+    container.querySelectorAll(".js-goto-ca").forEach((btn) => {
+      btn.addEventListener("click", () => switchCa(Number(btn.dataset.ca)));
+    });
+  }
+
+  function switchCa(caNum) {
+    if (state.activeCa === caNum) return;
+    stopTimer();
+    state.activeCa = caNum;
+    meaningLastResult = null;
+    readingLastResult = null;
+    grammarLastResult = null;
+    listeningDictFeedback = null;
+    reflexRevealed = false;
+    reflexCanPass = false;
+    reflexTrapWarnings = [];
+    reflexMissingHint = "";
+    persistState();
+    updateHeaderProgress();
+    renderTimer();
+    renderCurrentCa();
+  }
+
+  function renderRoadmapModal() {
+    const body = document.getElementById("roadmap-body");
+    if (!body) return;
+    body.innerHTML = DATA.roadmapPhases
+      .map(
+        (ph) => `
+      <div class="phase-block">
+        <h3>${ph.title}</h3>
+        <ul>${ph.items.map((it) => `<li>${it}</li>`).join("")}</ul>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function updateDayLabel() {
+    const label = document.getElementById("current-day-label");
+    if (label) label.textContent = `NGÀY ${String(currentDayNum).padStart(2, "0")}`;
+  }
+
+  function renderArchiveModal() {
+    const list = document.getElementById("archive-list");
+    if (!list) return;
+    list.innerHTML = availableDays
+      .map((d) => {
+        const isCurrent = d.day === currentDayNum;
+        const sum =
+          isCurrent && DATA
+            ? (() => {
+                const c = computeCompletion();
+                return { done: c.done, total: c.total, pct: c.pct };
+              })()
+            : d.summary || { done: 0, total: 0, pct: 0 };
+        const badgeCls = sum.pct >= 100 ? "tag-ok" : isCurrent ? "tag-solid" : "";
+        return `
+          <button class="archive-item ${isCurrent ? "is-active" : ""} js-open-day" data-day="${d.day}" type="button">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="tag mono">NGÀY ${String(d.day).padStart(2, "0")}</span>
+                ${isCurrent ? '<span class="tag tag-solid">Đang mở</span>' : ""}
+              </div>
+              <div class="archive-item-title">${escapeHtml(d.title)}</div>
+            </div>
+            <span class="tag ${badgeCls} mono">
+              ${sum.total ? `${sum.done}/${sum.total} · ${sum.pct}%` : `${sum.pct}%`}
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    list.querySelectorAll(".js-open-day").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const targetDay = Number(btn.dataset.day);
+        const archiveModal = document.getElementById("archive-modal");
+        if (archiveModal) archiveModal.hidden = true;
+        if (targetDay !== currentDayNum) {
+          await switchDay(targetDay);
+        }
+      });
+    });
+  }
+
+  async function switchDay(dayNum) {
+    const entry = availableDays.find((d) => d.day === dayNum);
+    if (!entry) return;
+    stopTimer();
+    meaningLastResult = null;
+    readingLastResult = null;
+    grammarLastResult = null;
+    listeningDictFeedback = null;
+    reflexRevealed = false;
+    reflexCanPass = false;
+    reflexTrapWarnings = [];
+    reflexMissingHint = "";
+
+    currentDayNum = dayNum;
+    DATA = await loadDayScript(dayNum, entry.file);
+    await loadState(dayNum, null);
+    rebuildQueues();
+    updateDayLabel();
+    renderRoadmapModal();
+    updateHeaderProgress();
+    renderTimer();
+    renderCurrentCa();
+    persistState();
+  }
+
+  function bindGlobalControls() {
+    document.querySelectorAll(".ca-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchCa(Number(tab.dataset.ca)));
+    });
+
+    document.getElementById("timer-toggle-btn")?.addEventListener("click", toggleTimer);
+    document.getElementById("timer-reset-btn")?.addEventListener("click", resetCurrentTimer);
+
+    document.getElementById("furigana-toggle-btn")?.addEventListener("click", () => {
+      state.showFurigana = !state.showFurigana;
+      applyFurigana();
+      persistState();
+    });
+
+    document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme();
+      persistState();
+    });
+
+    document.getElementById("zen-toggle-btn")?.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    const archiveModal = document.getElementById("archive-modal");
+    document.getElementById("day-switcher-btn")?.addEventListener("click", async () => {
+      await loadDaysManifest();
+      renderArchiveModal();
+      if (archiveModal) archiveModal.hidden = false;
+    });
+    document.getElementById("archive-close-btn")?.addEventListener("click", () => {
+      if (archiveModal) archiveModal.hidden = true;
+    });
+    archiveModal?.addEventListener("click", (e) => {
+      if (e.target === archiveModal) archiveModal.hidden = true;
+    });
+
+    document.getElementById("export-backup-btn")?.addEventListener("click", () => {
+      persistState();
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        prefs: readLocalPrefs(),
+        days: {},
+      };
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("jissen_state_day_")) {
+          try {
+            backup.days[k] = JSON.parse(localStorage.getItem(k));
+          } catch (_) {}
+        }
+      }
+      const blob = new Blob([JSON.stringify(backup, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jissen_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const importInput = document.getElementById("import-backup-input");
+    document.getElementById("import-backup-btn")?.addEventListener("click", () => {
+      importInput?.click();
+    });
+    importInput?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.prefs) {
+          localStorage.setItem("jissen_global_prefs", JSON.stringify(parsed.prefs));
+        }
+        if (parsed.days && typeof parsed.days === "object") {
+          for (const [k, v] of Object.entries(parsed.days)) {
+            if (k.startsWith("jissen_state_day_")) {
+              localStorage.setItem(k, JSON.stringify(v));
+              if (hasBackendApi) {
+                const dn = Number(k.replace("jissen_state_day_", ""));
+                if (dn >= 1) {
+                  await fetch(`./api/state?day=${dn}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(v),
+                  }).catch(() => {});
+                }
+              }
+            }
+          }
+        }
+        await loadDaysManifest();
+        await loadState(currentDayNum, readLocalPrefs());
+        rebuildQueues();
+        applyTheme();
+        applyFurigana();
+        updateHeaderProgress();
+        renderTimer();
+        renderCurrentCa();
+        renderArchiveModal();
+        setSaveStatus("Đã khôi phục");
+      } catch (_) {
+        alert("File sao lưu không hợp lệ.");
+      } finally {
+        importInput.value = "";
+      }
+    });
+
+    const modal = document.getElementById("roadmap-modal");
+    document.getElementById("roadmap-btn")?.addEventListener("click", () => {
+      if (modal) modal.hidden = false;
+    });
+    document.getElementById("roadmap-close-btn")?.addEventListener("click", () => {
+      if (modal) modal.hidden = true;
+    });
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) modal.hidden = true;
+    });
+  }
+
+  async function init() {
+    const manifest = await loadDaysManifest();
+    const prefs = manifest.prefs || {};
+    const desiredDay = Number(prefs.lastActiveDay) || 1;
+    const targetEntry =
+      availableDays.find((d) => d.day === desiredDay) || availableDays[0];
+
+    currentDayNum = targetEntry.day;
+    DATA = await loadDayScript(currentDayNum, targetEntry.file);
+    await loadState(currentDayNum, prefs);
+    rebuildQueues();
+    applyTheme();
+    applyFurigana();
+    updateDayLabel();
+    renderRoadmapModal();
+    bindGlobalControls();
+    updateHeaderProgress();
+    renderTimer();
+    renderCurrentCa();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
