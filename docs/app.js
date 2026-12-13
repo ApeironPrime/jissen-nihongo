@@ -471,16 +471,27 @@
     return t.length >= 8 && hasJapaneseChars(t);
   }
 
+  let speakSeq = 0;
+  let speakTimer = null;
+
   function speakJapanese(text, rate = 0.92) {
     if (!("speechSynthesis" in window)) return;
+    const cleanText = String(text || "").trim();
+    if (!cleanText) return;
+    speakSeq += 1;
+    const mySeq = speakSeq;
+    clearTimeout(speakTimer);
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "ja-JP";
-    utter.rate = rate;
-    const voices = window.speechSynthesis.getVoices();
-    const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
-    if (jpVoice) utter.voice = jpVoice;
-    window.speechSynthesis.speak(utter);
+    speakTimer = setTimeout(() => {
+      if (mySeq !== speakSeq) return;
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "ja-JP";
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
+      if (jpVoice) utter.voice = jpVoice;
+      window.speechSynthesis.speak(utter);
+    }, 35);
   }
 
   function escapeHtml(str) {
@@ -1289,18 +1300,21 @@
     });
 
     root.querySelector(".js-mark-fc-studied")?.addEventListener("click", () => {
-      const idx = state.vocab.studiedIds.indexOf(card.id);
+      const currentId = state.vocab.activeCardId || card.id;
+      const idx = state.vocab.studiedIds.indexOf(currentId);
       let nextToSpeak = null;
       if (idx >= 0) {
         state.vocab.studiedIds.splice(idx, 1);
       } else {
-        state.vocab.studiedIds.push(card.id);
+        state.vocab.studiedIds.push(currentId);
         recordAttemptResult(true);
         const studiedNow = new Set(state.vocab.studiedIds);
+        const curPos = groupCards.findIndex((c) => c.id === currentId);
+        const startPos = curPos >= 0 ? curPos : cardIdx;
         nextToSpeak =
-          groupCards.slice(cardIdx + 1).find((c) => !studiedNow.has(c.id)) ||
-          groupCards.slice(0, cardIdx).find((c) => !studiedNow.has(c.id)) ||
-          v.vocabDeck.find((c) => !studiedNow.has(c.id)) ||
+          groupCards.slice(startPos + 1).find((c) => c.id !== currentId && !studiedNow.has(c.id)) ||
+          groupCards.slice(0, startPos).find((c) => c.id !== currentId && !studiedNow.has(c.id)) ||
+          v.vocabDeck.find((c) => c.id !== currentId && !studiedNow.has(c.id)) ||
           null;
         if (nextToSpeak) {
           state.vocab.activeGroup = nextToSpeak.group;
@@ -1310,7 +1324,11 @@
       }
       persistState();
       renderCurrentCa();
-      if (nextToSpeak) speakJapanese(nextToSpeak.reading);
+      if (nextToSpeak) {
+        const renderedReading =
+          root.querySelector(".fc-reading-pill")?.textContent.trim() || nextToSpeak.reading;
+        speakJapanese(renderedReading);
+      }
     });
 
     const searchInput = document.getElementById("vocab-search-input");
