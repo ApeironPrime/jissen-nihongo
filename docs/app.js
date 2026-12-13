@@ -1266,10 +1266,12 @@
       btn.addEventListener("click", () => {
         const nextIdx = cardIdx + Number(btn.dataset.dir);
         if (nextIdx >= 0 && nextIdx < groupCards.length) {
-          state.vocab.activeCardId = groupCards[nextIdx].id;
+          const nextCard = groupCards[nextIdx];
+          state.vocab.activeCardId = nextCard.id;
           state.vocab.meaningRevealed = false;
           persistState();
           renderCurrentCa();
+          speakJapanese(nextCard.reading);
         }
       });
     });
@@ -1288,22 +1290,27 @@
 
     root.querySelector(".js-mark-fc-studied")?.addEventListener("click", () => {
       const idx = state.vocab.studiedIds.indexOf(card.id);
+      let nextToSpeak = null;
       if (idx >= 0) {
         state.vocab.studiedIds.splice(idx, 1);
       } else {
         state.vocab.studiedIds.push(card.id);
-        speakJapanese(card.reading);
         recordAttemptResult(true);
-        const nextUnstudied = groupCards.find(
-          (c) => c.id !== card.id && !state.vocab.studiedIds.includes(c.id)
-        );
-        if (nextUnstudied) {
-          state.vocab.activeCardId = nextUnstudied.id;
+        const studiedNow = new Set(state.vocab.studiedIds);
+        nextToSpeak =
+          groupCards.slice(cardIdx + 1).find((c) => !studiedNow.has(c.id)) ||
+          groupCards.slice(0, cardIdx).find((c) => !studiedNow.has(c.id)) ||
+          v.vocabDeck.find((c) => !studiedNow.has(c.id)) ||
+          null;
+        if (nextToSpeak) {
+          state.vocab.activeGroup = nextToSpeak.group;
+          state.vocab.activeCardId = nextToSpeak.id;
           state.vocab.meaningRevealed = false;
         }
       }
       persistState();
       renderCurrentCa();
+      if (nextToSpeak) speakJapanese(nextToSpeak.reading);
     });
 
     const searchInput = document.getElementById("vocab-search-input");
