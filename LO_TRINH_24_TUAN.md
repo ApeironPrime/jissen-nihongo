@@ -1,6 +1,10 @@
 # LỘ TRÌNH 24 TUẦN (6 THÁNG) — LỘT XÁC N5-N4 THỰC CHIẾN → PHỎNG VẤN IT & SANG NHẬT
 
-**Mục tiêu chốt sau 180 ngày:** Đậu phỏng vấn doanh nghiệp IT liên kết của trường và sang Nhật làm việc mà **không cần học vẹt văn mẫu**, có thể tự nghe hiểu câu hỏi thật, tự trình bày đồ án Web/AI và xử lý giao tiếp sinh tồn + công sở hàng ngày.
+> **CẬP NHẬT MỤC TIÊU NGÀY 14/12/2026:** Lộ trình tổng thể đã được nâng cấp lên **1 NĂM (52 TUẦN / 365 NGÀY) LÊN THẲNG JLPT N2 REAL (`14/12/2026 → 05/12/2027`)**.  
+> 👉 Xem bản đầy đủ mới nhất tại [LO_TRINH_1_NAM_N2_REAL.md](file:///d:/Student/Languages/Japanese/lo_trinh_6_thang/LO_TRINH_1_NAM_N2_REAL.md).  
+> Tài liệu 24 tuần dưới đây hiện đóng vai trò **Chặng 1 (Giai đoạn 1–3)** trước khi bước thẳng vào **Giai đoạn 4–5 (Tuần 30–52: N2 Real)**.
+
+**Mục tiêu chốt sau 180 ngày (Chặng 1) & 365 ngày (Chặng 2 N2 Real):** Đậu phỏng vấn doanh nghiệp IT liên kết của trường + vượt **JLPT N3 tự lực (`04/07/2027`)**, sau đó công phá **JLPT N2 REAL (`05/12/2027`)** để sang Nhật làm kỹ sư với năng lực nghe–nói–đọc–viết thực chất.
 
 **Kỷ luật vàng:**
 - Thời lượng tối thiểu: **4 giờ/ngày** (cuối tuần 5–6 giờ), chia đúng 4 ca cố định.
@@ -63,3 +67,11 @@
 - [ ] Thực hiện tối thiểu **10–15 buổi phỏng vấn giả lập không nhìn tài liệu** (với người thật / senpai / AI đóng vai HR & Kỹ sư Nhật).
 - [ ] Chỉnh tác phong phỏng vấn Nhật Bản: âm lượng giọng nói rõ ràng, tốc độ vừa phải, thái độ chân thành (`素直`), không phóng đại quá mức.
 - [ ] **Cột mốc Tuần 24:** Sẵn sàng bước vào vòng phỏng vấn trực tiếp với doanh nghiệp Nhật của trường với tâm thế bình tĩnh, nghe hiểu câu hỏi thật và trả lời linh hoạt.
+
+---
+
+## PHẦN MỞ RỘNG LÊN N2 REAL (TUẦN 25 – TUẦN 52 · XEM CHI TIẾT TẠI `LO_TRINH_1_NAM_N2_REAL.md`)
+
+- **Tuần 25–29 (Ngày 169–203 · đến `04/07/2027`):** Phỏng vấn doanh nghiệp IT thực chiến + thi **JLPT N3 Tự lực** (`135–150+/180`, cấm đoán mò) làm bàn đạp giữa năm.
+- **Tuần 30–44 (Ngày 204–308 · `05/07 – 17/10/2027`):** Công phá cốt lõi **N2 Real** — lũy kế `6.200+ từ`, `1.050 Kanji` (gõ thuần Hiragana), `~190 mẫu N2`, đọc luận điểm Dokkai 900–1.200 chữ & tài liệu Qiita/Zenn, trị dứt điểm Choukai N2 Mondai 3–4–5 (không đề in sẵn) + Shadowing `1.1x`.
+- **Tuần 45–52 (Ngày 309–365 · `18/10 – 05/12/2027`):** Thực chiến **15 đề N2 Full** áp lực thời gian (`125–145+/180`), mổ 100% lỗi sai Kanji/Dokkai/Choukai, hoàn thiện Business Email & thuyết trình kỹ thuật 5 phút trước kỳ thi **JLPT N2 ngày `05/12/2027`**.

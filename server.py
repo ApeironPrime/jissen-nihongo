@@ -21,6 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "docs"
 DAYS_DIR = PUBLIC_DIR / "days"
 DAYS_MANIFEST_FILE = DAYS_DIR / "manifest.json"
+ASSETS_DIR = PUBLIC_DIR / "assets"
 AUDIO_DIR = PUBLIC_DIR / "audio"
 PROGRESS_DIR = BASE_DIR / "progress"
 GLOBAL_PREFS_FILE = PROGRESS_DIR / "global_prefs.json"
@@ -169,6 +170,8 @@ def read_global_prefs() -> dict:
     return {
         "theme": prefs.get("theme", "light"),
         "showFurigana": prefs.get("showFurigana", True),
+        "showSakura": prefs.get("showSakura", True),
+        "starterPokemon": prefs.get("starterPokemon", "electric"),
         "lastActiveDay": prefs.get("lastActiveDay", 1),
     }
 
@@ -181,6 +184,10 @@ def write_day_state(day_num: int, payload: dict) -> None:
         prefs["theme"] = payload["theme"]
     if "showFurigana" in payload:
         prefs["showFurigana"] = bool(payload["showFurigana"])
+    if "showSakura" in payload:
+        prefs["showSakura"] = bool(payload["showSakura"])
+    if "starterPokemon" in payload and isinstance(payload["starterPokemon"], str):
+        prefs["starterPokemon"] = payload["starterPokemon"]
     prefs["lastActiveDay"] = day_num
     _write_json_atomic(GLOBAL_PREFS_FILE, prefs)
 
@@ -347,6 +354,19 @@ class JissenHandler(BaseHTTPRequestHandler):
         if path.startswith("/audio/"):
             self._serve_audio(path)
             return
+
+        if path.startswith("/assets/"):
+            rel_asset = urllib.parse.unquote(path[len("/assets/") :]).lstrip("/\\")
+            ext = Path(rel_asset).suffix.lower()
+            asset_types = {
+                ".webp": "image/webp",
+                ".svg": "image/svg+xml",
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+            }
+            if rel_asset and ".." not in rel_asset and ext in asset_types:
+                self._serve_file(ASSETS_DIR / rel_asset, ASSETS_DIR, asset_types[ext])
+                return
 
         if path in STATIC_FILES:
             rel_name, ctype = STATIC_FILES[path]
