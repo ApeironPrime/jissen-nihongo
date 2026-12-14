@@ -474,9 +474,21 @@
   let speakSeq = 0;
   let speakTimer = null;
 
+  // Disambiguate kanji/number readings commonly mispronounced by browser Japanese TTS
+  // without altering the displayed UI text.
+  function normalizeJapaneseForTts(text) {
+    return String(text || "")
+      .replace(/(^|[^出])来(て|た|たら|たり|ます|ました|ません)/g, "$1き$2")
+      .replace(/([にへ](?:も|は)?)通っ(て|た|たら|たり)/g, "$1かよっ$2")
+      .replace(/([^\d０-９]|^)4人/g, "$1よにん")
+      .replace(/([^\d０-９]|^)4月/g, "$1しがつ")
+      .replace(/([^\d０-９]|^)7月/g, "$1しちがつ")
+      .replace(/([^\d０-９]|^)9月/g, "$1くがつ");
+  }
+
   function speakJapanese(text, rate = 0.92) {
     if (!("speechSynthesis" in window)) return;
-    const cleanText = String(text || "").trim();
+    const cleanText = normalizeJapaneseForTts(String(text || "").trim());
     if (!cleanText) return;
     speakSeq += 1;
     const mySeq = speakSeq;
