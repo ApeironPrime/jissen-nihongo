@@ -946,6 +946,8 @@
             w.vi.toLowerCase().includes(searchQ) ||
             w.kanji.toLowerCase().includes(searchQ) ||
             w.reading.toLowerCase().includes(searchQ) ||
+            (w.hanViet && w.hanViet.toLowerCase().includes(searchQ)) ||
+            (w.hanVietDetail && w.hanVietDetail.toLowerCase().includes(searchQ)) ||
             w.note.toLowerCase().includes(searchQ)
         )
       : v.vocabDeck;
@@ -997,6 +999,7 @@
               <div class="fc-word-row">
                 <div class="fc-word jp">${card.wordHtml}</div>
                 <span class="fc-reading-pill jp">${escapeHtml(card.reading)}</span>
+                ${!hideMeaning && card.hanViet ? `<span class="fc-hv-pill">HV: ${escapeHtml(card.hanViet)}</span>` : ""}
                 <button class="btn btn-sm js-speak" data-text="${escapeHtml(card.reading)}" type="button">Nghe từ</button>
               </div>
 
@@ -1011,6 +1014,7 @@
                   : `
                 <div class="fc-meaning-box">
                   <div class="fc-meaning-vi">${escapeHtml(card.vi)}</div>
+                  ${card.hanVietDetail ? `<div class="fc-hv-detail">Hán Việt: ${escapeHtml(card.hanVietDetail)}</div>` : ""}
                   <div class="fc-note">${escapeHtml(card.note)}</div>
                 </div>
 
@@ -1060,21 +1064,21 @@
               : activeTab === "table"
                 ? `
             <div style="margin-bottom:12px">
-              <input id="vocab-search-input" class="text-input" type="text" value="${escapeHtml(state.vocab.searchQuery || "")}" placeholder="Tìm nhanh tiếng Việt, Hiragana hoặc Kanji (45 từ)..." autocomplete="off" />
+              <input id="vocab-search-input" class="text-input" type="text" value="${escapeHtml(state.vocab.searchQuery || "")}" placeholder="Tìm nhanh tiếng Việt, Hán Việt, Hiragana hoặc Kanji (45 từ)..." autocomplete="off" />
             </div>
             <table class="data-table">
               <thead>
-                <tr><th>Từ vựng</th><th>Hiragana</th><th>Loại từ</th><th>Nghĩa &amp; Lưu ý</th><th>Ví dụ</th><th></th></tr>
+                <tr><th>Từ vựng &amp; Hán Việt</th><th>Hiragana</th><th>Loại từ</th><th>Nghĩa &amp; Lưu ý</th><th>Ví dụ</th><th></th></tr>
               </thead>
               <tbody>
                 ${filteredDeck
                   .map(
                     (w) => `
                   <tr>
-                    <td class="jp" style="font-weight:700;white-space:nowrap">${w.wordHtml}</td>
+                    <td class="jp" style="font-weight:700;white-space:nowrap">${w.wordHtml}${w.hanViet ? `<div class="table-hv">${escapeHtml(w.hanViet)}</div>` : ""}</td>
                     <td class="jp" style="white-space:nowrap">${escapeHtml(w.reading)}</td>
                     <td style="font-size:12px;color:var(--text-muted);white-space:nowrap">${escapeHtml(w.pos)}</td>
-                    <td><strong>${escapeHtml(w.vi)}</strong><div style="font-size:12px;color:var(--text-muted)">${escapeHtml(w.note)}</div></td>
+                    <td><strong>${escapeHtml(w.vi)}</strong>${w.hanVietDetail ? `<div class="fc-hv-detail" style="font-size:11.5px">${escapeHtml(w.hanVietDetail)}</div>` : ""}<div style="font-size:12px;color:var(--text-muted)">${escapeHtml(w.note)}</div></td>
                     <td class="jp" style="font-size:12.5px">${w.exHtml}<div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(w.exVi)}</div></td>
                     <td><button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(w.reading)}" type="button">Nghe</button></td>
                   </tr>
@@ -1157,7 +1161,7 @@
                     ? `
                   <div class="feedback-box ${meaningLastResult.ok ? "is-ok" : "is-err"}">
                     <strong>${meaningLastResult.ok ? "Chuẩn xác!" : "Chưa đúng — từ này được xếp lặp lại."}</strong>
-                    <div class="feedback-ans jp">${meaningLastResult.display}</div>
+                    <div class="feedback-ans jp">${meaningLastResult.display}${meaningLastResult.hanViet ? ` <span class="fc-hv-pill" style="margin-left:4px">${escapeHtml(meaningLastResult.hanViet)}</span>` : ""}</div>
                   </div>
                 `
                     : ""
@@ -1185,7 +1189,8 @@
                   <span class="tag">Cấm đổi sang Kanji</span>
                 </div>
                 <div class="drill-prompt jp" style="font-size:30px;margin-top:10px">${escapeHtml(currentReading.prompt)}</div>
-                <p class="drill-hint">Nghĩa: ${escapeHtml(currentReading.hint)}</p>
+                <p class="drill-hint" style="margin-bottom:${currentReading.hanViet ? "4px" : "12px"}">Nghĩa: ${escapeHtml(currentReading.hint)}</p>
+                ${currentReading.hanViet ? `<p class="drill-hint" style="margin-top:0">Hán Việt: <strong style="color:var(--warn)">${escapeHtml(currentReading.hanViet)}</strong></p>` : ""}
                 <div class="input-row">
                   <input id="ca1-reading-input" class="text-input" type="text" placeholder="Gõ Hiragana thuần (vd: よにん)..." autocomplete="off" />
                   <button id="ca1-reading-submit" class="btn btn-primary" type="button">Kiểm tra</button>
@@ -1373,7 +1378,7 @@
       const val = normalizeJp(mInput.value);
       if (!val) return;
       const ok = currentMeaning.accepted.some((a) => normalizeJp(a) === val);
-      meaningLastResult = { ok, display: currentMeaning.display };
+      meaningLastResult = { ok, display: currentMeaning.display, hanViet: currentMeaning.hanViet || "" };
       meaningQueue.shift();
       if (ok) {
         if (!state.vocab.meaningMastered.includes(currentMeaning.id)) {

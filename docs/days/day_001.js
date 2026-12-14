@@ -67,266 +67,266 @@ window.JISSEN_DAYS[1] = {
     vocabDeck: [
       // Nhóm 1: Đời sống & Thời gian (9 từ)
       {
-        id: "v1", group: "g1", wordHtml: "<ruby>電車<rt>でんしゃ</rt></ruby>", kanji: "電車", reading: "でんしゃ",
+        id: "v1", group: "g1", wordHtml: "<ruby>電車<rt>でんしゃ</rt></ruby>", kanji: "電車", reading: "でんしゃ", hanViet: "ĐIỆN XA", hanVietDetail: "電 ĐIỆN (điện) · 車 XA (xe)",
         pos: "Danh từ", vi: "Tàu điện", note: "Tàu điện mới trễ (電車が遅れる), không nhầm với 駅 (nhà ga).",
         exHtml: "<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>遅<rt>おく</rt></ruby>れました。", exPlain: "電車が遅れました。", exVi: "Tàu điện đã bị trễ."
       },
       {
-        id: "v2", group: "g1", wordHtml: "<ruby>駅<rt>えき</rt></ruby>", kanji: "駅", reading: "えき",
+        id: "v2", group: "g1", wordHtml: "<ruby>駅<rt>えき</rt></ruby>", kanji: "駅", reading: "えき", hanViet: "DỊCH", hanVietDetail: "駅 DỊCH (nhà ga)",
         pos: "Danh từ", vi: "Nhà ga", note: "Dùng chỉ địa điểm: 駅で待つ, 駅に着く.",
         exHtml: "<ruby>駅<rt>えき</rt></ruby>で<ruby>友<rt>とも</rt></ruby>だちを<ruby>待<rt>ま</rt></ruby>ちます。", exPlain: "駅で友だちを待ちます。", exVi: "Tôi đợi bạn ở nhà ga."
       },
       {
-        id: "v3", group: "g1", wordHtml: "この<ruby>近<rt>ちか</rt></ruby>く", kanji: "この近く", reading: "このちかく",
+        id: "v3", group: "g1", wordHtml: "この<ruby>近<rt>ちか</rt></ruby>く", kanji: "この近く", reading: "このちかく", hanViet: "CẬN", hanVietDetail: "近 CẬN (gần)",
         pos: "Danh từ chỉ nơi chốn", vi: "Gần đây (về địa điểm)", note: "Thay cho lỗi dùng 最近 khi hỏi đường/bệnh viện.",
         exHtml: "この<ruby>近<rt>ちか</rt></ruby>くに<ruby>病院<rt>びょういん</rt></ruby>はありますか。", exPlain: "この近くに病院はありますか。", exVi: "Ở gần đây có bệnh viện nào không ạ?"
       },
       {
-        id: "v4", group: "g1", wordHtml: "<ruby>病院<rt>びょういん</rt></ruby>", kanji: "病院", reading: "びょういん",
+        id: "v4", group: "g1", wordHtml: "<ruby>病院<rt>びょういん</rt></ruby>", kanji: "病院", reading: "びょういん", hanViet: "BỆNH VIỆN", hanVietDetail: "病 BỆNH (ốm đau) · 院 VIỆN (viện)",
         pos: "Danh từ", vi: "Bệnh viện", note: "Chú ý trường âm びょう (khác 美容院 びよういん = tiệm tóc).",
         exHtml: "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>病院<rt>びょういん</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。", exPlain: "昨日、病院に行きました。", exVi: "Hôm qua tôi đã đi bệnh viện."
       },
       {
-        id: "v5", group: "g1", wordHtml: "<ruby>昨日<rt>きのう</rt></ruby>", kanji: "昨日", reading: "きのう",
+        id: "v5", group: "g1", wordHtml: "<ruby>昨日<rt>きのう</rt></ruby>", kanji: "昨日", reading: "きのう", hanViet: "TẠC NHẬT", hanVietDetail: "昨 TẠC (qua) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Hôm qua", note: "Đồng âm với 機能 (きのう = chức năng phần mềm).",
         exHtml: "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>からお<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。", exPlain: "昨日の夜からお腹が痛いです。", exVi: "Tôi bị đau bụng từ tối hôm qua."
       },
       {
-        id: "v6", group: "g1", wordHtml: "<ruby>先月<rt>せんげつ</rt></ruby>", kanji: "先月", reading: "せんげつ",
+        id: "v6", group: "g1", wordHtml: "<ruby>先月<rt>せんげつ</rt></ruby>", kanji: "先月", reading: "せんげつ", hanViet: "TIÊN NGUYỆT", hanVietDetail: "先 TIÊN (trước) · 月 NGUYỆT (tháng)",
         pos: "Danh từ thời gian", vi: "Tháng trước", note: "Chữ 月 đọc là げつ trong 先月・今月・来月.",
         exHtml: "<ruby>私<rt>わたし</rt></ruby>は<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>ました。", exPlain: "私は先月、日本に来ました。", exVi: "Tôi đã đến Nhật vào tháng trước."
       },
       {
-        id: "v7", group: "g1", wordHtml: "<ruby>去年<rt>きょねん</rt></ruby>", kanji: "去年", reading: "きょねん",
+        id: "v7", group: "g1", wordHtml: "<ruby>去年<rt>きょねん</rt></ruby>", kanji: "去年", reading: "きょねん", hanViet: "KHỨ NIÊN", hanVietDetail: "去 KHỨ (đã qua) · 年 NIÊN (năm)",
         pos: "Danh từ thời gian", vi: "Năm ngoái", note: "Không có trường âm sau きょ.",
         exHtml: "<ruby>去年<rt>きょねん</rt></ruby>の9<ruby>月<rt>がつ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ました。", exPlain: "去年の9月に来ました。", exVi: "Tôi đã đến vào tháng 9 năm ngoái."
       },
       {
-        id: "v8", group: "g1", wordHtml: "<ruby>半年<rt>はんとし</rt></ruby>", kanji: "半年", reading: "はんとし",
+        id: "v8", group: "g1", wordHtml: "<ruby>半年<rt>はんとし</rt></ruby>", kanji: "半年", reading: "はんとし", hanViet: "BÁN NIÊN", hanVietDetail: "半 BÁN (một nửa) · 年 NIÊN (năm)",
         pos: "Danh từ thời gian", vi: "Nửa năm (6 tháng)", note: "Đọc âm Kun là はんとし (KHÔNG đọc はんねん).",
         exHtml: "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てちょうど<ruby>半年<rt>はんとし</rt></ruby>です。", exPlain: "日本に来てちょうど半年です。", exVi: "Tôi đến Nhật vừa tròn nửa năm."
       },
       {
-        id: "v9", group: "g1", wordHtml: "<ruby>生活<rt>せいかつ</rt></ruby>", kanji: "生活", reading: "せいかつ",
+        id: "v9", group: "g1", wordHtml: "<ruby>生活<rt>せいかつ</rt></ruby>", kanji: "生活", reading: "せいかつ", hanViet: "SINH HOẠT", hanVietDetail: "生 SINH (sống) · 活 HOẠT (hoạt động)",
         pos: "Danh từ / Nhóm 3", vi: "Cuộc sống, sinh hoạt", note: "Cụm hay gặp: 日本の生活に慣れる.",
         exHtml: "<ruby>日本<rt>にほん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>に、もう<ruby>慣<rt>な</rt></ruby>れましたか。", exPlain: "日本の生活に、もう慣れましたか。", exVi: "Bạn đã quen với cuộc sống ở Nhật chưa?"
       },
 
       // Nhóm 2: Trường lớp & Công việc Bài 1 (9 từ)
       {
-        id: "v10", group: "g2", wordHtml: "<ruby>大学<rt>だいがく</rt></ruby>", kanji: "大学", reading: "だいがく",
+        id: "v10", group: "g2", wordHtml: "<ruby>大学<rt>だいがく</rt></ruby>", kanji: "大学", reading: "だいがく", hanViet: "ĐẠI HỌC", hanVietDetail: "大 ĐẠI (lớn) · 学 HỌC (học)",
         pos: "Danh từ", vi: "Trường đại học", note: "Học tại ĐH dùng trợ từ で: 大学でITを勉強しています.",
         exHtml: "<ruby>大学<rt>だいがく</rt></ruby>でITを<ruby>勉強<rt>べんきょう</rt></ruby>しています。", exPlain: "大学でITを勉強しています。", exVi: "Tôi đang học CNTT tại trường đại học."
       },
       {
-        id: "v11", group: "g2", wordHtml: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby>", kanji: "専門学校", reading: "せんもんがっこう",
+        id: "v11", group: "g2", wordHtml: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby>", kanji: "専門学校", reading: "せんもんがっこう", hanViet: "CHUYÊN MÔN HỌC HIỆU", hanVietDetail: "専 CHUYÊN · 門 MÔN · 学 HỌC · 校 HIỆU (trường)",
         pos: "Danh từ", vi: "Trường chuyên môn", note: "Chú ý xúc âm っ ở 学校 (がっこう).",
         exHtml: "ITの<ruby>専門学校<rt>せんもんがっこう</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>っています。", exPlain: "ITの専門学校に通っています。", exVi: "Tôi đang theo học trường chuyên môn CNTT."
       },
       {
-        id: "v12", group: "g2", wordHtml: "<ruby>通<rt>かよ</rt></ruby>う", kanji: "通う", reading: "かよう",
+        id: "v12", group: "g2", wordHtml: "<ruby>通<rt>かよ</rt></ruby>う", kanji: "通う", reading: "かよう", hanViet: "THÔNG", hanVietDetail: "通 THÔNG (qua lại, đi học/đi làm đều)",
         pos: "Động từ Nhóm 1", vi: "Đi học / đi làm đều đặn", note: "Đi với trợ từ に. Thể て: 通って (かよって).",
         exHtml: "<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>大学<rt>だいがく</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>っています。", exPlain: "毎日、大学に通っています。", exVi: "Hàng ngày tôi đang theo học ở đại học."
       },
       {
-        id: "v13", group: "g2", wordHtml: "<ruby>働<rt>はたら</rt></ruby>く", kanji: "働く", reading: "はたらく",
+        id: "v13", group: "g2", wordHtml: "<ruby>働<rt>はたら</rt></ruby>く", kanji: "働く", reading: "はたらく", hanViet: "ĐỘNG", hanVietDetail: "働 ĐỘNG (lao động, làm việc)",
         pos: "Động từ Nhóm 1", vi: "Làm việc", note: "Thể て: 働いて (はたらいて). Thể muốn: 働きたい.",
         exHtml: "<ruby>日本<rt>にほん</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きたいです。", exPlain: "日本の会社で働きたいです。", exVi: "Tôi muốn làm việc tại công ty Nhật."
       },
       {
-        id: "v14", group: "g2", wordHtml: "<ruby>工場<rt>こうじょう</rt></ruby>", kanji: "工場", reading: "こうじょう",
+        id: "v14", group: "g2", wordHtml: "<ruby>工場<rt>こうじょう</rt></ruby>", kanji: "工場", reading: "こうじょう", hanViet: "CÔNG TRƯỜNG", hanVietDetail: "工 CÔNG (công nghiệp) · 場 TRƯỜNG (nơi chốn)",
         pos: "Danh từ", vi: "Nhà máy, công xưởng", note: "Có 2 trường âm こう và じょう.",
         exHtml: "<ruby>工場<rt>こうじょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。", exPlain: "工場で働いています。", exVi: "Tôi đang làm việc ở nhà máy."
       },
       {
-        id: "v15", group: "g2", wordHtml: "<ruby>介護<rt>かいご</rt></ruby>", kanji: "介護", reading: "かいご",
+        id: "v15", group: "g2", wordHtml: "<ruby>介護<rt>かいご</rt></ruby>", kanji: "介護", reading: "かいご", hanViet: "GIỚI HỘ", hanVietDetail: "介 GIỚI (trợ giúp) · 護 HỘ (chăm sóc, bảo vệ)",
         pos: "Danh từ / Nhóm 3", vi: "Hộ lý, chăm sóc điều dưỡng", note: "Từ xuất hiện trong Bài 1 Irodori.",
         exHtml: "<ruby>介護<rt>かいご</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>をしています。", exPlain: "介護の仕事をしています。", exVi: "Tôi đang làm công việc hộ lý."
       },
       {
-        id: "v16", group: "g2", wordHtml: "<ruby>野菜<rt>やさい</rt></ruby>", kanji: "野菜", reading: "やさい",
+        id: "v16", group: "g2", wordHtml: "<ruby>野菜<rt>やさい</rt></ruby>", kanji: "野菜", reading: "やさい", hanViet: "DÃ THÁI", hanVietDetail: "野 DÃ (đồng ruộng) · 菜 THÁI (rau)",
         pos: "Danh từ", vi: "Rau củ", note: "野菜を作る = trồng rau / nấu món rau.",
         exHtml: "<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>野菜<rt>やさい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っています。", exPlain: "毎日、野菜を作っています。", exVi: "Mỗi ngày tôi đều trồng rau."
       },
       {
-        id: "v17", group: "g2", wordHtml: "<ruby>忙<rt>いそが</rt></ruby>しい", kanji: "忙しい", reading: "いそがしい",
+        id: "v17", group: "g2", wordHtml: "<ruby>忙<rt>いそが</rt></ruby>しい", kanji: "忙しい", reading: "いそがしい", hanViet: "MANG", hanVietDetail: "忙 MANG (bận rộn)",
         pos: "Tính từ い", vi: "Bận rộn", note: "Quá khứ: 忙しかったです (いそがしかったです).",
         exHtml: "<ruby>先週<rt>せんしゅう</rt></ruby>は、とても<ruby>忙<rt>いそが</rt></ruby>しかったです。", exPlain: "先週は、とても忙しかったです。", exVi: "Tuần trước tôi đã rất bận."
       },
       {
-        id: "v18", group: "g2", wordHtml: "<ruby>親切<rt>しんせつ</rt></ruby>", kanji: "親切", reading: "しんせつ",
+        id: "v18", group: "g2", wordHtml: "<ruby>親切<rt>しんせつ</rt></ruby>", kanji: "親切", reading: "しんせつ", hanViet: "THÂN THIẾT", hanVietDetail: "親 THÂN (thân cận) · 切 THIẾT (tha thiết, chu đáo)",
         pos: "Tính từ な", vi: "Tốt bụng, nhiệt tình", note: "Dùng khen đồng nghiệp/senpai: みんな親切です.",
         exHtml: "<ruby>先輩<rt>せんぱい</rt></ruby>はみんな<ruby>親切<rt>しんせつ</rt></ruby>です。", exPlain: "先輩はみんな親切です。", exVi: "Các anh chị tiền bối đều rất nhiệt tình."
       },
 
       // Nhóm 3: Sở thích & Ngày nghỉ Bài 2 (9 từ)
       {
-        id: "v19", group: "g3", wordHtml: "<ruby>趣味<rt>しゅみ</rt></ruby>", kanji: "趣味", reading: "しゅみ",
+        id: "v19", group: "g3", wordHtml: "<ruby>趣味<rt>しゅみ</rt></ruby>", kanji: "趣味", reading: "しゅみ", hanViet: "THÚ VỊ", hanVietDetail: "趣 THÚ (hứng thú) · 味 VỊ (cảm vị, sở thích)",
         pos: "Danh từ", vi: "Sở thích", note: "Mẫu phỏng vấn: 趣味は V-ることです.",
         exHtml: "<ruby>私<rt>わたし</rt></ruby>の<ruby>趣味<rt>しゅみ</rt></ruby>は<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることです。", exPlain: "私の趣味は映画を見ることです。", exVi: "Sở thích của tôi là xem phim."
       },
       {
-        id: "v20", group: "g3", wordHtml: "<ruby>映画<rt>えいが</rt></ruby>", kanji: "映画", reading: "えいが",
+        id: "v20", group: "g3", wordHtml: "<ruby>映画<rt>えいが</rt></ruby>", kanji: "映画", reading: "えいが", hanViet: "ÁNH HỌA", hanVietDetail: "映 ÁNH (chiếu) · 画 HỌA (hình ảnh)",
         pos: "Danh từ", vi: "Phim ảnh", note: "Đi với động từ 見る (みる).",
         exHtml: "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>はよく<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ます。", exPlain: "休みの日はよく映画を見ます。", exVi: "Ngày nghỉ tôi hay xem phim."
       },
       {
-        id: "v21", group: "g3", wordHtml: "<ruby>音楽<rt>おんがく</rt></ruby>", kanji: "音楽", reading: "おんがく",
+        id: "v21", group: "g3", wordHtml: "<ruby>音楽<rt>おんがく</rt></ruby>", kanji: "音楽", reading: "おんがく", hanViet: "ÂM NHẠC", hanVietDetail: "音 ÂM (âm thanh) · 楽 NHẠC (âm nhạc)",
         pos: "Danh từ", vi: "Âm nhạc", note: "Đi với động từ 聞く (きく).",
         exHtml: "コードを書(か)きながら<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きます。", exPlain: "コードを書きながら音楽を聞きます。", exVi: "Tôi vừa viết code vừa nghe nhạc."
       },
       {
-        id: "v22", group: "g3", wordHtml: "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>る", kanji: "写真を撮る", reading: "しゃしんをとる",
+        id: "v22", group: "g3", wordHtml: "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>る", kanji: "写真を撮る", reading: "しゃしんをとる", hanViet: "TẢ CHÂN · TOÁT", hanVietDetail: "写 TẢ (chép) · 真 CHÂN (thật) · 撮 TOÁT (bắt/chụp)",
         pos: "Động từ Nhóm 1", vi: "Chụp ảnh", note: "撮る nhóm 1 → thể て là 撮って (とって).",
         exHtml: "<ruby>旅行<rt>りょこう</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>きです。", exPlain: "旅行で写真を撮るのが好きです。", exVi: "Tôi thích chụp ảnh khi đi du lịch."
       },
       {
-        id: "v23", group: "g3", wordHtml: "<ruby>旅行<rt>りょこう</rt></ruby>", kanji: "旅行", reading: "りょこう",
+        id: "v23", group: "g3", wordHtml: "<ruby>旅行<rt>りょこう</rt></ruby>", kanji: "旅行", reading: "りょこう", hanViet: "LỮ HÀNH", hanVietDetail: "旅 LỮ (lữ khách) · 行 HÀNH (đi lại)",
         pos: "Danh từ / Nhóm 3", vi: "Du lịch", note: "Có trường âm ở こう.",
         exHtml: "いろいろな<ruby>国<rt>くに</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>したいです。", exPlain: "いろいろな国へ旅行したいです。", exVi: "Tôi muốn đi du lịch nhiều nước khác nhau."
       },
       {
-        id: "v24", group: "g3", wordHtml: "<ruby>体育館<rt>たいいくかん</rt></ruby>", kanji: "体育館", reading: "たいいくかん",
+        id: "v24", group: "g3", wordHtml: "<ruby>体育館<rt>たいいくかん</rt></ruby>", kanji: "体育館", reading: "たいいくかん", hanViet: "THỂ DỤC QUÁN", hanVietDetail: "体 THỂ (cơ thể) · 育 DỤC (rèn luyện) · 館 QUÁN (tòa nhà)",
         pos: "Danh từ", vi: "Nhà thể chất", note: "Đọc tách rõ たい・いく・かん.",
         exHtml: "<ruby>市<rt>し</rt></ruby>の<ruby>体育館<rt>たいいくかん</rt></ruby>でスポーツをします。", exPlain: "市の体育館でスポーツをします。", exVi: "Tôi chơi thể thao ở nhà thể chất thành phố."
       },
       {
-        id: "v25", group: "g3", wordHtml: "<ruby>夕方<rt>ゆうがた</rt></ruby>", kanji: "夕方", reading: "ゆうがた",
+        id: "v25", group: "g3", wordHtml: "<ruby>夕方<rt>ゆうがた</rt></ruby>", kanji: "夕方", reading: "ゆうがた", hanViet: "TỊCH PHƯƠNG", hanVietDetail: "夕 TỊCH (chiều tà) · 方 PHƯƠNG (lúc/phía)",
         pos: "Danh từ thời gian", vi: "Chiều tối (khoảng 16h–18h)", note: "Chú ý trường âm ゆう.",
         exHtml: "<ruby>夕方<rt>ゆうがた</rt></ruby>までバドミントンをします。", exPlain: "夕方までバドミントンをします。", exVi: "Tôi chơi cầu lông đến chiều tối."
       },
       {
-        id: "v26", group: "g3", wordHtml: "<ruby>出<rt>で</rt></ruby>かける", kanji: "出かける", reading: "でかける",
+        id: "v26", group: "g3", wordHtml: "<ruby>出<rt>で</rt></ruby>かける", kanji: "出かける", reading: "でかける", hanViet: "XUẤT", hanVietDetail: "出 XUẤT (ra ngoài)",
         pos: "Động từ Nhóm 2", vi: "Đi ra ngoài (chơi/công việc)", note: "Nhóm 2: 出かけて・出かけるの.",
         exHtml: "<ruby>出<rt>で</rt></ruby>かけるのは、あまり<ruby>好<rt>す</rt></ruby>きじゃありません。", exPlain: "出かけるのは、あまり好きじゃありません。", exVi: "Tôi không thích đi ra ngoài cho lắm."
       },
       {
-        id: "v27", group: "g3", wordHtml: "<ruby>家族<rt>かぞく</rt></ruby>", kanji: "家族", reading: "かぞく",
+        id: "v27", group: "g3", wordHtml: "<ruby>家族<rt>かぞく</rt></ruby>", kanji: "家族", reading: "かぞく", hanViet: "GIA TỘC", hanVietDetail: "家 GIA (nhà) · 族 TỘC (gia đình, họ hàng)",
         pos: "Danh từ", vi: "Gia đình", note: "Nói số người: 家族は4人(よにん)です.",
         exHtml: "<ruby>私<rt>わたし</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>は4<ruby>人<rt>にん</rt></ruby>です。", exPlain: "私の家族は4人です。", exVi: "Gia đình tôi có 4 người."
       },
 
       // Nhóm 4: Động từ & Tính từ Cốt lõi (9 từ)
       {
-        id: "v28", group: "g4", wordHtml: "<ruby>遅<rt>おく</rt></ruby>れる", kanji: "遅れる", reading: "おくれる",
+        id: "v28", group: "g4", wordHtml: "<ruby>遅<rt>おく</rt></ruby>れる", kanji: "遅れる", reading: "おくれる", hanViet: "TRÌ", hanVietDetail: "遅 TRÌ (chậm trễ)",
         pos: "Động từ Nhóm 2", vi: "Đến muộn / Trễ", note: "Thể て: 遅れて, quá khứ: 遅れた (KHÔNG có 遅た!).",
         exHtml: "10<ruby>分<rt>ぷん</rt></ruby><ruby>遅<rt>おく</rt></ruby>れます。すみません。", exPlain: "10分遅れます。すみません。", exVi: "Tôi sẽ đến muộn 10 phút. Xin lỗi."
       },
       {
-        id: "v29", group: "g4", wordHtml: "<ruby>慣<rt>な</rt></ruby>れる", kanji: "慣れる", reading: "なれる",
+        id: "v29", group: "g4", wordHtml: "<ruby>慣<rt>な</rt></ruby>れる", kanji: "慣れる", reading: "なれる", hanViet: "QUÁN", hanVietDetail: "慣 QUÁN (quen thuộc, tập quán)",
         pos: "Động từ Nhóm 2", vi: "Quen với", note: "Luôn đi với trợ từ に: ～に慣れる.",
         exHtml: "<ruby>仕事<rt>しごと</rt></ruby>にもう<ruby>慣<rt>な</rt></ruby>れました。", exPlain: "仕事にもう慣れました。", exVi: "Tôi đã quen với công việc rồi."
       },
       {
-        id: "v30", group: "g4", wordHtml: "<ruby>入<rt>い</rt></ruby>れる", kanji: "入れる", reading: "いれる",
+        id: "v30", group: "g4", wordHtml: "<ruby>入<rt>い</rt></ruby>れる", kanji: "入れる", reading: "いれる", hanViet: "NHẬP", hanVietDetail: "入 NHẬP (đưa vào, dồn vào)",
         pos: "Động từ Nhóm 2", vi: "Bỏ vào / Dồn (tâm huyết)", note: "Cụm phỏng vấn: 力を入れる (ちからをいれる).",
         exHtml: "<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>入<rt>い</rt></ruby>れています。", exPlain: "日本語の勉強に力を入れています。", exVi: "Tôi đang dồn tâm huyết vào việc học tiếng Nhật."
       },
       {
-        id: "v31", group: "g4", wordHtml: "<ruby>待<rt>ま</rt></ruby>つ", kanji: "待つ", reading: "まつ",
+        id: "v31", group: "g4", wordHtml: "<ruby>待<rt>ま</rt></ruby>つ", kanji: "待つ", reading: "まつ", hanViet: "ĐÃI", hanVietDetail: "待 ĐÃI (chờ đợi)",
         pos: "Động từ Nhóm 1", vi: "Chờ đợi", note: "Thể て: 待って (まって). Nhờ chờ: 待っていただけますか.",
         exHtml: "<ruby>少<rt>すこ</rt></ruby>し<ruby>待<rt>ま</rt></ruby>っていただけますか。", exPlain: "少し待っていただけますか。", exVi: "Anh/chị chờ một chút giúp em được không ạ?"
       },
       {
-        id: "v32", group: "g4", wordHtml: "<ruby>作<rt>つく</rt></ruby>る", kanji: "作る", reading: "つくる",
+        id: "v32", group: "g4", wordHtml: "<ruby>作<rt>つく</rt></ruby>る", kanji: "作る", reading: "つくる", hanViet: "TÁC", hanVietDetail: "作 TÁC (làm ra, chế tác)",
         pos: "Động từ Nhóm 1", vi: "Làm, chế tạo, tạo ra", note: "Thể て: 作って (つくって).",
         exHtml: "いいサービスを<ruby>作<rt>つく</rt></ruby>りたいです。", exPlain: "いいサービスを作りたいです。", exVi: "Tôi muốn tạo ra dịch vụ tốt."
       },
       {
-        id: "v33", group: "g4", wordHtml: "<ruby>習<rt>なら</rt></ruby>う", kanji: "習う", reading: "ならう",
+        id: "v33", group: "g4", wordHtml: "<ruby>習<rt>なら</rt></ruby>う", kanji: "習う", reading: "ならう", hanViet: "TẬP", hanVietDetail: "習 TẬP (học tập từ người khác)",
         pos: "Động từ Nhóm 1", vi: "Học (từ ai đó / kỹ năng)", note: "Thể て: 習って (ならって).",
         exHtml: "<ruby>先生<rt>せんせい</rt></ruby>に<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>習<rt>なら</rt></ruby>っています。", exPlain: "先生に日本語を習っています。", exVi: "Tôi đang học tiếng Nhật với thầy/cô."
       },
       {
-        id: "v34", group: "g4", wordHtml: "<ruby>大変<rt>たいへん</rt></ruby>", kanji: "大変", reading: "たいへん",
+        id: "v34", group: "g4", wordHtml: "<ruby>大変<rt>たいへん</rt></ruby>", kanji: "大変", reading: "たいへん", hanViet: "ĐẠI BIẾN", hanVietDetail: "大 ĐẠI (lớn) · 変 BIẾN (vất vả, biến cố)",
         pos: "Tính từ な", vi: "Vất vả, khó khăn", note: "Quá khứ: 大変でした.",
         exHtml: "チーム<ruby>開発<rt>かいはつ</rt></ruby>は<ruby>大変<rt>たいへん</rt></ruby>でしたが、<ruby>楽<rt>たの</rt></ruby>しかったです。", exPlain: "チーム開発は大変でしたが、楽しかったです。", exVi: "Phát triển nhóm tuy vất vả nhưng rất vui."
       },
       {
-        id: "v35", group: "g4", wordHtml: "<ruby>疲<rt>つか</rt></ruby>れる", kanji: "疲れる", reading: "つかれる",
+        id: "v35", group: "g4", wordHtml: "<ruby>疲<rt>つか</rt></ruby>れる", kanji: "疲れる", reading: "つかれる", hanViet: "BÌ", hanVietDetail: "疲 BÌ (mệt mỏi, bì lao)",
         pos: "Động từ Nhóm 2", vi: "Mệt mỏi", note: "Thường nói ở hiện tại/quá khứ: 疲れました.",
         exHtml: "<ruby>今日<rt>きょう</rt></ruby>はちょっと<ruby>疲<rt>つか</rt></ruby>れました。", exPlain: "今日はちょっと疲れました。", exVi: "Hôm nay tôi hơi mệt một chút."
       },
       {
-        id: "v36", group: "g4", wordHtml: "<ruby>苦手<rt>にがて</rt></ruby>", kanji: "苦手", reading: "にがて",
+        id: "v36", group: "g4", wordHtml: "<ruby>苦手<rt>にがて</rt></ruby>", kanji: "苦手", reading: "にがて", hanViet: "KHỔ THỦ", hanVietDetail: "苦 KHỔ (khổ/kém) · 手 THỦ (tay → không thuận tay)",
         pos: "Tính từ な", vi: "Kém, yếu, không giỏi", note: "Lịch sự hơn dùng 下手 (へた) khi tự nhận điểm yếu.",
         exHtml: "<ruby>会話<rt>かいわ</rt></ruby>はまだちょっと<ruby>苦手<rt>にがて</rt></ruby>です。", exPlain: "会話はまだちょっと苦手です。", exVi: "Hội thoại của tôi vẫn còn hơi kém ạ."
       },
 
       // Nhóm 5: Từ vựng CNTT & Phỏng vấn (9 từ)
       {
-        id: "v37", group: "g5", wordHtml: "<ruby>開発<rt>かいはつ</rt></ruby>する", kanji: "開発する", reading: "かいはつする",
+        id: "v37", group: "g5", wordHtml: "<ruby>開発<rt>かいはつ</rt></ruby>する", kanji: "開発する", reading: "かいはつする", hanViet: "KHAI PHÁT", hanVietDetail: "開 KHAI (mở) · 発 PHÁT (phát triển)",
         pos: "Động từ Nhóm 3", vi: "Phát triển (phần mềm, hệ thống)", note: "Chữ 開 (khai) khác chữ 間 (あいだ).",
         exHtml: "4<ruby>人<rt>にん</rt></ruby>でWebアプリを<ruby>開発<rt>かいはつ</rt></ruby>しました。", exPlain: "4人でWebアプリを開発しました。", exVi: "Tôi đã phát triển Web app cùng nhóm 4 người."
       },
       {
-        id: "v38", group: "g5", wordHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>", kanji: "仕様書", reading: "しようしょ",
+        id: "v38", group: "g5", wordHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>", kanji: "仕様書", reading: "しようしょ", hanViet: "SĨ DƯƠNG THƯ", hanVietDetail: "仕 SĨ (cách) · 様 DƯƠNG (mẫu) · 書 THƯ (tài liệu)",
         pos: "Danh từ", vi: "Tài liệu đặc tả kỹ thuật (spec)", note: "Chú ý chữ 書 đọc しょ (KHÔNG đọc か).",
         exHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しました。", exPlain: "仕様書を確認しました。", exVi: "Tôi đã kiểm tra tài liệu đặc tả."
       },
       {
-        id: "v39", group: "g5", wordHtml: "<ruby>確認<rt>かくにん</rt></ruby>する", kanji: "確認する", reading: "かくにんする",
+        id: "v39", group: "g5", wordHtml: "<ruby>確認<rt>かくにん</rt></ruby>する", kanji: "確認する", reading: "かくにんする", hanViet: "XÁC NHẬN", hanVietDetail: "確 XÁC (chắc chắn) · 認 NHẬN (kiểm tra, nhìn nhận)",
         pos: "Động từ Nhóm 3", vi: "Xác nhận, kiểm tra", note: "Thể nhờ vả lịch sự: 確認していただけますか.",
         exHtml: "ログイン<ruby>機能<rt>きのう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していただけますか。", exPlain: "ログイン機能を確認していただけますか。", exVi: "Anh/chị kiểm tra giúp em chức năng đăng nhập được không ạ?"
       },
       {
-        id: "v40", group: "g5", wordHtml: "<ruby>機能<rt>きのう</rt></ruby>", kanji: "機能", reading: "きのう",
+        id: "v40", group: "g5", wordHtml: "<ruby>機能<rt>きのう</rt></ruby>", kanji: "機能", reading: "きのう", hanViet: "CƠ NĂNG", hanVietDetail: "機 CƠ (máy móc) · 能 NĂNG (khả năng/chức năng)",
         pos: "Danh từ", vi: "Chức năng (feature)", note: "Đồng âm với 昨日 (hôm qua), phân biệt theo ngữ cảnh.",
         exHtml: "ログイン<ruby>機能<rt>きのう</rt></ruby>が<ruby>終<rt>お</rt></ruby>わりました。", exPlain: "ログイン機能が終わりました。", exVi: "Chức năng đăng nhập đã làm xong rồi."
       },
       {
-        id: "v41", group: "g5", wordHtml: "<ruby>質問<rt>しつもん</rt></ruby>する", kanji: "質問する", reading: "しつもんする",
+        id: "v41", group: "g5", wordHtml: "<ruby>質問<rt>しつもん</rt></ruby>する", kanji: "質問する", reading: "しつもんする", hanViet: "CHẤT VẤN", hanVietDetail: "質 CHẤT (hỏi vặn) · 問 VẤN (câu hỏi)",
         pos: "Động từ Nhóm 3", vi: "Đặt câu hỏi", note: "Xin phép hỏi: 質問してもよろしいでしょうか.",
         exHtml: "一つ<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。", exPlain: "一つ質問してもよろしいでしょうか。", exVi: "Em xin phép hỏi một câu có được không ạ?"
       },
       {
-        id: "v42", group: "g5", wordHtml: "<ruby>理由<rt>りゆう</rt></ruby>", kanji: "理由", reading: "りゆう",
+        id: "v42", group: "g5", wordHtml: "<ruby>理由<rt>りゆう</rt></ruby>", kanji: "理由", reading: "りゆう", hanViet: "LÝ DO", hanVietDetail: "理 LÝ (lẽ) · 由 DO (nguyên do)",
         pos: "Danh từ", vi: "Lý do", note: "Chữ 由 đọc ゆう (có trường âm).",
         exHtml: "<ruby>日本<rt>にほん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>きたい<ruby>理由<rt>りゆう</rt></ruby>は〜からです。", exPlain: "日本で働きたい理由は〜からです。", exVi: "Lý do tôi muốn làm việc ở Nhật là vì..."
       },
       {
-        id: "v43", group: "g5", wordHtml: "<ruby>方法<rt>ほうほう</rt></ruby>", kanji: "方法", reading: "ほうほう",
+        id: "v43", group: "g5", wordHtml: "<ruby>方法<rt>ほうほう</rt></ruby>", kanji: "方法", reading: "ほうほう", hanViet: "PHƯƠNG PHÁP", hanVietDetail: "方 PHƯƠNG (hướng) · 法 PHÁP (cách thức)",
         pos: "Danh từ", vi: "Phương pháp, cách làm", note: "2 trường âm liên tiếp: ほう・ほう.",
         exHtml: "いいサービスを<ruby>作<rt>つく</rt></ruby>る<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びたいです。", exPlain: "いいサービスを作る方法を学びたいです。", exVi: "Tôi muốn học phương pháp tạo ra dịch vụ tốt."
       },
       {
-        id: "v44", group: "g5", wordHtml: "<ruby>経験<rt>けいけん</rt></ruby>", kanji: "経験", reading: "けいけん",
+        id: "v44", group: "g5", wordHtml: "<ruby>経験<rt>けいけん</rt></ruby>", kanji: "経験", reading: "けいけん", hanViet: "KINH NGHIỆM", hanVietDetail: "経 KINH (trải qua) · 験 NGHIỆM (kiểm nghiệm)",
         pos: "Danh từ / Nhóm 3", vi: "Kinh nghiệm", note: "Từ chốt trong câu ガクチカ: ～を開発した経験です.",
         exHtml: "チームで<ruby>開発<rt>かいはつ</rt></ruby>した<ruby>経験<rt>けいけん</rt></ruby>があります。", exPlain: "チームで開発した経験があります。", exVi: "Tôi có kinh nghiệm phát triển theo nhóm."
       },
       {
-        id: "v45", group: "g5", wordHtml: "<ruby>力<rt>ちから</rt></ruby>", kanji: "力", reading: "ちから",
+        id: "v45", group: "g5", wordHtml: "<ruby>力<rt>ちから</rt></ruby>", kanji: "力", reading: "ちから", hanViet: "LỰC", hanVietDetail: "力 LỰC (sức lực, tâm huyết)",
         pos: "Danh từ", vi: "Sức lực, tâm huyết", note: "Đứng một mình đọc ちから (KHÔNG đọc りょく).",
         exHtml: "<ruby>大学<rt>だいがく</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>力<rt>ちから</rt></ruby>を<ruby>入<rt>い</rt></ruby>れたことです。", exPlain: "大学で一番力を入れたことです。", exVi: "Là điều tôi đã dồn nhiều tâm huyết nhất ở đại học."
       }
     ],
 
     meaningRecallQuiz: [
-      { id: "mq1", viPrompt: "Tàu điện", posHint: "Danh từ (không phải 駅)", contextClue: "[ ___ ] が遅れました。", accepted: ["でんしゃ", "電車"], display: "<ruby>電車<rt>でんしゃ</rt></ruby> (でんしゃ)", reading: "でんしゃ" },
-      { id: "mq2", viPrompt: "Gần đây (về địa điểm)", posHint: "Cụm từ nơi chốn (không phải 最近)", contextClue: "[ ___ ] に病院はありますか。", accepted: ["このちかく", "この近く", "ちかく", "近く"], display: "この<ruby>近<rt>ちか</rt></ruby>く (このちかく)", reading: "このちかく" },
-      { id: "mq3", viPrompt: "Bệnh viện", posHint: "Danh từ", contextClue: "この近くに [ ___ ] はありますか。", accepted: ["びょういん", "病院"], display: "<ruby>病院<rt>びょういん</rt></ruby> (びょういん)", reading: "びょういん" },
-      { id: "mq4", viPrompt: "Nửa năm", posHint: "Danh từ thời gian", contextClue: "ちょうど [ ___ ] です。", accepted: ["はんとし", "半年"], display: "<ruby>半年<rt>はんとし</rt></ruby> (はんとし)", reading: "はんとし" },
-      { id: "mq5", viPrompt: "Cuộc sống, sinh hoạt", posHint: "Danh từ", contextClue: "日本の [ ___ ] に慣れましたか。", accepted: ["せいかつ", "生活"], display: "<ruby>生活<rt>せいかつ</rt></ruby> (せいかつ)", reading: "せいかつ" },
-      { id: "mq6", viPrompt: "Trường chuyên môn", posHint: "Danh từ", contextClue: "[ ___ ] に通っています。", accepted: ["せんもんがっこう", "専門学校"], display: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby> (せんもんがっこう)", reading: "せんもんがっこう" },
-      { id: "mq7", viPrompt: "Đi học / đi làm đều đặn (thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "毎日、大学に [ ___ ]。", accepted: ["かよう", "通う"], display: "<ruby>通<rt>かよ</rt></ruby>う (かよう)", reading: "かよう" },
-      { id: "mq8", viPrompt: "Làm việc (thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "日本の会社で [ ___ ] たいです。", accepted: ["はたらく", "働く"], display: "<ruby>働<rt>はたら</rt></ruby>く (はたらく)", reading: "はたらく" },
-      { id: "mq9", viPrompt: "Bận rộn", posHint: "Tính từ い", contextClue: "仕事はとても [ ___ ] です。", accepted: ["いそがしい", "忙しい"], display: "<ruby>忙<rt>いそが</rt></ruby>しい (いそがしい)", reading: "いそがしい" },
-      { id: "mq10", viPrompt: "Tốt bụng, nhiệt tình", posHint: "Tính từ な", contextClue: "みんな [ ___ ] です。", accepted: ["しんせつ", "親切"], display: "<ruby>親切<rt>しんせつ</rt></ruby> (しんせつ)", reading: "しんせつ" },
-      { id: "mq11", viPrompt: "Sở thích", posHint: "Danh từ", contextClue: "[ ___ ] は映画を見ることです。", accepted: ["しゅみ", "趣味"], display: "<ruby>趣味<rt>しゅみ</rt></ruby> (しゅみ)", reading: "しゅみ" },
-      { id: "mq12", viPrompt: "Chụp ảnh (cả cụm từ điển)", posHint: "Cụm động từ", contextClue: "旅行で [ ___ ] のが好きです。", accepted: ["しゃしんをとる", "写真を撮る"], display: "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>る (しゃしんをとる)", reading: "しゃしんをとる" },
-      { id: "mq13", viPrompt: "Nhà thể chất", posHint: "Danh từ", contextClue: "市の [ ___ ] でバドミントンをします。", accepted: ["たいいくかん", "体育館"], display: "<ruby>体育館<rt>たいいくかん</rt></ruby> (たいいくかん)", reading: "たいいくかん" },
-      { id: "mq14", viPrompt: "Đi ra ngoài (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "[ ___ ] のはあまり好きじゃありません。", accepted: ["でかける", "出かける"], display: "<ruby>出<rt>で</rt></ruby>かける (でかける)", reading: "でかける" },
-      { id: "mq15", viPrompt: "Đến muộn / Trễ (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "電車が [ ___ ] ので、10分遅れます。", accepted: ["おくれる", "遅れる"], display: "<ruby>遅<rt>おく</rt></ruby>れる (おくれる)", reading: "おくれる" },
-      { id: "mq16", viPrompt: "Quen với (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "日本の生活に [ ___ ]。", accepted: ["なれる", "慣れる"], display: "<ruby>慣<rt>な</rt></ruby>れる (なれる)", reading: "なれる" },
-      { id: "mq17", viPrompt: "Vất vả, khó khăn", posHint: "Tính từ な", contextClue: "毎日、とても [ ___ ] です。", accepted: ["たいへん", "大変"], display: "<ruby>大変<rt>たいへん</rt></ruby> (たいへん)", reading: "たいへん" },
-      { id: "mq18", viPrompt: "Kém, yếu (tự nhận điểm yếu lịch sự)", posHint: "Tính từ な", contextClue: "会話はまだちょっと [ ___ ] です。", accepted: ["にがて", "苦手"], display: "<ruby>苦手<rt>にがて</rt></ruby> (にがて)", reading: "にがて" },
-      { id: "mq19", viPrompt: "Phát triển (phần mềm/app, bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "Webアプリを [ ___ ] します。", accepted: ["かいはつ", "開発", "かいはつする", "開発する"], display: "<ruby>開発<rt>かいはつ</rt></ruby>(する)", reading: "かいはつする" },
-      { id: "mq20", viPrompt: "Tài liệu đặc tả kỹ thuật (spec)", posHint: "Danh từ", contextClue: "[ ___ ] を確認しました。", accepted: ["しようしょ", "仕様書"], display: "<ruby>仕様書<rt>しようしょ</rt></ruby> (しようしょ)", reading: "しようしょ" },
-      { id: "mq21", viPrompt: "Xác nhận, kiểm tra (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] していただけますか。", accepted: ["かくにん", "確認", "かくにんする", "確認する"], display: "<ruby>確認<rt>かくにん</rt></ruby>(する)", reading: "かくにんする" },
-      { id: "mq22", viPrompt: "Chức năng (feature)", posHint: "Danh từ", contextClue: "ログイン [ ___ ] が終わりました。", accepted: ["きのう", "機能"], display: "<ruby>機能<rt>きのう</rt></ruby> (きのう)", reading: "きのう" },
-      { id: "mq23", viPrompt: "Đặt câu hỏi / Câu hỏi (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] してもよろしいでしょうか。", accepted: ["しつもん", "質問", "しつもんする", "質問する"], display: "<ruby>質問<rt>しつもん</rt></ruby>(する)", reading: "しつもんする" },
-      { id: "mq24", viPrompt: "Lý do", posHint: "Danh từ", contextClue: "日本で働きたい [ ___ ] は〜からです。", accepted: ["りゆう", "理由"], display: "<ruby>理由<rt>りゆう</rt></ruby> (りゆう)", reading: "りゆう" },
-      { id: "mq25", viPrompt: "Kinh nghiệm", posHint: "Danh từ", contextClue: "Webアプリを開発した [ ___ ] です。", accepted: ["けいけん", "経験"], display: "<ruby>経験<rt>けいけん</rt></ruby> (けいけん)", reading: "けいけん" }
+      { id: "mq1", viPrompt: "Tàu điện", posHint: "Danh từ (không phải 駅)", contextClue: "[ ___ ] が遅れました。", accepted: ["でんしゃ", "電車"], display: "<ruby>電車<rt>でんしゃ</rt></ruby> (でんしゃ)", hanViet: "ĐIỆN XA", reading: "でんしゃ" },
+      { id: "mq2", viPrompt: "Gần đây (về địa điểm)", posHint: "Cụm từ nơi chốn (không phải 最近)", contextClue: "[ ___ ] に病院はありますか。", accepted: ["このちかく", "この近く", "ちかく", "近く"], display: "この<ruby>近<rt>ちか</rt></ruby>く (このちかく)", hanViet: "CẬN", reading: "このちかく" },
+      { id: "mq3", viPrompt: "Bệnh viện", posHint: "Danh từ", contextClue: "この近くに [ ___ ] はありますか。", accepted: ["びょういん", "病院"], display: "<ruby>病院<rt>びょういん</rt></ruby> (びょういん)", hanViet: "BỆNH VIỆN", reading: "びょういん" },
+      { id: "mq4", viPrompt: "Nửa năm", posHint: "Danh từ thời gian", contextClue: "ちょうど [ ___ ] です。", accepted: ["はんとし", "半年"], display: "<ruby>半年<rt>はんとし</rt></ruby> (はんとし)", hanViet: "BÁN NIÊN", reading: "はんとし" },
+      { id: "mq5", viPrompt: "Cuộc sống, sinh hoạt", posHint: "Danh từ", contextClue: "日本の [ ___ ] に慣れましたか。", accepted: ["せいかつ", "生活"], display: "<ruby>生活<rt>せいかつ</rt></ruby> (せいかつ)", hanViet: "SINH HOẠT", reading: "せいかつ" },
+      { id: "mq6", viPrompt: "Trường chuyên môn", posHint: "Danh từ", contextClue: "[ ___ ] に通っています。", accepted: ["せんもんがっこう", "専門学校"], display: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby> (せんもんがっこう)", hanViet: "CHUYÊN MÔN HỌC HIỆU", reading: "せんもんがっこう" },
+      { id: "mq7", viPrompt: "Đi học / đi làm đều đặn (thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "毎日、大学に [ ___ ]。", accepted: ["かよう", "通う"], display: "<ruby>通<rt>かよ</rt></ruby>う (かよう)", hanViet: "THÔNG", reading: "かよう" },
+      { id: "mq8", viPrompt: "Làm việc (thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "日本の会社で [ ___ ] たいです。", accepted: ["はたらく", "働く"], display: "<ruby>働<rt>はたら</rt></ruby>く (はたらく)", hanViet: "ĐỘNG", reading: "はたらく" },
+      { id: "mq9", viPrompt: "Bận rộn", posHint: "Tính từ い", contextClue: "仕事はとても [ ___ ] です。", accepted: ["いそがしい", "忙しい"], display: "<ruby>忙<rt>いそが</rt></ruby>しい (いそがしい)", hanViet: "MANG", reading: "いそがしい" },
+      { id: "mq10", viPrompt: "Tốt bụng, nhiệt tình", posHint: "Tính từ な", contextClue: "みんな [ ___ ] です。", accepted: ["しんせつ", "親切"], display: "<ruby>親切<rt>しんせつ</rt></ruby> (しんせつ)", hanViet: "THÂN THIẾT", reading: "しんせつ" },
+      { id: "mq11", viPrompt: "Sở thích", posHint: "Danh từ", contextClue: "[ ___ ] は映画を見ることです。", accepted: ["しゅみ", "趣味"], display: "<ruby>趣味<rt>しゅみ</rt></ruby> (しゅみ)", hanViet: "THÚ VỊ", reading: "しゅみ" },
+      { id: "mq12", viPrompt: "Chụp ảnh (cả cụm từ điển)", posHint: "Cụm động từ", contextClue: "旅行で [ ___ ] のが好きです。", accepted: ["しゃしんをとる", "写真を撮る"], display: "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>る (しゃしんをとる)", hanViet: "TẢ CHÂN · TOÁT", reading: "しゃしんをとる" },
+      { id: "mq13", viPrompt: "Nhà thể chất", posHint: "Danh từ", contextClue: "市の [ ___ ] でバドミントンをします。", accepted: ["たいいくかん", "体育館"], display: "<ruby>体育館<rt>たいいくかん</rt></ruby> (たいいくかん)", hanViet: "THỂ DỤC QUÁN", reading: "たいいくかん" },
+      { id: "mq14", viPrompt: "Đi ra ngoài (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "[ ___ ] のはあまり好きじゃありません。", accepted: ["でかける", "出かける"], display: "<ruby>出<rt>で</rt></ruby>かける (でかける)", hanViet: "XUẤT", reading: "でかける" },
+      { id: "mq15", viPrompt: "Đến muộn / Trễ (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "電車が [ ___ ] ので、10分遅れます。", accepted: ["おくれる", "遅れる"], display: "<ruby>遅<rt>おく</rt></ruby>れる (おくれる)", hanViet: "TRÌ", reading: "おくれる" },
+      { id: "mq16", viPrompt: "Quen với (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "日本の生活に [ ___ ]。", accepted: ["なれる", "慣れる"], display: "<ruby>慣<rt>な</rt></ruby>れる (なれる)", hanViet: "QUÁN", reading: "なれる" },
+      { id: "mq17", viPrompt: "Vất vả, khó khăn", posHint: "Tính từ な", contextClue: "毎日、とても [ ___ ] です。", accepted: ["たいへん", "大変"], display: "<ruby>大変<rt>たいへん</rt></ruby> (たいへん)", hanViet: "ĐẠI BIẾN", reading: "たいへん" },
+      { id: "mq18", viPrompt: "Kém, yếu (tự nhận điểm yếu lịch sự)", posHint: "Tính từ な", contextClue: "会話はまだちょっと [ ___ ] です。", accepted: ["にがて", "苦手"], display: "<ruby>苦手<rt>にがて</rt></ruby> (にがて)", hanViet: "KHỔ THỦ", reading: "にがて" },
+      { id: "mq19", viPrompt: "Phát triển (phần mềm/app, bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "Webアプリを [ ___ ] します。", accepted: ["かいはつ", "開発", "かいはつする", "開発する"], display: "<ruby>開発<rt>かいはつ</rt></ruby>(する)", hanViet: "KHAI PHÁT", reading: "かいはつする" },
+      { id: "mq20", viPrompt: "Tài liệu đặc tả kỹ thuật (spec)", posHint: "Danh từ", contextClue: "[ ___ ] を確認しました。", accepted: ["しようしょ", "仕様書"], display: "<ruby>仕様書<rt>しようしょ</rt></ruby> (しようしょ)", hanViet: "SĨ DƯƠNG THƯ", reading: "しようしょ" },
+      { id: "mq21", viPrompt: "Xác nhận, kiểm tra (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] していただけますか。", accepted: ["かくにん", "確認", "かくにんする", "確認する"], display: "<ruby>確認<rt>かくにん</rt></ruby>(する)", hanViet: "XÁC NHẬN", reading: "かくにんする" },
+      { id: "mq22", viPrompt: "Chức năng (feature)", posHint: "Danh từ", contextClue: "ログイン [ ___ ] が終わりました。", accepted: ["きのう", "機能"], display: "<ruby>機能<rt>きのう</rt></ruby> (きのう)", hanViet: "CƠ NĂNG", reading: "きのう" },
+      { id: "mq23", viPrompt: "Đặt câu hỏi / Câu hỏi (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] してもよろしいでしょうか。", accepted: ["しつもん", "質問", "しつもんする", "質問する"], display: "<ruby>質問<rt>しつもん</rt></ruby>(する)", hanViet: "CHẤT VẤN", reading: "しつもんする" },
+      { id: "mq24", viPrompt: "Lý do", posHint: "Danh từ", contextClue: "日本で働きたい [ ___ ] は〜からです。", accepted: ["りゆう", "理由"], display: "<ruby>理由<rt>りゆう</rt></ruby> (りゆう)", hanViet: "LÝ DO", reading: "りゆう" },
+      { id: "mq25", viPrompt: "Kinh nghiệm", posHint: "Danh từ", contextClue: "Webアプリを開発した [ ___ ] です。", accepted: ["けいけん", "経験"], display: "<ruby>経験<rt>けいけん</rt></ruby> (けいけん)", hanViet: "KINH NGHIỆM", reading: "けいけん" }
     ],
 
     counterStations: [
@@ -415,42 +415,42 @@ window.JISSEN_DAYS[1] = {
     ],
 
     readingQuiz: [
-      { id: "rq1", prompt: "4人", hint: "Số đếm 4 người", answer: "よにん", explain: "4人 đọc là よにん (tuyệt đối không đọc よんにん hay 4ひと)." },
-      { id: "rq2", prompt: "1人", hint: "1 người", answer: "ひとり", explain: "1人 đọc là ひとり." },
-      { id: "rq3", prompt: "2人", hint: "2 người", answer: "ふたり", explain: "2人 đọc là ふたり." },
-      { id: "rq4", prompt: "日本人", hint: "Người Nhật Bản", answer: "にほんじん", explain: "Quốc tịch dùng ～じん → にほんじん." },
-      { id: "rq5", prompt: "4年", hint: "4 năm", answer: "よねん", explain: "4年 đọc là よねん (không đọc よんねん)." },
-      { id: "rq6", prompt: "半年", hint: "Nửa năm", answer: "はんとし", explain: "半年 đọc là はんとし." },
-      { id: "rq7", prompt: "1か月", hint: "Khoảng thời gian 1 tháng", answer: "いっかげつ", explain: "1か月 đọc là いっかげつ." },
-      { id: "rq8", prompt: "6か月", hint: "Khoảng thời gian 6 tháng", answer: "ろっかげつ", explain: "6か月 đọc là ろっかげつ." },
-      { id: "rq9", prompt: "10か月", hint: "Khoảng thời gian 10 tháng", answer: "じゅっかげつ", alts: ["じっかげつ"], explain: "10か月 đọc là じゅっかげつ." },
-      { id: "rq10", prompt: "10分", hint: "10 phút", answer: "じゅっぷん", alts: ["じっぷん"], explain: "10分 có xúc âm っ và biến âm ぷん → じゅっぷん." },
-      { id: "rq11", prompt: "十分", hint: "Đầy đủ (phân biệt với 10 phút)", answer: "じゅうぶん", explain: "十分 (đầy đủ) đọc là じゅうぶん." },
-      { id: "rq12", prompt: "4時", hint: "4 giờ", answer: "よじ", explain: "4時 đọc là よじ (không đọc よんじ)." },
-      { id: "rq13", prompt: "9時", hint: "9 giờ", answer: "くじ", explain: "9時 đọc là くじ (không đọc きゅうじ)." },
-      { id: "rq14", prompt: "8歳", hint: "8 tuổi", answer: "はっさい", explain: "8歳 có xúc âm → はっさい." },
-      { id: "rq15", prompt: "20歳", hint: "20 tuổi", answer: "はたち", alts: ["にじゅっさい"], explain: "20歳 đọc đặc biệt là はたち." },
-      { id: "rq16", prompt: "去年", hint: "Năm ngoái", answer: "きょねん", explain: "去年 = きょねん." },
-      { id: "rq17", prompt: "先月", hint: "Tháng trước", answer: "せんげつ", explain: "先月 = せんげつ." },
-      { id: "rq18", prompt: "仕様書", hint: "Tài liệu đặc tả (spec)", answer: "しようしょ", explain: "仕様書 = し + よう + しょ." },
-      { id: "rq19", prompt: "確認", hint: "Xác nhận, kiểm tra", answer: "かくにん", explain: "確認 = かくにん." },
-      { id: "rq20", prompt: "開発", hint: "Phát triển phần mềm", answer: "かいはつ", explain: "開発 = かいはつ." },
-      { id: "rq21", prompt: "力を入れた", hint: "Đã dồn tâm huyết vào", answer: "ちからをいれた", explain: "力 đọc ちから, 入れた đọc いれた." },
-      { id: "rq22", prompt: "電車が遅れた", hint: "Tàu điện bị trễ", answer: "でんしゃがおくれた", explain: "電車 = でんしゃ, 遅れた = おくれた." },
-      { id: "rq23", prompt: "この近く", hint: "Gần đây (địa điểm)", answer: "このちかく", explain: "近く = ちかく." },
-      { id: "rq24", prompt: "昨日", hint: "Hôm qua", answer: "きのう", explain: "昨日 = きのう." },
-      { id: "rq25", prompt: "機能", hint: "Chức năng phần mềm", answer: "きのう", explain: "機能 cũng đọc là きのう." },
-      { id: "rq26", prompt: "質問", hint: "Câu hỏi", answer: "しつもん", explain: "質問 = しつもん." },
-      { id: "rq27", prompt: "専門学校に通う", hint: "Theo học trường chuyên môn", answer: "せんもんがっこうにかよう", explain: "専門学校 = せんもんがっこう, 通う = かよう." },
-      { id: "rq28", prompt: "生活に慣れる", hint: "Quen với cuộc sống", answer: "せいかつになれる", explain: "生活 = せいかつ, 慣れる = なれる." },
-      { id: "rq29", prompt: "忙しい", hint: "Bận rộn", answer: "いそがしい", explain: "忙しい = いそがしい." },
-      { id: "rq30", prompt: "大変", hint: "Vất vả", answer: "たいへん", explain: "大変 = たいへん." },
-      { id: "rq31", prompt: "親切", hint: "Tốt bụng, nhiệt tình", answer: "しんせつ", explain: "親切 = しんせつ." },
-      { id: "rq32", prompt: "趣味", hint: "Sở thích", answer: "しゅみ", explain: "趣味 = しゅみ." },
-      { id: "rq33", prompt: "音楽を聞く", hint: "Nghe nhạc", answer: "おんがくをきく", explain: "音楽 = おんがく, 聞く = きく." },
-      { id: "rq34", prompt: "写真を撮る", hint: "Chụp ảnh", answer: "しゃしんをとる", explain: "写真 = しゃしん, 撮る = とる." },
-      { id: "rq35", prompt: "夕方出かける", hint: "Chiều tối đi ra ngoài", answer: "ゆうがたでかける", explain: "夕方 = ゆうがた, 出かける = でかける." },
-      { id: "rq36", prompt: "開発の経験", hint: "Kinh nghiệm phát triển", answer: "かいはつのけいけん", explain: "開発 = かいはつ, 経験 = けいけん." }
+      { id: "rq1", prompt: "4人", hint: "Số đếm 4 người", hanViet: "TỨ NHÂN", answer: "よにん", explain: "4人 đọc là よにん (tuyệt đối không đọc よんにん hay 4ひと)." },
+      { id: "rq2", prompt: "1人", hint: "1 người", hanViet: "NHẤT NHÂN", answer: "ひとり", explain: "1人 đọc là ひとり." },
+      { id: "rq3", prompt: "2人", hint: "2 người", hanViet: "NHỊ NHÂN", answer: "ふたり", explain: "2人 đọc là ふたり." },
+      { id: "rq4", prompt: "日本人", hint: "Người Nhật Bản", hanViet: "NHẬT BẢN NHÂN", answer: "にほんじん", explain: "Quốc tịch dùng ～じん → にほんじん." },
+      { id: "rq5", prompt: "4年", hint: "4 năm", hanViet: "TỨ NIÊN", answer: "よねん", explain: "4年 đọc là よねん (không đọc よんねん)." },
+      { id: "rq6", prompt: "半年", hint: "Nửa năm", hanViet: "BÁN NIÊN", answer: "はんとし", explain: "半年 đọc là はんとし." },
+      { id: "rq7", prompt: "1か月", hint: "Khoảng thời gian 1 tháng", hanViet: "NHẤT CÁ NGUYỆT", answer: "いっかげつ", explain: "1か月 đọc là いっかげつ." },
+      { id: "rq8", prompt: "6か月", hint: "Khoảng thời gian 6 tháng", hanViet: "LỤC CÁ NGUYỆT", answer: "ろっかげつ", explain: "6か月 đọc là ろっかげつ." },
+      { id: "rq9", prompt: "10か月", hint: "Khoảng thời gian 10 tháng", hanViet: "THẬP CÁ NGUYỆT", answer: "じゅっかげつ", alts: ["じっかげつ"], explain: "10か月 đọc là じゅっかげつ." },
+      { id: "rq10", prompt: "10分", hint: "10 phút", hanViet: "THẬP PHÂN (phút)", answer: "じゅっぷん", alts: ["じっぷん"], explain: "10分 có xúc âm っ và biến âm ぷん → じゅっぷん." },
+      { id: "rq11", prompt: "十分", hint: "Đầy đủ (phân biệt với 10 phút)", hanViet: "THẬP PHÂN (đầy đủ)", answer: "じゅうぶん", explain: "十分 (đầy đủ) đọc là じゅうぶん." },
+      { id: "rq12", prompt: "4時", hint: "4 giờ", hanViet: "TỨ THỜI", answer: "よじ", explain: "4時 đọc là よじ (không đọc よんじ)." },
+      { id: "rq13", prompt: "9時", hint: "9 giờ", hanViet: "CỬU THỜI", answer: "くじ", explain: "9時 đọc là くじ (không đọc きゅうじ)." },
+      { id: "rq14", prompt: "8歳", hint: "8 tuổi", hanViet: "BÁT TUẾ", answer: "はっさい", explain: "8歳 có xúc âm → はっさい." },
+      { id: "rq15", prompt: "20歳", hint: "20 tuổi", hanViet: "NHỊ THẬP TUẾ", answer: "はたち", alts: ["にじゅっさい"], explain: "20歳 đọc đặc biệt là はたち." },
+      { id: "rq16", prompt: "去年", hint: "Năm ngoái", hanViet: "KHỨ NIÊN", answer: "きょねん", explain: "去年 = きょねん." },
+      { id: "rq17", prompt: "先月", hint: "Tháng trước", hanViet: "TIÊN NGUYỆT", answer: "せんげつ", explain: "先月 = せんげつ." },
+      { id: "rq18", prompt: "仕様書", hint: "Tài liệu đặc tả (spec)", hanViet: "SĨ DƯƠNG THƯ", answer: "しようしょ", explain: "仕様書 = し + よう + しょ." },
+      { id: "rq19", prompt: "確認", hint: "Xác nhận, kiểm tra", hanViet: "XÁC NHẬN", answer: "かくにん", explain: "確認 = かくにん." },
+      { id: "rq20", prompt: "開発", hint: "Phát triển phần mềm", hanViet: "KHAI PHÁT", answer: "かいはつ", explain: "開発 = かいはつ." },
+      { id: "rq21", prompt: "力を入れた", hint: "Đã dồn tâm huyết vào", hanViet: "LỰC · NHẬP", answer: "ちからをいれた", explain: "力 đọc ちから, 入れた đọc いれた." },
+      { id: "rq22", prompt: "電車が遅れた", hint: "Tàu điện bị trễ", hanViet: "ĐIỆN XA · TRÌ", answer: "でんしゃがおくれた", explain: "電車 = でんしゃ, 遅れた = おくれた." },
+      { id: "rq23", prompt: "この近く", hint: "Gần đây (địa điểm)", hanViet: "CẬN", answer: "このちかく", explain: "近く = ちかく." },
+      { id: "rq24", prompt: "昨日", hint: "Hôm qua", hanViet: "TẠC NHẬT", answer: "きのう", explain: "昨日 = きのう." },
+      { id: "rq25", prompt: "機能", hint: "Chức năng phần mềm", hanViet: "CƠ NĂNG", answer: "きのう", explain: "機能 cũng đọc là きのう." },
+      { id: "rq26", prompt: "質問", hint: "Câu hỏi", hanViet: "CHẤT VẤN", answer: "しつもん", explain: "質問 = しつもん." },
+      { id: "rq27", prompt: "専門学校に通う", hint: "Theo học trường chuyên môn", hanViet: "CHUYÊN MÔN HỌC HIỆU · THÔNG", answer: "せんもんがっこうにかよう", explain: "専門学校 = せんもんがっこう, 通う = かよう." },
+      { id: "rq28", prompt: "生活に慣れる", hint: "Quen với cuộc sống", hanViet: "SINH HOẠT · QUÁN", answer: "せいかつになれる", explain: "生活 = せいかつ, 慣れる = なれる." },
+      { id: "rq29", prompt: "忙しい", hint: "Bận rộn", hanViet: "MANG", answer: "いそがしい", explain: "忙しい = いそがしい." },
+      { id: "rq30", prompt: "大変", hint: "Vất vả", hanViet: "ĐẠI BIẾN", answer: "たいへん", explain: "大変 = たいへん." },
+      { id: "rq31", prompt: "親切", hint: "Tốt bụng, nhiệt tình", hanViet: "THÂN THIẾT", answer: "しんせつ", explain: "親切 = しんせつ." },
+      { id: "rq32", prompt: "趣味", hint: "Sở thích", hanViet: "THÚ VỊ", answer: "しゅみ", explain: "趣味 = しゅみ." },
+      { id: "rq33", prompt: "音楽を聞く", hint: "Nghe nhạc", hanViet: "ÂM NHẠC · VĂN", answer: "おんがくをきく", explain: "音楽 = おんがく, 聞く = きく." },
+      { id: "rq34", prompt: "写真を撮る", hint: "Chụp ảnh", hanViet: "TẢ CHÂN · TOÁT", answer: "しゃしんをとる", explain: "写真 = しゃしん, 撮る = とる." },
+      { id: "rq35", prompt: "夕方出かける", hint: "Chiều tối đi ra ngoài", hanViet: "TỊCH PHƯƠNG · XUẤT", answer: "ゆうがたでかける", explain: "夕方 = ゆうがた, 出かける = でかける." },
+      { id: "rq36", prompt: "開発の経験", hint: "Kinh nghiệm phát triển", hanViet: "KHAI PHÁT · KINH NGHIỆM", answer: "かいはつのけいけん", explain: "開発 = かいはつ, 経験 = けいけん." }
     ]
   },
 
