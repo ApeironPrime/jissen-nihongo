@@ -478,8 +478,12 @@
   // without altering the displayed UI text.
   function normalizeJapaneseForTts(text) {
     return String(text || "")
+      // Keep topic particle は pronounced as わ before kanji/digits we convert to kana
+      .replace(/は(?=来(?:て|た|たら|たり|ます|ました|ません))/g, "わ")
+      .replace(/は(?=(?:4人|4月|7月|9月))/g, "わ")
+      .replace(/([にへ])は通っ(て|た|たら|たり)/g, "$1わかよっ$2")
       .replace(/(^|[^出])来(て|た|たら|たり|ます|ました|ません)/g, "$1き$2")
-      .replace(/([にへ](?:も|は)?)通っ(て|た|たら|たり)/g, "$1かよっ$2")
+      .replace(/([にへ]も?)通っ(て|た|たら|たり)/g, "$1かよっ$2")
       .replace(/([^\d０-９]|^)4人/g, "$1よにん")
       .replace(/([^\d０-９]|^)4月/g, "$1しがつ")
       .replace(/([^\d０-９]|^)7月/g, "$1しちがつ")

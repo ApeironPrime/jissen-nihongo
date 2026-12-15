@@ -1080,10 +1080,15 @@ window.JISSEN_DAYS[1] = {
       {
         id: "ar4", round: "Vòng 1 · Sửa 8 lỗi bài test",
         vi: "Xin lỗi, vì em chưa hiểu rõ câu hỏi vừa rồi nên anh/chị nói chậm lại một chút giúp em được không ạ?",
-        hint: "Câu hỏi = 質問, chưa hiểu rõ = よく分からなかったので, nói lại chậm = もう一度ゆっくり言っていただけますか.",
-        modelHtml: "すみません、さっきの<ruby>質問<rt>しつもん</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>からなかったので、もう<ruby>一度<rt>いちど</rt></ruby>ゆっくり<ruby>言<rt>い</rt></ruby>っていただけますか。",
-        modelPlain: "すみません、さっきの質問がよく分からなかったので、もう一度ゆっくり言っていただけますか。",
-        requiredGroups: [["わからなかった", "分からなかった", "わかりません", "分かりません"], ["もういちど", "もう一度"], ["いって", "言って"]],
+        hint: "Câu hỏi = 質問, chưa hiểu rõ = よく分からなかったので, nói chậm lại một chút = もう少しゆっくり話していただけますか (hoặc もう一度ゆっくり言っていただけますか).",
+        modelHtml: "すみません、さっきの<ruby>質問<rt>しつもん</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>からなかったので、もう<ruby>少<rt>すこ</rt></ruby>しゆっくり<ruby>話<rt>はな</rt></ruby>していただけますか。",
+        modelPlain: "すみません、さっきの質問がよく分からなかったので、もう少しゆっくり話していただけますか。",
+        requiredGroups: [
+          ["わからなかった", "分からなかった", "わかりません", "分かりません", "わからなくて", "分からなくて"],
+          ["ゆっくり"],
+          ["はなして", "話して", "いって", "言って"],
+          ["いただけますか", "いただけませんか", "もらえますか", "もらえませんか", "ください"]
+        ],
         traps: [
           { pattern: "も一度", msg: "Thiếu trường âm う! Phải là「もう一度 (もういちど)」." },
           { pattern: "言ます", msg: "Sai chia động từ! Phải là「言っていただけますか」." }
