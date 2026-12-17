@@ -2,50 +2,46 @@ window.JISSEN_DAYS = window.JISSEN_DAYS || {};
 window.JISSEN_DAYS[1] = {
   meta: {
     day: 1,
-    totalDays: 365,
+    totalDays: 180,
     dayTitle: "45 Từ vựng lõi · Khung câu N5–N4 · Irodori Bài 1–2",
     caDurationsMinutes: { 1: 60, 2: 90, 3: 60, 4: 30 },
   },
 
   roadmapPhases: [
     {
-      title: "Giai đoạn 1 (Tuần 1 – 6 · Ngày 001–042): Đập đi xây lại gốc N5–N4 & Xóa mù âm đọc",
+      title: "Giai đoạn 1 (12/2026 – T1/2027): Đập đi xây lại gốc N5–N4 & Xóa mù âm đọc + Hán Việt",
       items: [
-        "Tuần 1–2: Nạp từ vựng kèm Hiragana chuẩn, khung câu (は/を/で/に), chia 3 nhóm động từ (< 2s/từ), xóa lỗi đếm người/phút/tháng, đi nhanh Irodori A1.",
-        "Tuần 3–6: Cày sâu Irodori Sơ cấp 1 & 2 (nghe chay → chép chính tả → script → shadowing → thu âm), làm chủ 1.500 từ + 350 Kanji + ngữ pháp N4.",
-        "Cột mốc Tuần 6 (24/01/2027): Nghe hiểu hội thoại 30–45s tốc độ thật không nhìn chữ; tự giới thiệu việc học IT trong 60 giây."
+        "Vá sạch gốc phát âm, bộ đếm (よにん・じゅっぷん・ろっかげつ), khung xương câu (は/を/で/に) và chia 3 nhóm động từ < 2s/từ.",
+        "Nạp 1.500 từ lõi + 350 Kanji (kèm âm Hán Việt & gõ Hiragana thuần); hoàn thành Irodori A1 → Sơ cấp 1 & 2 (A2) theo quy trình nghe chay → chép → shadowing."
       ]
     },
     {
-      title: "Giai đoạn 2 (Tuần 7 – 18 · Ngày 043–126): Chinh phục N3 Real & Tiếng Nhật Hiện trường IT",
+      title: "Giai đoạn 2 (T2/2027 – T3/2027): Đóng bê tông N3 Cốt lõi & Tiếng Nhật Hiện trường IT",
       items: [
-        "Tuần 7–12: Lũy kế 3.600 từ + 650 Kanji + 250 từ vựng IT thực chiến (サーバー, デプロイ, 仕様書, 実装, 進捗) + 20 mẫu 報連相 (Hou-Ren-Sou) + Kính ngữ công sở.",
-        "Tuần 13–18: Trọn bộ ~120 mẫu N3 (bị động, sai khiến, truyền đạt, diễn đạt hoàn cảnh); đọc thành tiếng NHK Easy / Qiita / Zenn & độc thoại 3 phút/tối.",
-        "Cột mốc Tuần 18 (18/04/2027): Nghe trọn hội thoại công sở 1–2 phút; giải thích mượt kiến trúc 2 đồ án Web & AI."
+        "Lũy kế 3.200 từ + 600 Kanji + ~120 mẫu N3 (bị động, sai khiến, truyền đạt, suy đoán) + 250 từ vựng IT thực chiến & 20 mẫu 報連相 + Kính ngữ công sở.",
+        "Đọc thành tiếng mỗi ngày 1 bài NHK Easy / Qiita / Zenn; mỗi tối độc thoại 3 phút thu âm giải thích tính năng code Web/AI vừa làm."
       ]
     },
     {
-      title: "Giai đoạn 3 (Tuần 19 – 29 · Ngày 127–203): Phỏng vấn IT Nhật & Trạm N3 Tự Lực (04/07/2027)",
+      title: "Giai đoạn 3 (T4/2027 – T5/2027): Rèn ngưỡng \"Siêu Siêu Cứng N3\" (150+/180) & Đào sâu Đồ án",
       items: [
-        "Tuần 19–24: Khung ý 25 câu hỏi Shinsotsu IT + hỏi xoáy kỹ thuật 深掘り (Web/AI) + 15 buổi Mock Interview không nhìn giấy.",
-        "Tuần 25–29: Giải & mổ chi tiết 6–8 đề N3 thực chiến; phản xạ cứu nguy khi nghe sót.",
-        "Cột mốc Tuần 29 (04/07/2027): Vượt kỳ thi JLPT N3 hoàn toàn tự lực (135–150+/180) làm bệ phóng giữa năm."
+        "Lũy kế 4.000 từ + 700 Kanji thuần Hiragana; giải & mổ sâu 8–10 đề N3 Full mục tiêu 150–170+/180 (nghe trọn câu không dò keyword).",
+        "Chuẩn bị khung ý (không học vẹt) cho 25 câu hỏi Shinsotsu IT + hỏi xoáy kỹ thuật 深掘り về Web nhóm 4 người & đồ án train AI."
       ]
     },
     {
-      title: "Giai đoạn 4 (Tuần 30 – 44 · Ngày 204–308): Công phá Cốt lõi N2 Real (6.200 Từ · 1.050 Kanji)",
+      title: "Giai đoạn 4 (T6/2027 hoặc đến T7/2027): Pass Phỏng vấn IT Nhật & Đè bẹp JLPT N3 (04/07/2027)",
       items: [
-        "Tuần 30–38: Nạp thêm 2.600 từ N2 + 400 Kanji trung-cao cấp (đồng âm gần nghĩa, phó từ kéo câu, từ tượng thanh/hình công sở) + ~190 mẫu ngữ pháp N2.",
-        "Tuần 39–44: Đọc hiểu 読解 N2 (nghị luận 900–1.200 chữ, mail thương mại, spec hệ thống) + Nghe hiểu 聴解 Mondai 3–4–5 (không đề in sẵn) + Shadowing 1.1x.",
-        "Cột mốc Tuần 44 (17/10/2027): Đọc bài 1.000 chữ ≤ 7 phút hiểu 85%+; nghe Mondai 3–4–5 đúng từ 75%+."
+        "Tổng lực 15 buổi Mock Interview không nhìn giấy + phản xạ cứu nguy khi nghe không kịp (恐れ入りますが、もう一度...).",
+        "Mục tiêu: Pass phỏng vấn doanh nghiệp IT Nhật và thi JLPT N3 ngày 04/07/2027 với phong độ áp đảo hoàn toàn."
       ]
     },
     {
-      title: "Giai đoạn 5 (Tuần 45 – 52 · Ngày 309–365): Thực chiến 15 Đề N2 Full & Chốt N2 Real (05/12/2027)",
+      title: "Cổng Chuyển Pha N2 Real (Mở T7/2027 nếu cứng N3 từ T6 — hoặc mở T8/2027 nếu chốt N3 ở T7)",
       items: [
-        "Tuần 45–50: Giải 15 bộ đề JLPT N2 Full bấm giờ áp lực cao (125–145+/180), mổ 100% lỗi Kanji, câu trúc chủ-vị và chép lại track Choukai bị lỡ.",
-        "Tuần 51–52: Hoàn thiện Business Email N2 & thuyết trình kỹ thuật 5 phút cho môi trường làm việc tại Nhật.",
-        "Cột mốc Tuần 52 (05/12/2027): Chốt hạ JLPT N2 REAL sau đúng 1 năm (14/12/2026 → 05/12/2027)."
+        "Nhánh Tốc Chiến: Cứng N3 + Pass PV trong Tháng 6/2027 → Mở khóa Chiến dịch N2 Real từ Tháng 7/2027.",
+        "Nhánh Chắc Chắn: Chốt cứng N3 + Thi 04/07 + PV trong Tháng 7/2027 → Mở khóa Chiến dịch N2 Real từ Tháng 8/2027.",
+        "Với nền N3 150+/180 + nghe nói thật, pha N2 chỉ cần tập trung đắp +2.200 từ N2, +350 Kanji, ~150 mẫu văn viết & đọc/nghe N2 tốc độ cao."
       ]
     }
   ],

@@ -1,10 +1,9 @@
 # LỘ TRÌNH 24 TUẦN (6 THÁNG) — LỘT XÁC N5-N4 THỰC CHIẾN → PHỎNG VẤN IT & SANG NHẬT
 
-> **CẬP NHẬT MỤC TIÊU NGÀY 14/12/2026:** Lộ trình tổng thể đã được nâng cấp lên **1 NĂM (52 TUẦN / 365 NGÀY) LÊN THẲNG JLPT N2 REAL (`14/12/2026 → 05/12/2027`)**.  
-> 👉 Xem bản đầy đủ mới nhất tại [LO_TRINH_1_NAM_N2_REAL.md](file:///d:/Student/Languages/Japanese/lo_trinh_6_thang/LO_TRINH_1_NAM_N2_REAL.md).  
-> Tài liệu 24 tuần dưới đây hiện đóng vai trò **Chặng 1 (Giai đoạn 1–3)** trước khi bước thẳng vào **Giai đoạn 4–5 (Tuần 30–52: N2 Real)**.
+> **CẬP NHẬT CHIẾN THUẬT `17/12/2026`:** Toàn bộ hỏa lực từ **12/2026 → Tháng 6 (nhanh) hoặc Tháng 7/2027** dồn để đạt chuẩn **"SIÊU SIÊU CỨNG N3" (`150–170+/180`) + PASS PHỎNG VẤN IT**, sau đó mở khóa pha N2 vào **Tháng 7/2027** (nếu xong T6) hoặc **Tháng 8/2027** (nếu xong T7).  
+> 👉 Xem chiến thuật chính thức mới nhất tại [CHIEN_LUOC_SIEU_CUNG_N3_ROI_N2.md](file:///d:/Student/Languages/Japanese/lo_trinh_6_thang/CHIEN_LUOC_SIEU_CUNG_N3_ROI_N2.md).
 
-**Mục tiêu chốt sau 180 ngày (Chặng 1) & 365 ngày (Chặng 2 N2 Real):** Đậu phỏng vấn doanh nghiệp IT liên kết của trường + vượt **JLPT N3 tự lực (`04/07/2027`)**, sau đó công phá **JLPT N2 REAL (`05/12/2027`)** để sang Nhật làm kỹ sư với năng lực nghe–nói–đọc–viết thực chất.
+**Mục tiêu chốt trước khi bật sang N2:** Siêu cứng N3 tự lực (`150–170+/180`, 0 học mẹo) + Đậu phỏng vấn doanh nghiệp IT liên kết của trường trong Tháng 6 hoặc Tháng 7/2027.
 
 **Kỷ luật vàng:**
 - Thời lượng tối thiểu: **4 giờ/ngày** (cuối tuần 5–6 giờ), chia đúng 4 ca cố định.

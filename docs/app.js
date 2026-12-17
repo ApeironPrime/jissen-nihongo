@@ -181,9 +181,9 @@
       },
       {
         jpHtml:
-          "すごいスピードだ！この<ruby>調子<rt>ちょうし</rt></ruby>ならN3を<ruby>突破<rt>とっぱ</rt></ruby>して、1<ruby>年<rt>ねん</rt></ruby>でN2マスターだ！",
-        jpPlain: "すごいスピードだ！このちょうしならエヌさんを突破して、いちねんでエヌにマスターだ！",
-        vi: "Tốc độ quá khủng! Phong độ này vượt trạm N3 tháng 7 rồi 1 năm thẳng tiến Huy hiệu N2 Real!",
+          "すごいスピードだ！まず6〜7<ruby>月<rt>がつ</rt></ruby>までにN3を<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>極<rt>きわ</rt></ruby>めてIT<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>突破<rt>とっぱ</rt></ruby>だ！",
+        jpPlain: "すごいスピードだ！まずろくしちがつまでにエヌさんをかんぺきにきわめて、あいてぃーめんせつをとっぱだ！",
+        vi: "Tốc độ quá khủng! Quyết rèn N3 siêu cứng + pass phỏng vấn vào T6–T7 trước khi bật sang N2!",
       },
     ],
     wrong: [
@@ -219,15 +219,15 @@
     poke: [
       {
         jpHtml:
-          "12<ruby>月<rt>がつ</rt></ruby>14<ruby>日<rt>か</rt></ruby>、365<ruby>日<rt>にち</rt></ruby>のN2<ruby>修行<rt>しゅぎょう</rt></ruby>がいよいよスタートだ！",
-        jpPlain: "じゅうにがつじゅうよっか、さんびゃくろくじゅうごにちのエヌに しゅぎょうがいよいよスタートだ！",
-        vi: "Hành trình 365 ngày từ 14/12 chinh phục N2 Real chính thức bắt đầu!",
+          "まずはN3を<ruby>圧倒的<rt>あっとうてき</rt></ruby>に<ruby>固<rt>かた</rt></ruby>めよう！6<ruby>月<rt>がつ</rt></ruby>に<ruby>仕上<rt>しあ</rt></ruby>がれば7<ruby>月<rt>がつ</rt></ruby>からN2<ruby>突入<rt>とつにゅう</rt></ruby>だ！",
+        jpPlain: "まずはエヌさんをあっとうてきにかためよう！ろくがつにしあがればしちがつからエヌにとつにゅうだ！",
+        vi: "Trước hết đúc nền N3 siêu siêu cứng! Xong sớm ở tháng 6 là tháng 7 mở khóa N2 luôn!",
       },
       {
         jpHtml:
-          "7<ruby>月<rt>がつ</rt></ruby>にN3を<ruby>自力突破<rt>じりきとっぱ</rt></ruby>して、12<ruby>月<rt>がつ</rt></ruby>に本物のN2バッジを<ruby>掴<rt>つか</rt></ruby>み<ruby>取<rt>と</rt></ruby>るぜ！",
-        jpPlain: "しちがつにエヌさんをじりきとっぱして、じゅうにがつにほんもののエヌにバッジをつかみとるぜ！",
-        vi: "Tháng 7 tự lực vượt trạm N3, tháng 12/2027 đoạt thẳng Huy hiệu N2 Real thực chất!",
+          "7<ruby>月<rt>がつ</rt></ruby>までじっくりN3を<ruby>極<rt>きわ</rt></ruby>めてもOK！8<ruby>月<rt>がつ</rt></ruby>から<ruby>最強<rt>さいきょう</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>でN2へ<ruby>進化<rt>しんか</rt></ruby>だ！",
+        jpPlain: "しちがつまでじっくりエヌさんをきわめてもオーケー！はちがつからさいきょうのどだいでエヌにへしんかだ！",
+        vi: "Hoặc chốt N3 thật cứng tới tháng 7 thì tháng 8 lên N2 với bệ phóng cực mạnh!",
       },
       {
         jpHtml:
@@ -2187,9 +2187,9 @@
     });
 
     const dayPad = String(currentDayNum).padStart(2, "0");
-    const totalDays = DATA?.meta?.totalDays || 365;
+    const totalDays = DATA?.meta?.totalDays || 180;
     return [
-      `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (MỤC TIÊU 1 NĂM → N2 REAL) ===`,
+      `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (CHIẾN DỊCH SIÊU CỨNG N3 & PASS PV → T7/T8 LÊN N2) ===`,
       `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục)`,
       `- Ca 1 (Từ vựng 25 nhớ nghĩa + 36 đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/45)`,
       `- Ca 2 (Ngữ pháp 36 câu + 5 câu cá nhân): ${comp.counts[2]}`,
@@ -2287,7 +2287,7 @@
 
           <div class="pane-footer-nav">
             <button class="btn js-goto-ca" data-ca="3" type="button">← Quay lại Ca 3</button>
-            <span class="mono" style="font-size:12px;color:var(--text-faint)">Ngày ${String(currentDayNum).padStart(2, "0")} / ${DATA?.meta?.totalDays || 365} · N2 REAL · JISSEN</span>
+            <span class="mono" style="font-size:12px;color:var(--text-faint)">Ngày ${String(currentDayNum).padStart(2, "0")} / ${DATA?.meta?.totalDays || 180} · SIÊU CỨNG N3 → N2 · JISSEN</span>
           </div>
         </div>
 

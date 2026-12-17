@@ -1,8 +1,11 @@
 # LỘ TRÌNH 52 TUẦN (1 NĂM · 365 NGÀY) — LÊN THẲNG JLPT N2 REAL & KỸ SƯ IT NHẬT
 
-**Ngày xuất phát:** `14/12/2026` (Ngày 001 / 365)  
-**Trạm kiểm chứng giữa đường (JLPT N3 Tự lực + Phỏng vấn IT):** `04/07/2027` (Tuần 29 · Ngày 203)  
-**Mục tiêu chốt hạ sau 1 năm (JLPT N2 REAL):** `05/12/2027` (Tuần 52 · Ngày 365)
+> **CHIẾN THUẬT CẬP NHẬT `17/12/2026`:** Toàn bộ nửa đầu chiến dịch ưu tiên khóa chặt **"SIÊU SIÊU CỨNG N3" (`150–170+/180`) + PASS PHỎNG VẤN IT NHẬT** trước **Tháng 6 hoặc Tháng 7/2027**, sau đó mở khóa pha N2 từ **Tháng 7/2027** (nếu xong T6) hoặc **Tháng 8/2027** (nếu xong T7).  
+> 👉 Xem bản chiến thuật 2 chặng mới nhất tại [CHIEN_LUOC_SIEU_CUNG_N3_ROI_N2.md](file:///d:/Student/Languages/Japanese/lo_trinh_6_thang/CHIEN_LUOC_SIEU_CUNG_N3_ROI_N2.md).
+
+**Ngày xuất phát:** `14/12/2026` (Ngày 001)  
+**Cổng khóa chặt Siêu Cứng N3 + Pass Phỏng vấn:** `Tháng 6/2027` (nhanh) hoặc `Tháng 7/2027` (thi N3 `04/07/2027`)  
+**Cổng bật N2 Real:** `Tháng 7/2027` (nếu chốt N3 T6) hoặc `Tháng 8/2027` (nếu chốt N3 T7) → hướng tới JLPT N2 `05/12/2027`
 
 ---
 
