@@ -2263,12 +2263,21 @@
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
                     <button class="btn btn-sm js-speak" data-text="${escapeHtml(current.modelPlain)}" type="button">Nghe câu chuẩn</button>
                     <button id="ca4-retry-btn" class="btn btn-sm" type="button">Cần lặp lại (đẩy xuống cuối)</button>
-                    <button id="ca4-pass-btn" class="btn btn-sm btn-ok" type="button" ${reflexCanPass ? "" : "disabled"}>Đã bật ra &lt; 3s ✓</button>
+                    ${
+                      !reflexCanPass &&
+                      reflexTrapWarnings.length === 0 &&
+                      !reflexMissingHint.startsWith("Bạn cần tự gõ")
+                        ? `<button id="ca4-alt-pass-btn" class="btn btn-sm btn-ok" type="button">Cách diễn đạt khác (đã đối chiếu đúng) ✓</button>`
+                        : `<button id="ca4-pass-btn" class="btn btn-sm btn-ok" type="button" ${reflexCanPass ? "" : "disabled"}>Đã bật ra &lt; 3s ✓</button>`
+                    }
                   </div>
                   ${
                     reflexCanPass
                       ? ""
-                      : `<p class="lock-hint">Hãy sửa lại câu phía trên cho đủ từ khóa/hết lỗi bẫy rồi bấm "Kiểm tra" lại để mở khóa nút qua câu.</p>`
+                      : reflexTrapWarnings.length === 0 &&
+                          !reflexMissingHint.startsWith("Bạn cần tự gõ")
+                        ? `<p class="lock-hint">Nếu bạn chắc chắn câu của mình diễn đạt đúng nghĩa theo cách khác (không dính bẫy), bấm nút xanh bên trên để qua câu.</p>`
+                        : `<p class="lock-hint">Hãy sửa lại câu phía trên cho đủ từ khóa/hết lỗi bẫy rồi bấm "Kiểm tra" lại để mở khóa nút qua câu.</p>`
                   }
                 </div>
               `
@@ -2389,8 +2398,8 @@
       renderCurrentCa();
     });
 
-    document.getElementById("ca4-pass-btn")?.addEventListener("click", () => {
-      if (!current || !reflexCanPass) return;
+    const passCurrentReflex = () => {
+      if (!current) return;
       if (!state.reflex.mastered.includes(current.id)) state.reflex.mastered.push(current.id);
       reflexQueue.shift();
       reflexRevealed = false;
@@ -2401,6 +2410,16 @@
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
+    };
+
+    document.getElementById("ca4-pass-btn")?.addEventListener("click", () => {
+      if (!reflexCanPass) return;
+      passCurrentReflex();
+    });
+
+    document.getElementById("ca4-alt-pass-btn")?.addEventListener("click", () => {
+      if (reflexTrapWarnings.length > 0 || reflexMissingHint.startsWith("Bạn cần tự gõ")) return;
+      passCurrentReflex();
     });
 
     document.getElementById("ca4-reset-btn")?.addEventListener("click", () => {
