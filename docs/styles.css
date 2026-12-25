@@ -25,7 +25,7 @@
   --accent-gold: #F59E0B;
   --cel-shadow: 3px 3px 0px rgba(17, 24, 39, 0.10);
   --cel-shadow-sm: 2px 2px 0px rgba(17, 24, 39, 0.13);
-  --hero-overlay: linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(248,250,255,0.93) 53%, rgba(255,255,255,0.22) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(248,250,255,0.92) 56%, rgba(255,255,255,0.12) 100%);
   --danger: #DC2626;
   --danger-bg: #FEF2F2;
   --danger-border: #FECACA;
@@ -56,7 +56,7 @@
   --accent-gold: #FBBF24;
   --cel-shadow: 3px 3px 0px rgba(0, 0, 0, 0.50);
   --cel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.50);
-  --hero-overlay: linear-gradient(90deg, rgba(17,24,39,0.97) 0%, rgba(23,32,51,0.91) 54%, rgba(17,24,39,0.34) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(17,24,39,0.97) 0%, rgba(23,32,51,0.92) 56%, rgba(17,24,39,0.20) 100%);
   --danger: #F87171;
   --danger-bg: rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.32);
@@ -548,7 +548,27 @@ body.hide-furigana ruby:hover rt {
   .pane-rail {
     height: 100%;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
   }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.30);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.55);
 }
 
 @media (max-width: 1023px) {
@@ -617,6 +637,10 @@ body.hide-furigana ruby:hover rt {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
+}
+
+.pane-header > div:first-child {
+  max-width: 600px;
 }
 
 .pane-subtitle {
@@ -981,9 +1005,10 @@ body.hide-furigana ruby:hover rt {
 }
 
 .drill-prompt {
-  font-size: 19px;
+  font-size: 25px;
   font-weight: 700;
-  margin: 6px 0 4px;
+  line-height: 1.3;
+  margin: 10px 0 6px;
 }
 
 .drill-hint {
@@ -1601,12 +1626,16 @@ body.hide-furigana ruby:hover rt {
 }
 
 .flashcard-stage {
+  position: relative;
+  overflow: hidden;
   border: 1.5px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 20px 22px;
-  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px 24px 18px;
+  background:
+    radial-gradient(circle at top right, rgba(220, 38, 38, 0.055), transparent 46%),
+    var(--surface);
   box-shadow: var(--cel-shadow);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .fc-top {
@@ -1614,51 +1643,140 @@ body.hide-furigana ruby:hover rt {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
 }
 
-.fc-word-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
+.fc-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
 }
+
+@media (max-width: 720px) {
+  .fc-hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.fc-watermark {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 150px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.fc-specimen-tile {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1 / 1;
+  min-height: 176px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(220, 38, 38, 0.16) calc(50% - 0.5px), rgba(220, 38, 38, 0.16) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(220, 38, 38, 0.16) calc(50% - 0.5px), rgba(220, 38, 38, 0.16) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 12px 10px;
+  box-shadow: inset 0 0 0 5px var(--surface), var(--cel-shadow-sm);
+}
+
+.fc-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--primary);
+  border-style: solid;
+  border-width: 0;
+}
+.fc-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+.fc-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+.fc-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+.fc-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
 
 .fc-word {
-  font-size: 34px;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.fc-specimen-tile.is-xl .fc-word { font-size: 66px; }
+.fc-specimen-tile.is-lg .fc-word { font-size: 46px; }
+.fc-specimen-tile.is-md .fc-word { font-size: 34px; }
+.fc-specimen-tile.is-sm .fc-word { font-size: 26px; }
+
+.fc-specimen-tile rt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.fc-hero-info {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .fc-reading-pill {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
   background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 3px 10px;
-  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  padding: 3px 12px;
+  border-radius: 7px;
 }
 
 .fc-hv-pill {
   font-family: var(--font-mono), var(--font-ui);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   color: var(--warn);
   background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
+  border: 1.5px solid var(--warn-border);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 7px;
+}
+
+.fc-listen-btn {
+  font-weight: 700;
 }
 
 .fc-hv-detail {
   font-family: var(--font-jp);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--warn);
-  margin: 4px 0 4px;
+  margin: 0;
 }
 
 .table-hv {
@@ -1670,29 +1788,60 @@ body.hide-furigana ruby:hover rt {
   white-space: normal;
 }
 
-.fc-meaning-box {
-  padding: 12px 14px;
-  border-radius: 7px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-
 .fc-meaning-vi {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 3px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 2px 0 0;
 }
 
 .fc-note {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
+  padding: 6px 12px;
+  border-left: 3px solid var(--primary);
+  background: var(--bg-subtle);
+  border-radius: 0 7px 7px 0;
+  margin-top: 2px;
+}
+
+.fc-group-progress {
+  margin-top: 6px;
+}
+
+.fc-group-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  margin-bottom: 4px;
+}
+
+.fc-group-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.fc-group-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+  border-radius: 999px;
+  transition: width 0.25s ease;
 }
 
 .fc-example-box {
-  padding: 12px 14px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--accent-gold);
   background: var(--bg);
   margin-bottom: 16px;
 }
@@ -1701,18 +1850,20 @@ body.hide-furigana ruby:hover rt {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .fc-ex-jp {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--text);
 }
 
 .fc-ex-vi {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .fc-actions {
@@ -1771,12 +1922,12 @@ body.hide-furigana ruby:hover rt {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .mini-vocab-vi {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;

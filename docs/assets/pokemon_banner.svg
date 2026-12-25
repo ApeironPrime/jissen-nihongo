@@ -36,7 +36,7 @@
   </g>
 
   <!-- Iconic Geometric PokéBall Crest (Right Focal Area) -->
-  <g transform="translate(1325, 205)" opacity="0.26">
+  <g transform="translate(1325, 205)" opacity="0.56">
     <circle cx="0" cy="0" r="165" fill="#FFFFFF" stroke="#0F172A" stroke-width="10" />
     <path d="M-165,0 A165,165 0 0,1 165,0 Z" fill="#DC2626" stroke="#0F172A" stroke-width="10" />
     <rect x="-165" y="-12" width="330" height="24" fill="#0F172A" />

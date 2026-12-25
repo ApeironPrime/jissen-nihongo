@@ -998,8 +998,9 @@
 
             <div class="flashcard-stage">
               <div class="fc-top">
-                <div style="display:flex;align-items:center;gap:6px">
-                  <span class="tag mono">Từ ${cardIdx + 1}/${groupCards.length}</span>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span class="tag tag-solid mono">DEX ${String((v.vocabDeck.findIndex((c) => c.id === card.id) + 1) || (cardIdx + 1)).padStart(3, "0")} / ${String(v.vocabDeck.length).padStart(3, "0")}</span>
+                  <span class="tag mono">Nhóm ${cardIdx + 1}/${groupCards.length}</span>
                   <span class="tag">${escapeHtml(card.pos)}</span>
                   ${isCardStudied ? '<span class="tag tag-ok">Đã thuộc ✓</span>' : ""}
                 </div>
@@ -1008,32 +1009,67 @@
                 </button>
               </div>
 
-              <div class="fc-word-row">
-                <div class="fc-word jp">${card.wordHtml}</div>
-                <span class="fc-reading-pill jp">${escapeHtml(card.reading)}</span>
-                ${!hideMeaning && card.hanViet ? `<span class="fc-hv-pill">HV: ${escapeHtml(card.hanViet)}</span>` : ""}
-                <button class="btn btn-sm js-speak" data-text="${escapeHtml(card.reading)}" type="button">Nghe từ</button>
+              ${(() => {
+                const kLen = (card.kanji || card.reading || "").length;
+                const sizeCls = kLen <= 2 ? "is-xl" : kLen <= 4 ? "is-lg" : kLen <= 6 ? "is-md" : "is-sm";
+                const gDone = groupCards.filter((c) => studiedSet.has(c.id)).length;
+                const gPct = Math.round((gDone / Math.max(1, groupCards.length)) * 100);
+                const wmText = (card.kanji || card.reading || "語").slice(0, 2);
+                return `
+              <div class="fc-hero">
+                <div class="fc-watermark jp" aria-hidden="true">${escapeHtml(wmText)}</div>
+                <div class="fc-specimen-tile ${sizeCls}">
+                  <span class="fc-corner tl" aria-hidden="true"></span>
+                  <span class="fc-corner tr" aria-hidden="true"></span>
+                  <span class="fc-corner bl" aria-hidden="true"></span>
+                  <span class="fc-corner br" aria-hidden="true"></span>
+                  <div class="fc-word jp">${card.wordHtml}</div>
+                </div>
+
+                <div class="fc-hero-info">
+                  <div class="fc-meta-row">
+                    <span class="fc-reading-pill jp">${escapeHtml(card.reading)}</span>
+                    ${!hideMeaning && card.hanViet ? `<span class="fc-hv-pill">HV: ${escapeHtml(card.hanViet)}</span>` : ""}
+                    <button class="btn btn-sm fc-listen-btn js-speak" data-text="${escapeHtml(card.reading)}" type="button">🔊 Nghe từ</button>
+                  </div>
+
+                  ${
+                    hideMeaning
+                      ? `
+                    <div class="script-locked" style="margin:6px 0 0;padding:16px">
+                      <p style="margin:0 0 10px;font-size:14px">Hãy thử nhớ nghĩa tiếng Việt &amp; âm Hán Việt trước khi mở.</p>
+                      <button class="btn btn-sm btn-primary js-reveal-fc-meaning" type="button">Hiện nghĩa &amp; Ví dụ</button>
+                    </div>
+                  `
+                      : `
+                    <div class="fc-meaning-vi">${escapeHtml(card.vi)}</div>
+                    ${card.hanVietDetail ? `<div class="fc-hv-detail">Hán Việt · ${escapeHtml(card.hanVietDetail)}</div>` : ""}
+                    <div class="fc-note">${escapeHtml(card.note)}</div>
+                  `
+                  }
+
+                  <div class="fc-group-progress">
+                    <div class="fc-group-progress-head">
+                      <span>Tiến độ nhóm này</span>
+                      <span class="mono">${gDone}/${groupCards.length} (${gPct}%)</span>
+                    </div>
+                    <div class="fc-group-progress-bar">
+                      <div class="fc-group-progress-fill" style="width:${gPct}%"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
+                `;
+              })()}
 
               ${
                 hideMeaning
-                  ? `
-                <div class="script-locked" style="margin-bottom:14px">
-                  <p style="margin:0 0 10px">Hãy thử nhớ nghĩa tiếng Việt của từ này trước khi mở.</p>
-                  <button class="btn btn-sm btn-primary js-reveal-fc-meaning" type="button">Hiện nghĩa &amp; Ví dụ</button>
-                </div>
-              `
+                  ? ""
                   : `
-                <div class="fc-meaning-box">
-                  <div class="fc-meaning-vi">${escapeHtml(card.vi)}</div>
-                  ${card.hanVietDetail ? `<div class="fc-hv-detail">Hán Việt: ${escapeHtml(card.hanVietDetail)}</div>` : ""}
-                  <div class="fc-note">${escapeHtml(card.note)}</div>
-                </div>
-
                 <div class="fc-example-box">
                   <div class="fc-ex-head">
                     <span class="tag">Ví dụ thực chiến</span>
-                    <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(card.exPlain)}" type="button">Nghe câu ví dụ</button>
+                    <button class="btn btn-sm js-speak" data-text="${escapeHtml(card.exPlain)}" type="button">🔊 Nghe câu ví dụ</button>
                   </div>
                   <div class="fc-ex-jp jp">${card.exHtml}</div>
                   <div class="fc-ex-vi">${escapeHtml(card.exVi)}</div>
