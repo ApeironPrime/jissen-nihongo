@@ -2544,8 +2544,10 @@
   }
 
   function updateDayLabel() {
+    const dayPad = String(currentDayNum).padStart(2, "0");
     const label = document.getElementById("current-day-label");
-    if (label) label.textContent = `NGÀY ${String(currentDayNum).padStart(2, "0")}`;
+    if (label) label.textContent = `NGÀY ${dayPad}`;
+    document.title = `JISSEN · Ngày ${dayPad}`;
   }
 
   function renderArchiveModal() {

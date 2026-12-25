@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="topRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="botWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E5E7EB" />
+    </linearGradient>
+    <radialGradient id="coreGold" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="60%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </radialGradient>
+    <clipPath id="ballClip">
+      <circle cx="32" cy="32" r="27" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer subtle rim for crisp visibility on dark & light browser tabs -->
+  <circle cx="32" cy="32" r="30.5" fill="#111827" />
+
+  <g clip-path="url(#ballClip)">
+    <!-- Bottom half -->
+    <rect x="0" y="32" width="64" height="32" fill="url(#botWhite)" />
+    <!-- Top half -->
+    <rect x="0" y="0" width="64" height="32" fill="url(#topRed)" />
+    <!-- Glossy highlight on top-left -->
+    <ellipse cx="22" cy="16" rx="11" ry="6.5" fill="#FFFFFF" opacity="0.28" transform="rotate(-24 22 16)" />
+    <!-- Center band -->
+    <rect x="0" y="28" width="64" height="8" fill="#111827" />
+  </g>
+
+  <!-- Outer inner border -->
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#111827" stroke-width="4" />
+
+  <!-- Center button -->
+  <circle cx="32" cy="32" r="11" fill="#111827" />
+  <circle cx="32" cy="32" r="7.2" fill="#FFFFFF" />
+  <circle cx="32" cy="32" r="4.2" fill="url(#coreGold)" />
+</svg>
