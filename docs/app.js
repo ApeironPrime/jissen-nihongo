@@ -518,6 +518,14 @@
       .replace(/"/g, "&quot;");
   }
 
+  function stripRubyToPlain(html) {
+    return String(html || "")
+      .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, "")
+      .replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, "")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+  }
+
   /* ------------------------------------------------------------------------
      Top Bar Controls
      ------------------------------------------------------------------------ */
@@ -1217,8 +1225,8 @@
               `
                   : `
                 <div class="feedback-box is-ok" style="margin-top:0">
-                  <strong>Đã xóa mù ${readingTotal}/${readingTotal} âm đọc Ngày 01!</strong>
-                  <p style="margin:6px 0 10px">Bạn đã đọc chuẩn toàn bộ số đếm, thời gian và từ vựng Bài 1–2.</p>
+                  <strong>Đã xóa mù ${readingTotal}/${readingTotal} âm đọc Ngày ${String(currentDayNum).padStart(2, "0")}!</strong>
+                  <p style="margin:6px 0 10px">Bạn đã đọc chuẩn toàn bộ thẻ đọc âm của ngày hôm nay.</p>
                   <button id="ca1-reading-reset" class="btn btn-sm" type="button">Kiểm tra lại từ đầu</button>
                 </div>
               `
@@ -1685,7 +1693,7 @@
           ${renderSenpaiWidgetHtml(false)}
           <div class="panel">
             <div class="section-head">
-              <h2 class="section-title">Luyện Phản Xạ 36 Câu (Không Trắc Nghiệm)</h2>
+              <h2 class="section-title">Luyện Phản Xạ ${totalDrills} Câu (Không Trắc Nghiệm)</h2>
               <span class="tag ${masteredCount === totalDrills ? "tag-ok" : "tag-solid"} mono">${masteredCount}/${totalDrills}</span>
             </div>
 
@@ -1717,8 +1725,8 @@
             `
                 : `
               <div class="feedback-box is-ok" style="margin-top:0">
-                <strong>Hoàn thành 36/36 bài tập Ngữ pháp!</strong>
-                <p style="margin:6px 0 10px">Bạn đã làm chủ chia thể, danh từ hóa V-ること, tính từ quá khứ và 10 trợ từ lõi.</p>
+                <strong>Hoàn thành ${totalDrills}/${totalDrills} bài tập Ngữ pháp!</strong>
+                <p style="margin:6px 0 10px">Bạn đã làm chủ toàn bộ mẫu chia thể, nối câu và trợ từ trọng tâm của Ngày ${String(currentDayNum).padStart(2, "0")}.</p>
                 <button id="ca2-drill-reset" class="btn btn-sm" type="button">Làm lại lượt mới</button>
               </div>
             `
@@ -1873,7 +1881,7 @@
           <div class="rail-head">
             <div>
               <p class="eyebrow" style="margin:0">CA 3 · 60 PHÚT</p>
-              <strong style="font-size:13.5px">${c.tracks.length} Track Bài 1 &amp; 2</strong>
+              <strong style="font-size:13.5px">${c.tracks.length} Track · Ngày ${String(currentDayNum).padStart(2, "0")}</strong>
             </div>
             <span class="tag ${masteredSet.size === c.tracks.length ? "tag-ok" : "tag-solid"} mono">${masteredSet.size}/${c.tracks.length}</span>
           </div>
@@ -1974,7 +1982,12 @@
                   <h2 class="section-title">Bước 4 · Thu Âm Giọng Bạn (Shadowing)</h2>
                   <span class="tag">So với băng gốc</span>
                 </div>
-                <p class="drill-hint" style="margin-bottom:10px">Bật Loop trên thanh phát phía trên, nhại đuổi theo tốc độ thật rồi bấm thu âm để nghe lại chính mình.</p>
+                ${
+                  tr.shadowFocus
+                    ? `<div class="feedback-box is-warn" style="margin:0 0 10px;padding:8px 10px;font-size:12.5px"><strong>Cắt nhỏ Shadowing:</strong> ${escapeHtml(tr.shadowFocus)}</div>`
+                    : ""
+                }
+                <p class="drill-hint" style="margin-bottom:10px">Bật Loop trên thanh phát phía trên, nhại đuổi theo đoạn ngắn ≤ 20 giây rồi bấm thu âm để nghe lại chính mình.</p>
                 <button class="btn ${isRecordingThis ? "btn-primary" : ""} js-rec-btn" data-track-id="${tr.id}" type="button">
                   ${isRecordingThis ? '<span class="rec-dot"></span> Dừng thu âm' : "Bắt đầu thu âm giọng mình"}
                 </button>
@@ -2002,14 +2015,18 @@
                     ? `
                   <div>
                     ${tr.lines
-                      .map(
-                        (ln) => `
+                      .map((ln) => {
+                        const cleanLine = ln.plain || stripRubyToPlain(ln.jp);
+                        return `
                       <div class="dialogue-line">
-                        <div class="dialogue-jp jp"><strong>${ln.speaker}:</strong> ${ln.jp}</div>
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                          <div class="dialogue-jp jp" style="flex:1;min-width:0"><strong>${escapeHtml(ln.speaker)}:</strong> ${ln.jp}</div>
+                          <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(cleanLine)}" type="button" title="Nghe câu này" style="flex-shrink:0;padding:2px 8px;font-size:11.5px;white-space:nowrap">🔊 Nghe câu</button>
+                        </div>
                         <div class="dialogue-vi">${ln.vi}</div>
                       </div>
-                    `
-                      )
+                    `;
+                      })
                       .join("")}
                     <p class="track-note">${tr.note}</p>
                   </div>
@@ -2188,15 +2205,22 @@
 
     const dayPad = String(currentDayNum).padStart(2, "0");
     const totalDays = DATA?.meta?.totalDays || 180;
+    const meaningTotal = DATA.vocabSession.meaningRecallQuiz.length;
+    const readingTotal = DATA.vocabSession.readingQuiz.length;
+    const deckTotal = DATA.vocabSession.vocabDeck.length;
+    const drillTotal = DATA.grammarSession.verbDrills.length;
+    const poTotal = DATA.grammarSession.personalOutputs.length;
+    const trackTotal = DATA.listeningSession.tracks.length;
+    const reflexTotal = DATA.reflexSession.drills.length;
     return [
       `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (CHIẾN DỊCH SIÊU CỨNG N3 & PASS PV → T7/T8 LÊN N2) ===`,
       `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục)`,
-      `- Ca 1 (Từ vựng 25 nhớ nghĩa + 36 đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/45)`,
-      `- Ca 2 (Ngữ pháp 36 câu + 5 câu cá nhân): ${comp.counts[2]}`,
-      `- Ca 3 (Nghe & Chép chính tả 16 Track): ${comp.counts[3]}`,
-      `- Ca 4 (Phản xạ Việt → Nhật 20 câu): ${comp.counts[4]}`,
+      `- Ca 1 (Từ vựng ${meaningTotal} nhớ nghĩa + ${readingTotal} đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/${deckTotal})`,
+      `- Ca 2 (Ngữ pháp ${drillTotal} câu + ${poTotal} câu cá nhân): ${comp.counts[2]}`,
+      `- Ca 3 (Nghe & Chép chính tả ${trackTotal} Track): ${comp.counts[3]}`,
+      `- Ca 4 (Phản xạ Việt → Nhật ${reflexTotal} câu): ${comp.counts[4]}`,
       ``,
-      `[5 câu tự viết về bản thân trong Ca 2 để nhờ sửa]:`,
+      `[${poTotal} câu tự viết về bản thân trong Ca 2 để nhờ sửa]:`,
       ...pLines,
       ``,
       `[Các câu phản xạ còn vấp cần lưu ý]:`,
@@ -2206,6 +2230,8 @@
 
   function renderCa4Reflex(root) {
     const c = DATA.reflexSession;
+    const dayPad = String(currentDayNum).padStart(2, "0");
+    const compSummary = computeCompletion();
     const masteredSet = new Set(state.reflex.mastered);
     const masteredCount = masteredSet.size;
     const total = c.drills.length;
@@ -2277,8 +2303,8 @@
             `
                 : `
               <div class="feedback-box is-ok" style="margin-top:0">
-                <strong>Chúc mừng! Bạn đã chốt xong 20/20 câu phản xạ Ngày 01!</strong>
-                <p style="margin:6px 0 10px">Nếu tổng tiến độ đạt 100%, bạn đã chính thức hoàn thành trọn vẹn Ngày 01 (138/138 mục). Hãy copy báo cáo bên phải gửi vào khung chat nhé.</p>
+                <strong>Chúc mừng! Bạn đã chốt xong ${total}/${total} câu phản xạ Ngày ${dayPad}!</strong>
+                <p style="margin:6px 0 10px">Nếu tổng tiến độ đạt 100%, bạn đã chính thức hoàn thành trọn vẹn Ngày ${dayPad} (${compSummary.done}/${compSummary.total} mục). Hãy copy báo cáo bên phải gửi vào khung chat nhé.</p>
                 <button id="ca4-reset-btn" class="btn btn-sm" type="button">Luyện lại vòng mới</button>
               </div>
             `
@@ -2312,10 +2338,10 @@
 
           <div class="panel">
             <div class="section-head">
-              <h2 class="section-title">Tổng Kết &amp; Xuất Báo Cáo Ngày 01</h2>
+              <h2 class="section-title">Tổng Kết &amp; Xuất Báo Cáo Ngày ${dayPad}</h2>
               <button id="copy-report-btn" class="btn btn-sm btn-primary" type="button">Copy Báo Cáo</button>
             </div>
-            <p class="drill-hint" style="margin-bottom:6px">Bấm Copy và gửi lại vào cuộc trò chuyện sau khi hoàn thành Ngày 01.</p>
+            <p class="drill-hint" style="margin-bottom:6px">Bấm Copy và gửi lại vào cuộc trò chuyện sau khi hoàn thành Ngày ${dayPad}.</p>
             <div class="report-box" id="day1-report-box">${escapeHtml(buildDay1Report())}</div>
           </div>
         </aside>
