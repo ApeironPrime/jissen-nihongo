@@ -1115,7 +1115,9 @@ window.JISSEN_DAYS[1] = {
         modelHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しましたが、まだ<ruby>分<rt>わ</rt></ruby>からない<ruby>点<rt>てん</rt></ruby>があるので、<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。",
         modelPlain: "仕様書を確認しましたが、まだ分からない点があるので、質問してもよろしいでしょうか。",
         requiredGroups: [["しようしょ", "仕様書", "スペック"], ["かくにん", "確認", "よみ", "読み", "みま", "見ま"], ["しつもん", "質問", "きいても", "聞いても", "お聞きしても", "うかがっても", "伺っても"]],
-        traps: []
+        traps: [
+          { pattern: "質問してもいい", msg: "Trong công sở/hỏi senpai về spec, nâng mức lịch sự từ「～してもいいですか」lên「～してもよろしいでしょうか」." }
+        ]
       },
       {
         id: "ar8", round: "Vòng 1 · Sửa 8 lỗi bài test",
@@ -1163,7 +1165,9 @@ window.JISSEN_DAYS[1] = {
         modelHtml: "お<ruby>久<rt>ひさ</rt></ruby>しぶりです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>に、もう<ruby>慣<rt>な</rt></ruby>れましたか。",
         modelPlain: "お久しぶりです。日本の生活に、もう慣れましたか。",
         requiredGroups: [["ひさしぶり", "久しぶり"], ["なれました", "慣れました"]],
-        traps: []
+        traps: [
+          { pattern: "慣れますか", msg: "Sai thì! Câu hỏi là 'đã quen chưa?' nên phải dùng quá khứ「もう慣れましたか」, không dùng hiện tại「慣れますか」." }
+        ]
       },
       {
         id: "ar13", round: "Vòng 2 · Đời sống & Công sở Bài 1–2",
@@ -1219,7 +1223,11 @@ window.JISSEN_DAYS[1] = {
         requiredGroups: [["4にん", "4人", "よにん", "四人"], ["たいへん", "大変", "むずかし", "難し"], ["たのし", "楽し", "おもしろ", "面白"], ["べんきょうになりました", "勉強になりました", "べんきょうになった", "勉強になった", "まなべました", "学べました", "まなびました", "学びました", "まなんで", "学んで", "べんきょうできました", "勉強できました"]],
         traps: [
           { pattern: "4ひと", msg: "Nhắc lại bẫy: 4 người là「よにん」!" },
-          { pattern: "よんにん", msg: "Nhắc lại bẫy: 4 người là「よにん」!" }
+          { pattern: "よんにん", msg: "Nhắc lại bẫy: 4 người là「よにん」!" },
+          { pattern: "大変ですが", msg: "Sai thì! Câu hỏi là quá khứ「どうでしたか？」nên phải dùng「大変でしたが」." },
+          { pattern: "学べます", msg: "Sai thì! Câu hỏi là quá khứ「どうでしたか？」nên phải dùng「学べました」(hoặc「勉強になりました」)." },
+          { pattern: "勉強になります", msg: "Sai thì! Câu hỏi là quá khứ「どうでしたか？」nên phải dùng「勉強になりました」(hoặc「学べました」)." },
+          { pattern: "楽しいです", msg: "Sai thì! Câu hỏi là quá khứ「どうでしたか？」nên phải chia quá khứ「楽しくて…／楽しかったです」." }
         ]
       },
       {
@@ -1238,7 +1246,9 @@ window.JISSEN_DAYS[1] = {
         modelHtml: "はい、<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>の<ruby>研修<rt>けんしゅう</rt></ruby>について、<ruby>一<rt>ひと</rt></ruby>つ<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。",
         modelPlain: "はい、新入社員の研修について、一つ質問してもよろしいでしょうか。",
         requiredGroups: [["けんしゅう", "研修", "トレーニング"], ["しつもん", "質問", "きいても", "聞いても", "お聞きしても", "うかがっても", "伺っても"]],
-        traps: []
+        traps: [
+          { pattern: "質問してもいい", msg: "Phỏng vấn cuối buổi (逆質問): không dùng「いいですか」, bắt buộc dùng「質問してもよろしいでしょうか」." }
+        ]
       }
     ]
   }
