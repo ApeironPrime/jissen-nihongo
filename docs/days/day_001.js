@@ -1114,9 +1114,11 @@ window.JISSEN_DAYS[1] = {
         hint: "Spec = 仕様書 (しようしょ), điểm chưa hiểu = 分からない点, xin phép hỏi = 質問してもよろしいでしょうか.",
         modelHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しましたが、まだ<ruby>分<rt>わ</rt></ruby>からない<ruby>点<rt>てん</rt></ruby>があるので、<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。",
         modelPlain: "仕様書を確認しましたが、まだ分からない点があるので、質問してもよろしいでしょうか。",
-        requiredGroups: [["しようしょ", "仕様書", "スペック"], ["かくにん", "確認", "よみ", "読み", "みま", "見ま"], ["しつもん", "質問", "きいても", "聞いても", "お聞きしても", "うかがっても", "伺っても"]],
+        requiredGroups: [["しようしょ", "仕様書", "スペック"], ["かくにん", "確認", "よみ", "読み", "みま", "見ま"], ["しつもんしても", "質問しても", "きいても", "聞いても", "おききしても", "お聞きしても", "うかがっても", "伺っても"]],
         traps: [
-          { pattern: "質問してもいい", msg: "Trong công sở/hỏi senpai về spec, nâng mức lịch sự từ「～してもいいですか」lên「～してもよろしいでしょうか」." }
+          { pattern: "質問してもいい", msg: "Trong công sở/hỏi senpai về spec, nâng mức lịch sự từ「～してもいいですか」lên「～してもよろしいでしょうか」." },
+          { pattern: "質問がありますか", msg: "Ngược chủ thể!「質問がありますか」= 'Anh/chị có câu hỏi không?'. Xin phép hỏi phải dùng「質問してもよろしいでしょうか」." },
+          { pattern: "質問はありますか", msg: "Ngược chủ thể!「質問はありますか」= 'Anh/chị có câu hỏi không?'. Xin phép hỏi phải dùng「質問してもよろしいでしょうか」." }
         ]
       },
       {
@@ -1245,8 +1247,16 @@ window.JISSEN_DAYS[1] = {
         hint: "はい、新入社員(しんにゅうしゃいん)の研修(けんしゅう)について、一つ質問してもよろしいでしょうか.",
         modelHtml: "はい、<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>の<ruby>研修<rt>けんしゅう</rt></ruby>について、<ruby>一<rt>ひと</rt></ruby>つ<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。",
         modelPlain: "はい、新入社員の研修について、一つ質問してもよろしいでしょうか。",
-        requiredGroups: [["けんしゅう", "研修", "トレーニング"], ["しつもん", "質問", "きいても", "聞いても", "お聞きしても", "うかがっても", "伺っても"]],
+        requiredGroups: [
+          ["しんにゅうしゃいん", "新入社員"],
+          ["けんしゅう", "研修", "トレーニング"],
+          ["について"],
+          ["しつもんしても", "質問しても", "きいても", "聞いても", "おききしても", "お聞きしても", "うかがっても", "伺っても"]
+        ],
         traps: [
+          { pattern: "研修の新入社員", msg: "Ngược trật tự「AのB」! Phải là「新入社員の研修」(khóa đào tạo của nhân viên mới)." },
+          { pattern: "質問がありますか", msg: "Ngược chủ thể!「質問がありますか」= 'Anh/chị có câu hỏi không?'. Xin phép hỏi phải dùng「一つ質問してもよろしいでしょうか」." },
+          { pattern: "質問はありますか", msg: "Ngược chủ thể!「質問はありますか」= 'Anh/chị có câu hỏi không?'. Xin phép hỏi phải dùng「一つ質問してもよろしいでしょうか」." },
           { pattern: "質問してもいい", msg: "Phỏng vấn cuối buổi (逆質問): không dùng「いいですか」, bắt buộc dùng「質問してもよろしいでしょうか」." }
         ]
       }
