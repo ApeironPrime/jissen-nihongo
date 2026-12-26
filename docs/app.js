@@ -1524,6 +1524,77 @@
   /* ------------------------------------------------------------------------
      CA 2 — 90p · Grammar & Conjugation
      ------------------------------------------------------------------------ */
+  function diagnoseGrammarMistake(userRaw, drill) {
+    const u = normalizeJp(userRaw);
+    const ansList = (drill.accepted || []).map((a) => normalizeJp(a));
+    const expectsChange = ansList.some((a) => a.includes("なります") || a.includes("なりました"));
+    const expectsChangePast = ansList.some((a) => a.includes("なりました"));
+    const expectsChangePres = ansList.some((a) => a.includes("なります"));
+    const expectsStaticPast = ansList.some((a) => a.endsWith("でした") || a.endsWith("でしたが") || a.endsWith("かったです") || a.endsWith("ました"));
+
+    // 1. Irregular いい
+    if (ansList.some((a) => a.includes("よく")) && (u.includes("いくなり") || u.includes("いいに") || u.includes("いいく"))) {
+      return "Ngoại lệ của「いい」: phải đổi gốc thành「よ」rồi mới thêm「く」→「よくなります」(tuyệt đối KHÔNG dùng いく / いいく / いいに).";
+    }
+    // 2. Used static past (でした / かったです) instead of change-of-state (〜く/になります / なりました)
+    if (expectsChange && (u.includes("でした") || u.includes("かったです"))) {
+      const targetForm = expectsChangePast
+        ? "「〜くなりました」hoặc「〜なりました」(đã trở nên)"
+        : "「〜くなります」hoặc「〜なります」(trở nên — hiện tại)";
+      return `Sai mẫu! Bạn đang dùng quá khứ TRẠNG THÁI TĨNH (でした / かったです = 'đã từng...'). Đề đang hỏi BIẾN ĐỔI → phải dùng ${targetForm}!`;
+    }
+    // 3. Used change-of-state (〜なりました / 〜なります) instead of static past (でした / かったです)
+    if (expectsStaticPast && !expectsChange && (u.includes("なります") || u.includes("なりました"))) {
+      return "Sai mẫu! Bạn đang dùng「〜なります / なりました」(TRỞ NÊN...). Đề chỉ hỏi TRẠNG THÁI TĨNH trong quá khứ ('đã nóng / đã nắng / đã vất vả') → dùng「〜かったです」(tính từ い) hoặc「〜でした」(tính từ な / Danh từ).";
+    }
+    // 4. Present vs Past mismatch on 〜なる
+    if (expectsChangePast && u.includes("なります")) {
+      return "Lệch thì! Đề hỏi 'ĐÃ trở nên' (quá khứ) nhưng bạn gõ hiện tại「なります」→ đổi đuôi thành「なりました」.";
+    }
+    if (expectsChangePres && u.includes("なりました")) {
+      return "Lệch thì! Đề hỏi hiện tại/tương lai ('trở nên / sẽ trở nên') nhưng bạn gõ quá khứ「なりました」→ đổi đuôi thành「なります」.";
+    }
+    // 5. Forgot to drop い before く / かった
+    if (/(あつい|さむい|すずしい|あたたかい|つよい|みじかい|すごい)(くなる|くなり|かった|に)/.test(u)) {
+      return "Sai chia tính từ い! BẮT BUỘC bỏ chữ「い」cuối cùng trước khi thêm「く」hoặc「かった」(vd: 寒い → 寒くなります / 寒かったです).";
+    }
+    // 6. Used に instead of く on い-Adj (or く instead of に on な-Adj / N)
+    if (ansList.some((a) => a.includes("くなります") || a.includes("くなりました")) && u.includes("にな")) {
+      return "Sai loại từ! Đây là TÍNH TỪ い nên phải bỏ い thêm「く + なる」, KHÔNG dùng「に + なる」(に chỉ dùng cho な-Adj & Danh từ).";
+    }
+    if (ansList.some((a) => a.includes("になります") || a.includes("になりました")) && u.includes("くな")) {
+      return "Sai loại từ! Đây là TÍNH TỪ な hoặc DANH TỪ nên phải dùng「に + なる」, KHÔNG dùng「く + なる」(く chỉ dùng cho い-Adj).";
+    }
+    // 7. Static past: forgot past tense
+    if (expectsStaticPast && (u.endsWith("です") || u.endsWith("ますが") || u.endsWith("ます") || u.endsWith("ですが"))) {
+      return "Lệch thì! Đề hỏi QUÁ KHỨ (có dấu hiệu 'đã' / 'hôm qua' / 'どうでしたか？') nhưng bạn đang gõ HIỆN TẠI (です / ます) → đổi sang かったです / でした / ました.";
+    }
+    // 8. Particle traps from Day 01
+    if (ansList.includes("で") && u === "の") {
+      return "Lỗi Ngày 01!「の」là sở hữu ('của'), còn nơi diễn ra hành động học/làm phải dùng「で」.";
+    }
+    if (ansList.includes("について") && u === "の") {
+      return "Lỗi Ngày 01! Đứng trước động từ「質問する / 報告する」phải dùng「について」(về), KHÔNG dùng「の」.";
+    }
+    if ((ansList.includes("せんぱい") || ansList.includes("先輩")) && u.includes("は")) {
+      return "Lỗi Ngày 01! Khi gọi trực tiếp người nghe để báo cáo, TUYỆT ĐỐI không gắn「は」— chỉ dùng「先輩、」.";
+    }
+    if (ansList.includes("しんにゅうしゃいんのけんしゅう") && u.includes("けんしゅうのしんにゅう")) {
+      return "Ngược trật tự AのB! Trong tiếng Nhật, danh từ CHÍNH (đào tạo = 研修) phải đứng SAU「の」→「新入社員の研修」.";
+    }
+    if (ansList.includes("して") && u.includes("から")) {
+      return "Lỗi Ngày 01! Việc học tiếng Nhật ĐANG kéo dài chưa kết thúc → BỎ「から」, chỉ dùng「勉強して、1年になります」.";
+    }
+    if (ansList.includes("はれるでしょう") && u.includes("はれます")) {
+      return "Sai dạng trước「でしょう」! Phải dùng thể từ điển (thể thường)「晴れる + でしょう」, KHÔNG dùng thể ます.";
+    }
+    // 9. Te-form rule hints
+    if ((drill.kind || "").includes("THỂ て")) {
+      return "Kiểm tra lại quy tắc chia thể て Nhóm 1 ở Bảng 5: (う/つ/る → って) · (む/ぶ/ぬ → んで) · (く → いて).";
+    }
+    return "Chưa khớp đáp án chuẩn — so từng ký tự giữa câu bạn gõ và đáp án đúng bên dưới, rồi xem phần 'Cách chia'.";
+  }
+
   function renderCa2Grammar(root) {
     const g = DATA.grammarSession;
     const sub = state.grammar.subTab || "all";
@@ -1625,7 +1696,7 @@
               ? `
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">3. 8 Trợ Từ Xương Sống (N5–N4)</h2>
+                <h2 class="section-title">${escapeHtml(g.particlesTitle || `3. ${g.particles.length} Trợ Từ Xương Sống (N5–N4)`)}</h2>
               </div>
               <table class="data-table">
                 <thead>
@@ -1649,8 +1720,30 @@
 
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">4. Chia Tính Từ い / な &amp; Danh Từ (Hiện tại · Phủ định · Quá khứ)</h2>
+                <h2 class="section-title">${escapeHtml(g.adjTableTitle || "4. Chia Tính Từ い / な & Danh Từ (Hiện tại · Phủ định · Quá khứ)")}</h2>
               </div>
+              ${
+                Array.isArray(g.contrastGuide) && g.contrastGuide.length
+                  ? `
+                <div class="contrast-grid">
+                  ${g.contrastGuide
+                    .map(
+                      (cg, idx) => `
+                    <div class="contrast-card ${idx === 1 ? "is-change" : "is-static"}">
+                      <div class="contrast-badge">${escapeHtml(cg.badge)}</div>
+                      <div class="contrast-formula jp">${escapeHtml(cg.formula)}</div>
+                      <p class="contrast-when">${escapeHtml(cg.when)}</p>
+                      <ul class="contrast-examples jp">
+                        ${cg.examples.map((ex) => `<li>${escapeHtml(ex)}</li>`).join("")}
+                      </ul>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              `
+                  : ""
+              }
               <table class="data-table">
                 <thead>
                   <tr><th>Loại</th><th>Hiện tại</th><th>Quá khứ</th><th>Quy tắc</th></tr>
@@ -1680,7 +1773,7 @@
               ? `
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">5. Chia 3 Nhóm Động Từ Sang Thể て &amp; 5 Mẫu Lõi</h2>
+                <h2 class="section-title">${escapeHtml(g.verbGroupsTitle || "5. Chia 3 Nhóm Động Từ Sang Thể て & 5 Mẫu Lõi")}</h2>
               </div>
               <table class="data-table">
                 <thead>
@@ -1736,13 +1829,19 @@
             ${
               currentDrill
                 ? `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                <span class="tag">${escapeHtml(currentDrill.stage)}</span>
-                <span class="tag mono">Còn ${grammarQueue.length} câu</span>
-                <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(currentDrill.reading)}" type="button">Nghe gợi ý</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+                  ${currentDrill.kind ? `<span class="tag ${String(currentDrill.kind).includes("BIẾN ĐỔI") ? "tag-warn" : String(currentDrill.kind).includes("QUÁ KHỨ") ? "tag-solid" : ""}">${escapeHtml(currentDrill.kind)}</span>` : `<span class="tag">${escapeHtml(currentDrill.stage)}</span>`}
+                  <span class="tag mono">Còn ${grammarQueue.length} câu</span>
+                </div>
+                <div style="display:flex;gap:4px">
+                  ${currentDrill.formula ? `<button class="btn btn-sm btn-ghost" id="ca2-drill-hint-btn" type="button">Công thức</button>` : ""}
+                  <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(currentDrill.reading)}" type="button">Nghe gợi ý</button>
+                </div>
               </div>
               <div class="drill-prompt jp">${escapeHtml(currentDrill.prompt)}</div>
               <p class="drill-hint">${escapeHtml(currentDrill.target)}</p>
+              ${currentDrill.formula ? `<p class="drill-formula-box jp" id="ca2-drill-formula" hidden><strong>Công thức:</strong> ${escapeHtml(currentDrill.formula)}</p>` : ""}
               <div class="input-row">
                 <input id="ca2-drill-input" class="text-input" type="text" placeholder="Gõ tiếng Nhật rồi nhấn Enter..." autocomplete="off" />
                 <button id="ca2-drill-submit" class="btn btn-primary" type="button">Kiểm tra</button>
@@ -1751,9 +1850,19 @@
                 grammarLastResult
                   ? `
                 <div class="feedback-box ${grammarLastResult.ok ? "is-ok" : "is-err"}">
-                  <strong>${grammarLastResult.ok ? "Chuẩn xác!" : "Chưa khớp — đã đẩy lại cuối hàng đợi."}</strong>
-                  <div class="feedback-ans jp">${grammarLastResult.display} (${grammarLastResult.reading})</div>
-                  <div>${escapeHtml(grammarLastResult.note)}</div>
+                  <strong>${grammarLastResult.ok ? "✓ Chuẩn xác!" : "✗ Sai rồi — đã đẩy lại cuối hàng đợi để làm lại."}</strong>
+                  ${
+                    !grammarLastResult.ok && grammarLastResult.userInput
+                      ? `<div class="diag-row"><strong>Bạn gõ:</strong> <span class="jp diag-bad">${escapeHtml(grammarLastResult.userInput)}</span></div>`
+                      : ""
+                  }
+                  ${
+                    !grammarLastResult.ok && grammarLastResult.whyWrong
+                      ? `<div class="diag-reason"><strong>Vì sao sai:</strong> ${escapeHtml(grammarLastResult.whyWrong)}</div>`
+                      : ""
+                  }
+                  <div class="feedback-ans jp"><strong>Đáp án đúng:</strong> ${grammarLastResult.display} <span style="font-weight:500;opacity:0.8">(${grammarLastResult.reading})</span></div>
+                  <div style="margin-top:4px">${escapeHtml(grammarLastResult.note)}</div>
                 </div>
               `
                   : ""
@@ -1819,11 +1928,14 @@
     const drillSubmit = document.getElementById("ca2-drill-submit");
     const handleDrillSubmit = () => {
       if (!currentDrill || !drillInput) return;
-      const val = normalizeJp(drillInput.value);
+      const raw = drillInput.value.trim();
+      const val = normalizeJp(raw);
       if (!val) return;
       const ok = currentDrill.accepted.some((a) => normalizeJp(a) === val);
       grammarLastResult = {
         ok,
+        userInput: raw,
+        whyWrong: ok ? "" : diagnoseGrammarMistake(raw, currentDrill),
         display: currentDrill.display,
         reading: currentDrill.reading,
         note: currentDrill.note,
@@ -1842,6 +1954,11 @@
       updateHeaderProgress();
       renderCurrentCa();
     };
+
+    document.getElementById("ca2-drill-hint-btn")?.addEventListener("click", () => {
+      const f = document.getElementById("ca2-drill-formula");
+      if (f) f.hidden = !f.hidden;
+    });
 
     if (drillSubmit) drillSubmit.addEventListener("click", handleDrillSubmit);
     if (drillInput) {

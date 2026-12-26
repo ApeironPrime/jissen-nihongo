@@ -510,6 +510,7 @@ window.JISSEN_DAYS[2] = {
       }
     ],
 
+    particlesTitle: "3. Trợ Từ Vá Lỗi Ngày 01 & Hiện Tượng Tự Nhiên (6 Quy Tắc)",
     particles: [
       { p: "～で vs ～の", role: "Nơi hành động diễn ra vs sở hữu", ex: "大学で勉強する (≠ 大学の勉強する)." },
       { p: "Nについて + V", role: "Nói / hỏi / báo cáo VỀ chủ đề N", ex: "研修について質問します (≠ 研修の質問します)." },
@@ -519,23 +520,52 @@ window.JISSEN_DAYS[2] = {
       { p: "V-てから、Nになる", role: "Từ khi mốc V hoàn tất đến nay được N thời gian", ex: "日本に来てから、半年になります。" }
     ],
 
+    adjTableTitle: "4. Phân Biệt CỨNG: 「〜でした / 〜かったです」 vs 「〜になりました / 〜くなりました」",
+    contrastGuide: [
+      {
+        badge: "TRẠNG THÁI TĨNH · QUÁ KHỨ",
+        formula: "い-Adj: bỏ い + かったです · な-Adj / N: + でした",
+        when: "Chỉ kể sự việc ĐÃ ở trạng thái đó trong quá khứ (KHÔNG có ý 'chuyển từ A sang B'). Dấu hiệu đề: 'hôm qua đã nóng', 'sáng trời nắng', 'dự án đã vất vả'.",
+        examples: [
+          "昨日は暑かったです。(Hôm qua trời đã nóng.)",
+          "朝は晴れでした。(Buổi sáng trời nắng.)",
+          "開発は大変でした。(Dự án đã vất vả.)"
+        ]
+      },
+      {
+        badge: "BIẾN ĐỔI · TRỞ NÊN (ĐÃ / SẼ)",
+        formula: "い-Adj: bỏ い + く + なる · な-Adj / N: + に + なる",
+        when: "Có sự THAY ĐỔI từ trạng thái cũ sang trạng thái mới. Có chữ 'TRỞ NÊN / LÊN / THÀNH': đang/sẽ đổi → なります; ĐÃ đổi xong → なりました.",
+        examples: [
+          "冬は寒くなります。(Mùa đông trời trở nên lạnh.)",
+          "だいぶ暖かくなりました。(Đã trở nên ấm hẳn rồi.)",
+          "きれいになりました。(Đã trở nên sạch đẹp rồi.)"
+        ]
+      }
+    ],
     adjTable: [
-      { type: "Tính từ い", present: "寒い → 寒くなります", past: "寒くなりました / 寒かったです", note: "Bỏ い → thêm く + なります." },
-      { type: "Tính từ な", present: "静か → 静かになります", past: "静かになりました / 静かでした", note: "Bỏ な → thêm に + なります." },
-      { type: "Danh từ", present: "休み → 休みになります", past: "休みになりました / 休みでした", note: "N + に + なります." },
-      { type: "Quá khứ câu hỏi", present: "どうですか？ → ～です", past: "どうでしたか？ → ～でした / ～ました", note: "Chốt đúng thì ở CẢ 2 vế!" }
+      { type: "Tính từ い (vd: 寒い)", present: "Đang/sẽ đổi: 寒くなります", past: "Tĩnh: 寒かったです · Đã đổi: 寒くなりました", note: "Bỏ い trước khi thêm く hoặc かった! (Cấm 寒いくなる)" },
+      { type: "Bất quy tắc: いい (tốt)", present: "Đang/sẽ đổi: よくなります", past: "Tĩnh: よかったです · Đã đổi: よくなりました", note: "Đổi gốc いい → よ rồi mới thêm く / かった. (Cấm いくなる!)" },
+      { type: "Tính từ な (vd: きれい)", present: "Đang/sẽ đổi: きれいになります", past: "Tĩnh: きれいでした · Đã đổi: きれいになりました", note: "Bỏ な (nếu có) + に + なる. Tĩnh quá khứ dùng でした." },
+      { type: "Danh từ (vd: 晴れ / 休み)", present: "Đang/sẽ đổi: 休みになります", past: "Tĩnh: 晴れでした · Đã đổi: 休みになりました", note: "Danh từ + に + なる. Tĩnh quá khứ dùng でした." },
+      { type: "Khớp thì câu hỏi phỏng vấn", present: "どうですか？ → 大変です / 学べます", past: "どうでしたか？ → 大変でした / 学べました", note: "Đề hỏi quá khứ thì chốt quá khứ ở CẢ 2 vế câu." }
     ],
 
+    verbGroupsTitle: "5. Bảng Công Thức: Biến Đổi · Chia Thể て (3 Nhóm) · Lý Do · Dự Đoán",
     verbGroups: [
-      { group: "Biến đổi trạng thái", rule: "い-Adj → く / な-Adj & N → に + なる", examples: ["暑くなります", "きれいになります", "1年になります"] },
-      { group: "Nêu lý do lịch sự", rule: "Câu thường / ～です + から", examples: ["暑いですから", "苦手ですから", "休みですから"] },
-      { group: "Dự đoán thời tiết", rule: "V / い-Adj (thể thường) + でしょう", examples: ["晴れるでしょう", "降るでしょう", "寒いでしょう"] }
+      { group: "Thể て · Nhóm 1 (đuôi う・つ・る)", rule: "Bỏ う/つ/る → thêm って", examples: ["降る → 降って", "会う → 会って", "待つ → 待って"] },
+      { group: "Thể て · Nhóm 1 (đuôi む・ぶ・ぬ)", rule: "Bỏ む/ぶ/ぬ → thêm んで", examples: ["遊ぶ → 遊んで", "読む → 読んで", "飲む → 飲んで"] },
+      { group: "Thể て · Nhóm 1 (đuôi く・ぐ・す)", rule: "く→いて (riêng 行く→行って) · ぐ→いで · す→して", examples: ["吹く → 吹いて", "泳ぐ → 泳いで", "話す → 話して"] },
+      { group: "Thể て · Nhóm 2 & Nhóm 3", rule: "Nhóm 2: bỏ る + て · Nhóm 3: する→して, 来る→きて", examples: ["食べる → 食べて", "見る → 見て", "勉強する → 勉強して"] },
+      { group: "Biến đổi trạng thái", rule: "い-Adj bỏ い + く / な-Adj & N + に + なります (đã đổi: なりました)", examples: ["暑くなります", "きれいになります", "1年になります"] },
+      { group: "Nêu lý do lịch sự", rule: "Câu lịch sự (〜です / 〜ます) + から", examples: ["暑いですから", "苦手ですから", "休みですから"] },
+      { group: "Dự đoán thời tiết", rule: "Động từ / い-Adj (thể thường) + でしょう", examples: ["晴れるでしょう", "降るでしょう", "寒いでしょう"] }
     ],
 
     corePatterns: [
       {
         formula: "A-くなる / N・な-になる",
-        meaning: "Trở nên... (diễn tả sự thay đổi thời tiết/trạng thái)",
+        meaning: "Trở nên... (BIẾN ĐỔI thời tiết/trạng thái — hiện tại: なります, đã đổi: なりました)",
         ex: "<ruby>冬<rt>ふゆ</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>くなります。",
         exPlain: "冬はとても寒くなります。"
       },
@@ -554,38 +584,38 @@ window.JISSEN_DAYS[2] = {
     ],
 
     verbDrills: [
-      { id: "vd1", stage: "Cấp 1 · ～くなる / になる", prompt: "暑い (nóng - い)", target: "Chuyển sang 'trở nên nóng' (lịch sự)", accepted: ["あつくなります", "暑くなります"], reading: "あつくなります", display: "<ruby>暑<rt>あつ</rt></ruby>くなります", note: "Bỏ い thêm くなります." },
-      { id: "vd2", stage: "Cấp 1 · ～くなる / になる", prompt: "寒い (lạnh - い)", target: "Chuyển sang 'trở nên lạnh' (lịch sự)", accepted: ["さむくなります", "寒くなります"], reading: "さむくなります", display: "<ruby>寒<rt>さむ</rt></ruby>くなります", note: "Bỏ い thêm くなります." },
-      { id: "vd3", stage: "Cấp 1 · ～くなる / になる", prompt: "涼しい (mát - い)", target: "Chuyển sang 'trở nên mát' (lịch sự)", accepted: ["すずしくなります", "涼しくなります"], reading: "すずしくなります", display: "<ruby>涼<rt>すず</rt></ruby>しくなります", note: "Bỏ い thêm くなります." },
-      { id: "vd4", stage: "Cấp 1 · ～くなる / になる", prompt: "暖かい (ấm - い)", target: "Chuyển sang 'đã trở nên ấm' (quá khứ lịch sự)", accepted: ["あたたかくなりました", "暖かくなりました"], reading: "あたたかくなりました", display: "<ruby>暖<rt>あたた</rt></ruby>かくなりました", note: "く + なりました." },
-      { id: "vd5", stage: "Cấp 1 · ～くなる / になる", prompt: "強い (mạnh - い)", target: "Chuyển sang 'sẽ trở nên mạnh' (lịch sự)", accepted: ["つよくなります", "強くなります"], reading: "つよくなります", display: "<ruby>強<rt>つよ</rt></ruby>くなります", note: "風が強く + なります." },
-      { id: "vd6", stage: "Cấp 1 · ～くなる / になる", prompt: "短い (ngắn - い)", target: "Chuyển sang 'trở nên ngắn' (lịch sự)", accepted: ["みじかくなります", "短くなります"], reading: "みじかくなります", display: "<ruby>短<rt>みじか</rt></ruby>くなります", note: "Bỏ い thêm くなります." },
-      { id: "vd7", stage: "Cấp 1 · ～くなる / になる", prompt: "いい (tốt - bất quy tắc!)", target: "Chuyển sang 'trở nên tốt' (lịch sự)", accepted: ["よくなります", "良くなります"], reading: "よくなります", display: "よくなります", note: "Bất quy tắc: いい → よくなる (CẤM いくなる!)." },
-      { id: "vd8", stage: "Cấp 1 · ～くなる / になる", prompt: "きれい (đẹp - な)", target: "Chuyển sang 'đã trở nên đẹp' (quá khứ lịch sự)", accepted: ["きれいになりました", "綺麗になりました"], reading: "きれいになりました", display: "きれいになりました", note: "Tính từ な + になりました." },
-      { id: "vd9", stage: "Cấp 1 · ～くなる / になる", prompt: "休み (nghỉ - Danh từ)", target: "Chuyển sang 'trở thành ngày nghỉ' (lịch sự)", accepted: ["やすみになります", "休みになります"], reading: "やすみになります", display: "<ruby>休<rt>やす</rt></ruby>みになります", note: "Danh từ + になります." },
-      { id: "vd10", stage: "Cấp 1 · ～くなる / になる", prompt: "大変 (vất vả - な)", target: "Chuyển sang 'đã trở nên vất vả' (quá khứ lịch sự)", accepted: ["たいへんになりました", "大変になりました"], reading: "たいへんになりました", display: "<ruby>大変<rt>たいへん</rt></ruby>になりました", note: "Tính từ な + になりました." },
+      { id: "vd1", kind: "BIẾN ĐỔI · HIỆN TẠI", stage: "Cấp 1 · ～くなる / になる", prompt: "暑い (nóng — い-Adj)", target: "Nói 'trở nên nóng' (HIỆN TẠI, chưa phải quá khứ)", formula: "い-Adj: bỏ い → thêm く + なります", accepted: ["あつくなります", "暑くなります"], reading: "あつくなります", display: "<ruby>暑<rt>あつ</rt></ruby>くなります", note: "Cách chia: 暑い → bỏ い = 暑 + く + なります = 暑くなります (あつくなります)." },
+      { id: "vd2", kind: "BIẾN ĐỔI · HIỆN TẠI", stage: "Cấp 1 · ～くなる / になる", prompt: "寒い (lạnh — い-Adj)", target: "Nói 'trở nên lạnh' (HIỆN TẠI)", formula: "い-Adj: bỏ い → thêm く + なります", accepted: ["さむくなります", "寒くなります"], reading: "さむくなります", display: "<ruby>寒<rt>さむ</rt></ruby>くなります", note: "Cách chia: 寒い → bỏ い = 寒 + く + なります = 寒くなります (さむくなります)." },
+      { id: "vd3", kind: "BIẾN ĐỔI · HIỆN TẠI", stage: "Cấp 1 · ～くなる / になる", prompt: "涼しい (mát — い-Adj)", target: "Nói 'trở nên mát' (HIỆN TẠI)", formula: "い-Adj: bỏ い → thêm く + なります", accepted: ["すずしくなります", "涼しくなります"], reading: "すずしくなります", display: "<ruby>涼<rt>すず</rt></ruby>しくなります", note: "Cách chia: 涼しい → bỏ い = 涼し + く + なります = 涼しくなります (すずしくなります)." },
+      { id: "vd4", kind: "BIẾN ĐỔI · ĐÃ ĐỔI", stage: "Cấp 1 · ～くなる / になる", prompt: "暖かい (ấm — い-Adj)", target: "Nói 'ĐÃ TRỞ NÊN ấm' (có sự thay đổi từ lạnh sang ấm — KHÔNG phải 'đã ấm' 暖かかったです)", formula: "い-Adj: bỏ い → thêm く + なりました", accepted: ["あたたかくなりました", "暖かくなりました"], reading: "あたたかくなりました", display: "<ruby>暖<rt>あたた</rt></ruby>かくなりました", note: "Cách chia: 暖かい → bỏ い = 暖か + く + なりました = 暖かくなりました. (Vì có ý 'trở nên', KHÔNG dùng 暖かかったです.)" },
+      { id: "vd5", kind: "BIẾN ĐỔI · SẼ ĐỔI", stage: "Cấp 1 · ～くなる / になる", prompt: "強い (mạnh — い-Adj)", target: "Nói 'sẽ trở nên mạnh' (tương lai / quy luật dùng thể lịch sự)", formula: "い-Adj: bỏ い → thêm く + なります", accepted: ["つよくなります", "強くなります"], reading: "つよくなります", display: "<ruby>強<rt>つよ</rt></ruby>くなります", note: "Cách chia: 強い → bỏ い = 強 + く + なります = 強くなります (tiếng Nhật dùng なります cho cả hiện tại và tương lai)." },
+      { id: "vd6", kind: "BIẾN ĐỔI · HIỆN TẠI", stage: "Cấp 1 · ～くなる / になる", prompt: "短い (ngắn — い-Adj)", target: "Nói 'trở nên ngắn' (HIỆN TẠI)", formula: "い-Adj: bỏ い → thêm く + なります", accepted: ["みじかくなります", "短くなります"], reading: "みじかくなります", display: "<ruby>短<rt>みじか</rt></ruby>くなります", note: "Cách chia: 短い → bỏ い = 短か + く + なります = 短くなります (みじかくなります)." },
+      { id: "vd7", kind: "BẤT QUY TẮC · BIẾN ĐỔI", stage: "Cấp 1 · ～くなる / になる", prompt: "いい (tốt — ngoại lệ!)", target: "Nói 'trở nên tốt' (HIỆN TẠI)", formula: "いい đổi thành よ trước rồi thêm く + なります (CẤM いくなる!)", accepted: ["よくなります", "良くなります"], reading: "よくなります", display: "よくなります", note: "Ngoại lệ bắt buộc nhớ: いい → よ + く + なります = よくなります (không bao giờ chia いくなります)." },
+      { id: "vd8", kind: "BIẾN ĐỔI · ĐÃ ĐỔI", stage: "Cấp 1 · ～くなる / になる", prompt: "きれい (đẹp — な-Adj)", target: "Nói 'ĐÃ TRỞ NÊN đẹp' (có thay đổi từ bẩn sang đẹp — KHÔNG phải きれいでした)", formula: "な-Adj (bỏ な) + に + なりました", accepted: ["きれいになりました", "綺麗になりました"], reading: "きれいになりました", display: "きれいになりました", note: "Cách chia: きれい (đuôi な dù kết thúc bằng い!) + に + なりました = きれいになりました." },
+      { id: "vd9", kind: "BIẾN ĐỔI · HIỆN TẠI", stage: "Cấp 1 · ～くなる / になる", prompt: "休み (ngày nghỉ — Danh từ)", target: "Nói 'trở thành ngày nghỉ' (HIỆN TẠI)", formula: "Danh từ + に + なります", accepted: ["やすみになります", "休みになります"], reading: "やすみになります", display: "<ruby>休<rt>やす</rt></ruby>みになります", note: "Cách chia: Danh từ 休み + に + なります = 休みになります." },
+      { id: "vd10", kind: "BIẾN ĐỔI · ĐÃ ĐỔI", stage: "Cấp 1 · ～くなる / になる", prompt: "大変 (vất vả — な-Adj)", target: "Nói 'ĐÃ TRỞ NÊN vất vả' (có thay đổi — KHÔNG phải 'đã vất vả' 大変でした)", formula: "な-Adj + に + なりました", accepted: ["たいへんになりました", "大変になりました"], reading: "たいへんになりました", display: "<ruby>大変<rt>たいへん</rt></ruby>になりました", note: "Cách chia: 大変 (tính từ な) + に + なりました = 大変になりました. Khi chỉ kể 'dự án đã vất vả' mới dùng 大変でした." },
 
-      { id: "vd11", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "大学 [ ? ] ITを勉強しています", target: "Gõ đúng 1 trợ từ (nơi diễn ra hành động)", accepted: ["で"], reading: "で", display: "で", note: "Học tại ĐH dùng で, KHÔNG dùng の." },
-      { id: "vd12", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "研修 [ ? ] 質問してもよろしいでしょうか", target: "Gõ đúng cụm trợ từ ('về chủ đề')", accepted: ["について"], reading: "について", display: "について", note: "Trước động từ 質問する dùng について (≠ の)." },
-      { id: "vd13", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "先輩 [ ? ] ログイン機能が終わりました", target: "Khi gọi tên senpai để báo cáo (có thêm は không? Gõ cả cụm '先輩、' hoặc chỉ '先輩')", accepted: ["せんぱい", "先輩"], reading: "せんぱい", display: "先輩、", note: "Gọi tên người nghe chỉ dùng「先輩、」TUYỆT ĐỐI không gắn は." },
-      { id: "vd14", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "khóa đào tạo của nhân viên mới", target: "Gõ đúng trật tự AのB (Kanji hoặc Hiragana)", accepted: ["しんにゅうしゃいんのけんしゅう", "新入社員の研修"], reading: "しんにゅうしゃいんのけんしゅう", display: "<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>の<ruby>研修<rt>けんしゅう</rt></ruby>", note: "AのB = B của A (đừng đảo thành 研修の新入社員!)." },
-      { id: "vd15", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "雨 [ ? ] 降ります", target: "Gõ đúng 1 trợ từ đi với 降る", accepted: ["が"], reading: "が", display: "が", note: "Hiện tượng tự nhiên: 雨が降る / 風が吹く / 桜が咲く dùng が." },
-      { id: "vd16", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "風 [ ? ] 強いです", target: "Gõ đúng 1 trợ từ", accepted: ["が"], reading: "が", display: "が", note: "Tính chất hiện tượng thời tiết đi với が." },
-      { id: "vd17", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "桜の花 [ ? ] 咲きます", target: "Gõ đúng 1 trợ từ", accepted: ["が"], reading: "が", display: "が", note: "Chủ thể hành động tự nhiên dùng が." },
-      { id: "vd18", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "仕様書 [ ? ] 確認します", target: "Gõ đúng 1 trợ từ tân ngữ", accepted: ["を"], reading: "を", display: "を", note: "Xác nhận cái gì → を." },
-      { id: "vd19", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "日本 [ ? ] 来てから半年です", target: "Gõ đúng 1 trợ từ chỉ đích đến", accepted: ["に"], reading: "に", display: "に", note: "Đến Nhật: 日本に来る." },
-      { id: "vd20", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "日本語を勉強して [ ? ] 1年になります", target: "Có cần から không? Gõ đúng 2 chữ đầu sau 勉強: 'して'", accepted: ["して", "べんきょうして", "勉強して"], reading: "して", display: "勉強して、1年になります", note: "Hành động học kéo dài liên tục → bỏ から." },
+      { id: "vd11", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "大学 [ ? ] ITを勉強しています", target: "Điền 1 trợ từ chỉ NƠI hành động diễn ra", formula: "Nơi làm việc/học tập + で + V", accepted: ["で"], reading: "で", display: "で", note: "Học TẠI trường đại học → で (KHÔNG dùng の vì の là sở hữu 'IT của trường')." },
+      { id: "vd12", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "研修 [ ? ] 質問してもよろしいでしょうか", target: "Điền cụm trợ từ nghĩa 'về (chủ đề)' đứng trước động từ", formula: "N + について + V", accepted: ["について"], reading: "について", display: "について", note: "Trước động từ 質問する bắt buộc dùng について (không dùng の)." },
+      { id: "vd13", kind: "VÁ LỖI CHỦ THỂ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "[ ? ]、ログイン機能が終わりました", target: "Gọi tên tiền bối (senpai) để báo cáo — gõ cách gọi đúng (có は không?)", formula: "Gọi trực tiếp người nghe: chỉ tên + 、(KHÔNG thêm は)", accepted: ["せんぱい", "先輩"], reading: "せんぱい", display: "先輩、", note: "Khi gọi người đối diện chỉ nói「先輩、」— thêm「は」sẽ thành nói về người thứ 3." },
+      { id: "vd14", kind: "TRẬT TỰ AのB", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "khóa đào tạo của nhân viên mới", target: "Ghép đúng trật tự tiếng Nhật (danh từ chính đứng SAU)", formula: "Tiếng Việt 'B của A' → Tiếng Nhật 'A の B'", accepted: ["しんにゅうしゃいんのけんしゅう", "新入社員の研修"], reading: "しんにゅうしゃいんのけんしゅう", display: "<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>の<ruby>研修<rt>けんしゅう</rt></ruby>", note: "Chính = đào tạo (研修) → nằm SAU の: 新入社員の研修. Đảo lại thành 'nhân viên mới của khóa đào tạo' là sai." },
+      { id: "vd15", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "雨 [ ? ] 降ります", target: "Điền 1 trợ từ chủ thể hiện tượng tự nhiên", formula: "Hiện tượng thời tiết (雨・雪・風・桜) + が + V", accepted: ["が"], reading: "が", display: "が", note: "Mưa rơi / tuyết rơi / gió thổi / hoa nở đều đi với が." },
+      { id: "vd16", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "風 [ ? ] 強いです", target: "Điền 1 trợ từ đi với 強い miêu tả thời tiết", formula: "Hiện tượng thời tiết + が + Adj", accepted: ["が"], reading: "が", display: "が", note: "Tính chất hiện tượng thời tiết (gió mạnh) dùng が." },
+      { id: "vd17", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "桜の花 [ ? ] 咲きます", target: "Điền 1 trợ từ chủ thể", formula: "Chủ thể hành động tự nhiên + が + 咲く", accepted: ["が"], reading: "が", display: "が", note: "Hoa anh đào nở là hiện tượng tự nhiên → dùng が." },
+      { id: "vd18", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "仕様書 [ ? ] 確認します", target: "Điền 1 trợ từ tân ngữ chịu tác động", formula: "Tân ngữ + を + 確認する", accepted: ["を"], reading: "を", display: "を", note: "Xác nhận cái gì (tài liệu đặc tả) → dùng を." },
+      { id: "vd19", kind: "TRỢ TỪ", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "日本 [ ? ] 来てから半年です", target: "Điền 1 trợ từ chỉ đích đến của 来る", formula: "Địa điểm + に + 来る", accepted: ["に"], reading: "に", display: "に", note: "Đích đến của động từ di chuyển 来る / 行く → dùng に (hoặc へ)." },
+      { id: "vd20", kind: "VÁ LỖI ～てから", stage: "Cấp 2 · Vá lỗi trợ từ Ngày 01", prompt: "日本語を勉強 [ ? ]、1年になります", target: "Học tiếng Nhật ĐANG kéo dài (chưa kết thúc) — chia 勉強する ở chỗ trống (KHÔNG gắn から!)", formula: "Việc đang kéo dài liên tục: V-て、N になります", accepted: ["して", "べんきょうして", "勉強して"], reading: "して", display: "勉強して、1年になります", note: "「てから」chỉ dùng cho mốc ĐÃ KẾT THÚC (vd: 日本に来てから). Việc học đang tiếp diễn → bỏ から, dùng 勉強して、1年になります." },
 
-      { id: "vd21", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "昨日は暑いです (đổi sang quá khứ lịch sự)", target: "Gõ đúng tính từ quá khứ", accepted: ["あつかったです", "暑かったです"], reading: "あつかったです", display: "<ruby>暑<rt>あつ</rt></ruby>かったです", note: "Bỏ い thêm かったです." },
-      { id: "vd22", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "風はすごいです (đổi sang quá khứ lịch sự)", target: "Gõ đúng tính từ quá khứ", accepted: ["すごかったです"], reading: "すごかったです", display: "すごかったです", note: "Bỏ い thêm かったです." },
-      { id: "vd23", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "朝は晴れです (đổi sang quá khứ lịch sự)", target: "Gõ đúng quá khứ danh từ", accepted: ["はれでした", "晴れでした"], reading: "はれでした", display: "<ruby>晴<rt>は</rt></ruby>れでした", note: "Danh từ + でした." },
-      { id: "vd24", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "開発は大変です (đổi sang quá khứ nối 'nhưng')", target: "Gõ '大変でしたが' (sửa lỗi ar18)", accepted: ["たいへんでしたが", "大変でしたが"], reading: "たいへんでしたが", display: "<ruby>大変<rt>たいへん</rt></ruby>でしたが", note: "Câu hỏi quá khứ どうでしたか → phải dùng でした." },
-      { id: "vd25", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "学べます (đổi sang quá khứ lịch sự)", target: "Gõ quá khứ của 学べます (sửa lỗi ar18)", accepted: ["まなべました", "学べました"], reading: "まなべました", display: "<ruby>学<rt>まな</rt></ruby>べました", note: "学べます → quá khứ là 学べました." },
-      { id: "vd26", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "遊ぶ (thể て)", target: "Chia sang thể て (chú ý 濁音)", accepted: ["あそんで", "遊んで"], reading: "あそんで", display: "<ruby>遊<rt>あそ</rt></ruby>んで", note: "Đuôi ぶ → んで." },
-      { id: "vd27", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "降る (thể て)", target: "Chia sang thể て", accepted: ["ふって", "降って"], reading: "ふって", display: "<ruby>降<rt>ふ</rt></ruby>って", note: "Đuôi る nhóm 1 → って." },
-      { id: "vd28", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "吹く (thể て)", target: "Chia sang thể て", accepted: ["ふいて", "吹いて"], reading: "ふいて", display: "<ruby>吹<rt>ふ</rt></ruby>いて", note: "Đuôi く → いて." },
-      { id: "vd29", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "晴れる → dự đoán 'có lẽ sẽ nắng'", target: "Dùng thể thường + でしょう", accepted: ["はれるでしょう", "晴れるでしょう"], reading: "はれるでしょう", display: "<ruby>晴<rt>は</rt></ruby>れるでしょう", note: "Động từ thể từ điển + でしょう." },
-      { id: "vd30", stage: "Cấp 3 · Quá khứ & Dự đoán", prompt: "質問する → xin phép hỏi lịch sự cao", target: "Hoàn thành '質問して [ ? ]'", accepted: ["しつもんしてもよろしいでしょうか", "質問してもよろしいでしょうか", "もよろしいでしょうか"], reading: "しつもんしてもよろしいでしょうか", display: "<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか", note: "Xin phép chính mình làm → ～てもよろしいでしょうか." }
+      { id: "vd21", kind: "QUÁ KHỨ TĨNH · い-Adj", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "昨日は暑いです (sai thì!)", target: "Sửa thành câu kể 'hôm qua ĐÃ nóng' (KHÔNG có 'trở nên' → dùng かったです)", formula: "い-Adj: bỏ い → thêm かったです", accepted: ["あつかったです", "暑かったです"], reading: "あつかったです", display: "<ruby>暑<rt>あつ</rt></ruby>かったです", note: "Cách chia: 暑い → bỏ い = 暑 + かったです = 暑かったです. (Trạng thái tĩnh quá khứ, KHÔNG dùng 暑くなりました.)" },
+      { id: "vd22", kind: "QUÁ KHỨ TĨNH · い-Adj", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "昨日の風はすごいです (sai thì!)", target: "Đổi 'すごいです' thành 'ĐÃ rất mạnh / kinh khủng' (trạng thái tĩnh)", formula: "い-Adj: bỏ い → thêm かったです", accepted: ["すごかったです"], reading: "すごかったです", display: "すごかったです", note: "Cách chia: すごい → bỏ い = すご + かったです = すごかったです." },
+      { id: "vd23", kind: "QUÁ KHỨ TĨNH · Danh từ", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "朝は晴れです (sai thì!)", target: "Đổi '晴れです' thành 'buổi sáng trời ĐÃ nắng' (Danh từ quá khứ tĩnh)", formula: "Danh từ / な-Adj: bỏ です → thêm でした", accepted: ["はれでした", "晴れでした"], reading: "はれでした", display: "<ruby>晴<rt>は</rt></ruby>れでした", note: "Cách chia: 晴れ là Danh từ → 晴れ + でした = 晴れでした. (KHÔNG phải 晴れになりました.)" },
+      { id: "vd24", kind: "QUÁ KHỨ TĨNH · な-Adj", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "開発は大変です + が (nối 'nhưng')", target: "Sửa cả cụm thành 'đã vất vả nhưng...' để trả lời câu hỏi quá khứ どうでしたか？", formula: "な-Adj (大変) → 大変でした + が", accepted: ["たいへんでしたが", "大変でしたが"], reading: "たいへんでしたが", display: "<ruby>大変<rt>たいへん</rt></ruby>でしたが", note: "Câu hỏi quá khứ (どうでしたか？) → chốt 大変でしたが (chứ KHÔNG dùng 大変ですが)." },
+      { id: "vd25", kind: "QUÁ KHỨ TĨNH · Động từ", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "学べます (hiện tại — học được)", target: "Đổi sang quá khứ 'ĐÃ học được' để khớp với câu hỏi quá khứ どうでしたか？", formula: "V-ます → bỏ ます + ました", accepted: ["まなべました", "学べました"], reading: "まなべました", display: "<ruby>学<rt>まな</rt></ruby>べました", note: "Cách chia: 学べます → bỏ す/ます → thêm ました = 学べました." },
+      { id: "vd26", kind: "THỂ て · NHÓM 1", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "遊ぶ (chơi — đuôi ぶ, Nhóm 1)", target: "Chia sang thể て (xem Bảng 5 bên trái)", formula: "Nhóm 1 đuôi む・ぶ・ぬ → bỏ đuôi + んで", accepted: ["あそんで", "遊んで"], reading: "あそんで", display: "<ruby>遊<rt>あそ</rt></ruby>んで", note: "Cách chia: 遊ぶ có đuôi ぶ (nhóm 1) → bỏ ぶ + んで = 遊んで (あそんで)." },
+      { id: "vd27", kind: "THỂ て · NHÓM 1", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "降る (rơi — Nhóm 1)", target: "Chia sang thể て (xem Bảng 5 bên trái)", formula: "Nhóm 1 đuôi う・つ・る → bỏ đuôi + って", accepted: ["ふって", "降って"], reading: "ふって", display: "<ruby>降<rt>ふ</rt></ruby>って", note: "Cách chia: 降る (ふ-る, âm trước る là う → Nhóm 1!) → bỏ る + って = 降って (ふって)." },
+      { id: "vd28", kind: "THỂ て · NHÓM 1", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "吹く (thổi — đuôi く, Nhóm 1)", target: "Chia sang thể て (xem Bảng 5 bên trái)", formula: "Nhóm 1 đuôi く → bỏ く + いて (trừ 行く→行って)", accepted: ["ふいて", "吹いて"], reading: "ふいて", display: "<ruby>吹<rt>ふ</rt></ruby>いて", note: "Cách chia: 吹く có đuôi く (nhóm 1) → bỏ く + いて = 吹いて (ふいて)." },
+      { id: "vd29", kind: "DỰ ĐOÁN · ～でしょう", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "晴れる (trời nắng — V-る)", target: "Nói 'có lẽ trời sẽ nắng' bằng mẫu dự báo thời tiết", formula: "Động từ thể từ điển (晴れる) + でしょう", accepted: ["はれるでしょう", "晴れるでしょう"], reading: "はれるでしょう", display: "<ruby>晴<rt>は</rt></ruby>れるでしょう", note: "Cách ghép: giữ nguyên thể thường 晴れる + でしょう (KHÔNG chia 晴れますでしょう)." },
+      { id: "vd30", kind: "XIN PHÉP CÔNG SỞ", stage: "Cấp 3 · Quá khứ & Chia thể", prompt: "質問する (đặt câu hỏi)", target: "Nói trọn cụm 'em xin phép hỏi có được không ạ?' (kính ngữ phỏng vấn)", formula: "V-て + もよろしいでしょうか (する → して)", accepted: ["しつもんしてもよろしいでしょうか", "質問してもよろしいでしょうか"], reading: "しつもんしてもよろしいでしょうか", display: "<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか", note: "Cách chia: 質問する → thể て là 質問して + もよろしいでしょうか (lịch sự cao hơn ～てもいいですか)." }
     ],
 
     personalOutputs: [
