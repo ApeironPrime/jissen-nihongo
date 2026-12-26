@@ -53,6 +53,14 @@
       retryCount: {},
       drafts: {},
     },
+    telemetry: {
+      ca1Meaning: {},
+      ca1Reading: {},
+      ca2Drills: {},
+      ca3Blind: {},
+      ca3Dict: {},
+      ca4Checks: {},
+    },
   };
 
   let state = structuredClone(DEFAULT_STATE);
@@ -466,9 +474,41 @@
     return /[\u3040-\u30ff\u4e00-\u9faf]/.test(str || "");
   }
 
-  function isPersonalSentenceValid(str) {
+  function isPersonalSentenceValid(str, po) {
     const t = (str || "").trim();
-    return t.length >= 8 && hasJapaneseChars(t);
+    const minLen = (po && po.minLength) || 8;
+    if (t.length < minLen || !hasJapaneseChars(t)) return false;
+    if (po && Array.isArray(po.traps)) {
+      for (const trapPattern of po.traps) {
+        if (trapPattern && t.includes(trapPattern)) return false;
+      }
+    }
+    if (po && Array.isArray(po.requiredGroups) && po.requiredGroups.length > 0) {
+      const norm = normalizeJp(t);
+      const okAll = po.requiredGroups.every((grp) =>
+        grp.some((tok) => norm.includes(normalizeJp(tok)))
+      );
+      if (!okAll) return false;
+    }
+    return true;
+  }
+
+  function logWrongAttempt(bucket, itemId, rawInput, reason = "") {
+    if (!itemId) return;
+    if (!state.telemetry || typeof state.telemetry !== "object") {
+      state.telemetry = {};
+    }
+    if (!state.telemetry[bucket] || typeof state.telemetry[bucket] !== "object") {
+      state.telemetry[bucket] = {};
+    }
+    const entry = state.telemetry[bucket][itemId] || { fails: 0, samples: [] };
+    entry.fails = (entry.fails || 0) + 1;
+    const cleaned = String(rawInput || "").trim().replace(/\s+/g, " ").slice(0, 110);
+    const tag = reason ? `${cleaned} [${reason}]` : cleaned;
+    if (tag && !entry.samples.includes(tag) && entry.samples.length < 3) {
+      entry.samples.push(tag);
+    }
+    state.telemetry[bucket][itemId] = entry;
   }
 
   let speakSeq = 0;
@@ -748,7 +788,7 @@
     const c2Total =
       DATA.grammarSession.verbDrills.length + DATA.grammarSession.personalOutputs.length;
     const c2PoDone = DATA.grammarSession.personalOutputs.filter((po) =>
-      isPersonalSentenceValid(state.grammar.personalOutputs[po.id])
+      isPersonalSentenceValid(state.grammar.personalOutputs[po.id], po)
     ).length;
     const c2Done = state.grammar.drillMastered.length + c2PoDone;
 
@@ -1434,6 +1474,7 @@
         }
         speakJapanese(currentMeaning.reading);
       } else {
+        logWrongAttempt("ca1Meaning", currentMeaning.id, mInput.value.trim());
         meaningQueue.push(currentMeaning.id);
       }
       recordAttemptResult(ok);
@@ -1494,6 +1535,7 @@
         }
         speakJapanese(currentReading.answer);
       } else {
+        logWrongAttempt("ca1Reading", currentReading.id, raw);
         readingQueue.push(currentReading.id);
       }
       recordAttemptResult(ok);
@@ -1604,7 +1646,7 @@
       ? g.verbDrills.find((d) => d.id === grammarQueue[0])
       : null;
     const poDone = g.personalOutputs.filter((po) =>
-      isPersonalSentenceValid(state.grammar.personalOutputs[po.id])
+      isPersonalSentenceValid(state.grammar.personalOutputs[po.id], po)
     ).length;
 
     const showSpine = sub === "all" || sub === "spine";
@@ -1888,7 +1930,7 @@
               ${g.personalOutputs
                 .map((po) => {
                   const val = state.grammar.personalOutputs[po.id] || "";
-                  const valid = isPersonalSentenceValid(val);
+                  const valid = isPersonalSentenceValid(val, po);
                   return `
                   <div class="prompt-item">
                     <div class="prompt-item-head">
@@ -1947,6 +1989,7 @@
         }
         speakJapanese(currentDrill.reading);
       } else {
+        logWrongAttempt("ca2Drills", currentDrill.id, raw);
         grammarQueue.push(currentDrill.id);
       }
       recordAttemptResult(ok);
@@ -1984,7 +2027,8 @@
       el.addEventListener("input", (e) => {
         const id = e.target.dataset.poId;
         state.grammar.personalOutputs[id] = e.target.value;
-        const valid = isPersonalSentenceValid(e.target.value);
+        const poObj = g.personalOutputs.find((x) => x.id === id);
+        const valid = isPersonalSentenceValid(e.target.value, poObj);
         const badge = root.querySelector(`[data-po-badge="${id}"]`);
         if (badge) {
           badge.className = `tag ${valid ? "tag-ok" : ""}`;
@@ -2228,6 +2272,9 @@
         const cIdx = Number(btn.dataset.choiceIdx);
         const ok = !!tr.blindChoices[cIdx].correct;
         state.listening.blindAnswered[trackId] = { selected: cIdx, correct: ok };
+        if (!ok) {
+          logWrongAttempt("ca3Blind", trackId, tr.blindChoices[cIdx]?.label || `Lựa chọn ${cIdx + 1}`);
+        }
         recordAttemptResult(ok);
         persistState();
         renderCurrentCa();
@@ -2260,6 +2307,7 @@
         state.listening.dictationPassed[tr.id] = false;
         state.listening.dictationAttempts[tr.id] =
           (state.listening.dictationAttempts[tr.id] || 0) + 1;
+        logWrongAttempt("ca3Dict", tr.id, dictInput ? dictInput.value : "");
         listeningDictFeedback = "wrong";
       }
       recordAttemptResult(ok);
@@ -2347,13 +2395,77 @@
      ------------------------------------------------------------------------ */
   function buildDay1Report() {
     const comp = computeCompletion();
-    const retryItems = DATA.reflexSession.drills
-      .filter((d) => (state.reflex.retryCount[d.id] || 0) > 0)
-      .map((d) => `- ${d.vi} (lặp lại ${state.reflex.retryCount[d.id]} lần)`);
+    const tel = state.telemetry && typeof state.telemetry === "object" ? state.telemetry : {};
+    const logLines = [];
+
+    // Ca 1 Meaning Recall errors
+    const mTel = tel.ca1Meaning || {};
+    DATA.vocabSession.meaningRecallQuiz.forEach((q) => {
+      const e = mTel[q.id];
+      if (e && e.fails > 0) {
+        const samp = e.samples && e.samples.length ? ` (gõ: ${e.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 1 Nhớ từ] ${q.viPrompt}: sai ${e.fails} lần${samp}`);
+      }
+    });
+
+    // Ca 1 Reading errors
+    const rTel = tel.ca1Reading || {};
+    DATA.vocabSession.readingQuiz.forEach((q) => {
+      const e = rTel[q.id];
+      if (e && e.fails > 0) {
+        const samp = e.samples && e.samples.length ? ` (gõ: ${e.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 1 Đọc âm] ${q.prompt}: sai ${e.fails} lần${samp}`);
+      }
+    });
+
+    // Ca 2 Grammar drill errors
+    const gTel = tel.ca2Drills || {};
+    DATA.grammarSession.verbDrills.forEach((d) => {
+      const e = gTel[d.id];
+      if (e && e.fails > 0) {
+        const samp = e.samples && e.samples.length ? ` (gõ: ${e.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 2 Ngữ pháp ${d.id}] ${d.prompt}: sai ${e.fails} lần${samp}`);
+      }
+    });
+
+    // Ca 3 Listening errors (merge telemetry + legacy dictationAttempts)
+    const c3BlindTel = tel.ca3Blind || {};
+    const c3DictTel = tel.ca3Dict || {};
+    DATA.listeningSession.tracks.forEach((tr) => {
+      const bEntry = c3BlindTel[tr.id];
+      if (bEntry && bEntry.fails > 0) {
+        const samp = bEntry.samples && bEntry.samples.length ? ` (chọn: ${bEntry.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 3 Nghe chay ${tr.id}] ${tr.title}: sai ${bEntry.fails} lần${samp}`);
+      }
+      const dEntry = c3DictTel[tr.id];
+      const legacyAttempts = (state.listening.dictationAttempts && state.listening.dictationAttempts[tr.id]) || 0;
+      const attempts = Math.max(dEntry ? dEntry.fails || 0 : 0, legacyAttempts);
+      if (attempts > 0) {
+        const samp = dEntry && dEntry.samples && dEntry.samples.length ? ` (gõ: ${dEntry.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 3 ${tr.id}] ${tr.title}: chính tả sai ${attempts} lần${samp}`);
+      }
+    });
+
+    // Ca 4 Reflex errors (merge ca4Checks telemetry + retryCount)
+    const c4Tel = tel.ca4Checks || {};
+    DATA.reflexSession.drills.forEach((d) => {
+      const e = c4Tel[d.id];
+      const fails = e ? e.fails || 0 : 0;
+      const retries = (state.reflex.retryCount && state.reflex.retryCount[d.id]) || 0;
+      if (fails > 0 || retries > 0) {
+        const samp = e && e.samples && e.samples.length ? ` (gõ: ${e.samples.join(" | ")})` : "";
+        logLines.push(`- [Ca 4 ${d.id}] ${d.vi}: chặn lỗi ${fails} lần / lặp ${retries} lần${samp}`);
+      }
+    });
 
     const pLines = DATA.grammarSession.personalOutputs.map((po, i) => {
       const val = state.grammar.personalOutputs[po.id]?.trim() || "(chưa nhập)";
       return `${i + 1}. ${po.label}: ${val}`;
+    });
+
+    const ca4DraftLines = DATA.reflexSession.drills.map((d, idx) => {
+      const typed = ((state.reflex.drafts && state.reflex.drafts[d.id]) || "").trim().replace(/\s+/g, " ");
+      return `${idx + 1}. [${d.id}] ${typed || "(trống)"}`;
     });
 
     const dayPad = String(currentDayNum).padStart(2, "0");
@@ -2373,11 +2485,16 @@
       `- Ca 3 (Nghe & Chép chính tả ${trackTotal} Track): ${comp.counts[3]}`,
       `- Ca 4 (Phản xạ Việt → Nhật ${reflexTotal} câu): ${comp.counts[4]}`,
       ``,
-      `[${poTotal} câu tự viết về bản thân trong Ca 2 để nhờ sửa]:`,
+      `[NHẬT KÝ LỖI & CÂU VẤP TRONG LÚC HỌC]:`,
+      logLines.length
+        ? logLines.join("\n")
+        : "- Chưa ghi nhận lỗi gõ sai (hoặc phiên học hoàn thành trước bản nâng cấp log v16).",
+      ``,
+      `[${poTotal} CÂU TỰ VIẾT VỀ BẢN THÂN TRONG CA 2]:`,
       ...pLines,
       ``,
-      `[Các câu phản xạ còn vấp cần lưu ý]:`,
-      retryItems.length ? retryItems.join("\n") : "- Không có câu nào phải lặp lại!",
+      `[${reflexTotal} CÂU PHẢN XẠ ĐÃ GÕ Ở CA 4 (ĐỂ RÀ LỖI NGỮ PHÁP / SẮC THÁI)]:`,
+      ...ca4DraftLines,
     ].join("\n");
   }
 
@@ -2549,6 +2666,15 @@
       }
 
       reflexCanPass = reflexTrapWarnings.length === 0 && missingGroups.length === 0;
+      if (!reflexCanPass) {
+        const failReason = reflexTrapWarnings[0]
+          ? "Dính bẫy"
+          : missingGroups.length
+            ? `Thiếu: ${missingGroups.map((g) => g[0]).join("/")}`
+            : "Chưa đạt";
+        logWrongAttempt("ca4Checks", current.id, raw, failReason);
+        persistState();
+      }
       reflexRevealed = true;
       recordAttemptResult(reflexCanPass);
       renderCurrentCa();
