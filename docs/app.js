@@ -511,6 +511,33 @@
     state.telemetry[bucket][itemId] = entry;
   }
 
+  function explainPersonalSentenceIssue(str, po) {
+    const t = (str || "").trim();
+    if (!t) return "";
+    const minLen = (po && po.minLength) || 8;
+    if (!hasJapaneseChars(t)) return "Cần gõ bằng tiếng Nhật.";
+    if (po && Array.isArray(po.traps)) {
+      for (const trapPattern of po.traps) {
+        if (trapPattern && t.includes(trapPattern)) {
+          return `Dính lỗi cần tránh:「${trapPattern}」— hãy sửa lại.`;
+        }
+      }
+    }
+    if (po && Array.isArray(po.requiredGroups) && po.requiredGroups.length > 0) {
+      const norm = normalizeJp(t);
+      const missing = po.requiredGroups.find(
+        (grp) => !grp.some((tok) => norm.includes(normalizeJp(tok)))
+      );
+      if (missing) {
+        return `Chưa dùng mẫu bắt buộc của câu này (cần có: ${missing.slice(0, 2).join(" hoặc ")}).`;
+      }
+    }
+    if (t.length < minLen) {
+      return `Câu còn quá ngắn (${t.length}/${minLen} ký tự) — hãy viết trọn câu đủ ý.`;
+    }
+    return "";
+  }
+
   let speakSeq = 0;
   let speakTimer = null;
 
@@ -527,7 +554,11 @@
       .replace(/([^\d０-９]|^)4人/g, "$1よにん")
       .replace(/([^\d０-９]|^)4月/g, "$1しがつ")
       .replace(/([^\d０-９]|^)7月/g, "$1しちがつ")
-      .replace(/([^\d０-９]|^)9月/g, "$1くがつ");
+      .replace(/([^\d０-９]|^)9月/g, "$1くがつ")
+      .replace(/1つ目/g, "ひとつめ")
+      .replace(/2つ目/g, "ふたつめ")
+      .replace(/3つ目/g, "みっつめ")
+      .replace(/20分/g, "にじゅっぷん");
   }
 
   function speakJapanese(text, rate = 0.92) {
@@ -1018,9 +1049,9 @@
           </div>
 
           <div class="subtab-bar">
-            <button class="subtab-btn ${activeTab === "flashcard" ? "is-active" : ""} js-vocab-tab" data-vtab="flashcard" type="button">Học Flashcard (45 từ)</button>
-            <button class="subtab-btn ${activeTab === "table" ? "is-active" : ""} js-vocab-tab" data-vtab="table" type="button">Bảng Tra 45 Từ</button>
-            <button class="subtab-btn ${activeTab === "counters" ? "is-active" : ""} js-vocab-tab" data-vtab="counters" type="button">5 Trạm Đếm Số (MP3 Irodori)</button>
+            <button class="subtab-btn ${activeTab === "flashcard" ? "is-active" : ""} js-vocab-tab" data-vtab="flashcard" type="button">Học Flashcard (${v.vocabDeck.length} từ)</button>
+            <button class="subtab-btn ${activeTab === "table" ? "is-active" : ""} js-vocab-tab" data-vtab="table" type="button">Bảng Tra ${v.vocabDeck.length} Từ</button>
+            <button class="subtab-btn ${activeTab === "counters" ? "is-active" : ""} js-vocab-tab" data-vtab="counters" type="button">${v.counterStations.length} Trạm Âm Thanh (MP3)</button>
           </div>
 
           ${
@@ -1178,7 +1209,7 @@
           `
                 : `
             <div class="section-head">
-              <h2 class="section-title">5 Trạm Âm Thanh Đếm Số &amp; Từ Vựng Băng Gốc Irodori</h2>
+              <h2 class="section-title">${escapeHtml(v.stationsTitle || `${v.counterStations.length} Trạm Âm Thanh & Từ Vựng Băng Gốc Irodori`)}</h2>
               <span class="tag tag-danger">Ô viền đỏ = bẫy đọc sai</span>
             </div>
             <div class="stations-grid">
@@ -1630,7 +1661,29 @@
     if (ansList.includes("はれるでしょう") && u.includes("はれます")) {
       return "Sai dạng trước「でしょう」! Phải dùng thể từ điển (thể thường)「晴れる + でしょう」, KHÔNG dùng thể ます.";
     }
-    // 9. Te-form rule hints
+    // 9. Day 03 contrast, capability, and street-direction diagnostics
+    if (ansList.some((a) => a.includes("くて")) && /(あつい|さむい|おおい|すくない|とおい|ひろい|ふるい|やすい)で/.test(u)) {
+      return "Sai nối tính từ い! BẮT BUỘC bỏ「い」rồi thêm「くて」(không dùng で cho tính từ い).";
+    }
+    if (ansList.some((a) => a.endsWith("で")) && /(にぎやか|しずか|べんり|ふべん|ゆうめい|とかい|いなか)くて/.test(u)) {
+      return "Sai loại từ! Tính từ な và Danh từ nối thuận bằng「で」, KHÔNG dùng「くて」.";
+    }
+    if (ansList.some((a) => a.includes("よくて")) && (u.includes("いいくて") || u.includes("いいで"))) {
+      return "Ngoại lệ của「いい」: khi nối thuận phải đổi thành「よくて」(CẤM いいくて / いいで).";
+    }
+    if (ansList.some((a) => a.includes("けど")) && /(い|しい|よい|ない)だけど/.test(u)) {
+      return "Sai nối「けど」! Sau tính từ い gắn thẳng「いけど」, TUYỆT ĐỐI không chèn「だ」.";
+    }
+    if (ansList.some((a) => a.includes("だけど")) && /(不便|ふべん|静か|しずか|便利|べんり|都会|とかい|田舎|いなか|有名|ゆうめい)けど/.test(u)) {
+      return "Sai nối「けど」! Sau tính từ な và Danh từ bắt buộc phải có「だ」→「〜だけど」.";
+    }
+    if (u.includes("ますことができます")) {
+      return "Sai dạng trước「ことができます」! Phải dùng động từ thể từ điển (V-る) + ことができます, không dùng thể ます.";
+    }
+    if (ansList.includes("を") && (u === "に" || u === "で") && (drill.prompt || "").match(/曲が|渡/)) {
+      return "Sai trợ từ chỉ đường! Điểm mốc rẽ/băng qua (角・信号・橋・道) đi với「を」(vd: 角を右に曲がる / 橋を渡る).";
+    }
+    // 10. Te-form rule hints
     if ((drill.kind || "").includes("THỂ て")) {
       return "Kiểm tra lại quy tắc chia thể て Nhóm 1 ở Bảng 5: (う/つ/る → って) · (む/ぶ/ぬ → んで) · (く → いて).";
     }
@@ -1669,8 +1722,8 @@
           <div class="subtab-bar">
             <button class="subtab-btn ${sub === "all" ? "is-active" : ""} js-ca2-sub" data-sub="all" type="button">Tất cả</button>
             <button class="subtab-btn ${sub === "spine" ? "is-active" : ""} js-ca2-sub" data-sub="spine" type="button">Khung câu &amp; Lỗi test</button>
-            <button class="subtab-btn ${sub === "particles" ? "is-active" : ""} js-ca2-sub" data-sub="particles" type="button">8 Trợ từ &amp; Tính từ</button>
-            <button class="subtab-btn ${sub === "verbs" ? "is-active" : ""} js-ca2-sub" data-sub="verbs" type="button">Động từ &amp; 5 Mẫu lõi</button>
+            <button class="subtab-btn ${sub === "particles" ? "is-active" : ""} js-ca2-sub" data-sub="particles" type="button">Trợ từ &amp; Cấu trúc</button>
+            <button class="subtab-btn ${sub === "verbs" ? "is-active" : ""} js-ca2-sub" data-sub="verbs" type="button">Công thức &amp; Mẫu lõi</button>
           </div>
 
           ${
@@ -1678,7 +1731,7 @@
               ? `
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">1. Khung Xương Câu Vàng (5 Vị Trí Cố Định)</h2>
+                <h2 class="section-title">${escapeHtml(g.spineTitle || "1. Khung Xương Câu Vàng (5 Vị Trí Cố Định)")}</h2>
                 <span class="tag">Động từ luôn chốt cuối câu</span>
               </div>
               <div class="spine-grid">
@@ -1701,7 +1754,7 @@
 
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">2. Giải Phẫu 3 Lỗi Thực Tế Từ Bài Test</h2>
+                <h2 class="section-title">${escapeHtml(g.autopsiesTitle || `2. Giải Phẫu ${g.autopsies.length} Lỗi Thực Tế Từ Bài Test`)}</h2>
                 <span class="tag tag-danger">Sửa tận gốc</span>
               </div>
               <div class="autopsy-table">
@@ -1931,6 +1984,7 @@
                 .map((po) => {
                   const val = state.grammar.personalOutputs[po.id] || "";
                   const valid = isPersonalSentenceValid(val, po);
+                  const issue = explainPersonalSentenceIssue(val, po);
                   return `
                   <div class="prompt-item">
                     <div class="prompt-item-head">
@@ -1942,6 +1996,7 @@
                     </div>
                     <p class="drill-hint" style="margin-bottom:6px">${po.guide}</p>
                     <textarea id="po-${po.id}" class="text-area js-po-input" data-po-id="${po.id}" placeholder="Nhập câu tiếng Nhật của bạn...">${escapeHtml(val)}</textarea>
+                    <div class="po-issue-hint" data-po-issue="${po.id}" style="font-size:12px;color:var(--danger);margin-top:4px"${issue ? "" : " hidden"}>${escapeHtml(issue)}</div>
                     <div class="prompt-sample jp">${po.sample}</div>
                   </div>
                 `;
@@ -2029,10 +2084,16 @@
         state.grammar.personalOutputs[id] = e.target.value;
         const poObj = g.personalOutputs.find((x) => x.id === id);
         const valid = isPersonalSentenceValid(e.target.value, poObj);
+        const issue = explainPersonalSentenceIssue(e.target.value, poObj);
         const badge = root.querySelector(`[data-po-badge="${id}"]`);
         if (badge) {
           badge.className = `tag ${valid ? "tag-ok" : ""}`;
           badge.textContent = valid ? "✓ Đạt" : "Chưa đủ";
+        }
+        const issueEl = root.querySelector(`[data-po-issue="${id}"]`);
+        if (issueEl) {
+          issueEl.textContent = issue;
+          issueEl.hidden = !issue;
         }
         persistState();
         updateHeaderProgress();
