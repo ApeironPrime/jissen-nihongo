@@ -5,6 +5,7 @@
 (function () {
   "use strict";
 
+  const APP_VERSION = "20261227v18";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -60,8 +61,12 @@
       ca3Blind: {},
       ca3Dict: {},
       ca4Checks: {},
+      timingsMs: { ca1Meaning: {}, ca1Reading: {}, ca2Drills: {}, ca4Reflex: {} },
+      assists: { ca2Formula: {}, ca3ScriptPeek: {}, ca4Hint: {} },
     },
   };
+
+  const promptShownAt = { ca1m: Date.now(), ca1r: Date.now(), ca2d: Date.now(), ca4r: Date.now() };
 
   let state = structuredClone(DEFAULT_STATE);
   let saveTimeout = null;
@@ -361,6 +366,17 @@
       const res = await fetch("./days/manifest.json", { cache: "no-store" });
       if (res.ok) {
         const m = await res.json();
+        if (m && m.appVersion && m.appVersion !== APP_VERSION) {
+          try {
+            if (sessionStorage.getItem("jissen_reloaded_ver") !== m.appVersion) {
+              sessionStorage.setItem("jissen_reloaded_ver", m.appVersion);
+              const u = new URL(window.location.href);
+              u.searchParams.set("v", m.appVersion);
+              window.location.replace(u.toString());
+              return { days: [], prefs: readLocalPrefs() };
+            }
+          } catch (_) {}
+        }
         const rawDays = Array.isArray(m.days) ? m.days : [];
         availableDays = hydrateSummariesFromLocal(rawDays);
         return { days: availableDays, prefs: readLocalPrefs() };
@@ -466,6 +482,67 @@
       .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
   }
 
+  // Canonicalize common Kanji/orthography variants to Hiragana/digits for grading
+  // Ca 1 meaning, Ca 2 drills, Ca 3 dictation, and Ca 4 reflex (NEVER used for pure-Hiragana readingQuiz).
+  const KANJI_KANA_EQUIV = [
+    ["優しい", "やさしい"], ["優し", "やさし"],
+    ["綺麗", "きれい"], ["賑やか", "にぎやか"],
+    ["下さい", "ください"], ["頂く", "いただく"], ["頂け", "いただけ"],
+    ["貰う", "もらう"], ["貰え", "もらえ"],
+    ["事", "こと"], ["所", "ところ"],
+    ["一緒", "いっしょ"], ["色々", "いろいろ"],
+    ["沢山", "たくさん"], ["是非", "ぜひ"],
+    ["可愛い", "かわいい"], ["可愛", "かわい"],
+    ["素晴らし", "すばらし"], ["面白", "おもしろ"], ["美味し", "おいし"],
+    ["寝坊", "ねぼう"], ["間違え", "まちがえ"],
+    ["出来", "でき"], ["分か", "わか"], ["判", "わか"],
+    ["友達", "ともだち"], ["友だち", "ともだち"],
+    ["子供", "こども"], ["子ども", "こども"],
+    ["一つ目", "1つめ"], ["二つ目", "2つめ"], ["三つ目", "3つめ"],
+    ["1つ目", "1つめ"], ["2つ目", "2つめ"], ["3つ目", "3つめ"],
+    ["ひとつめ", "1つめ"], ["ふたつめ", "2つめ"], ["みっつめ", "3つめ"],
+    ["一人", "1にん"], ["二人", "2にん"], ["三人", "3にん"], ["四人", "4にん"],
+    ["1人", "1にん"], ["2人", "2にん"], ["3人", "3にん"], ["4人", "4にん"],
+    ["ひとり", "1にん"], ["ふたり", "2にん"], ["さんにん", "3にん"], ["よにん", "4にん"],
+    ["今日", "きょう"], ["明日", "あした"], ["昨日", "きのう"], ["今度", "こんど"],
+    ["時間", "じかん"], ["場所", "ばしょ"], ["電車", "でんしゃ"],
+    ["受付", "うけつけ"], ["改札", "かいさつ"], ["集合", "しゅうごう"],
+    ["案内", "あんない"], ["待ち合わせ", "まちあわせ"], ["打ち合わせ", "うちあわせ"],
+    ["遅れ", "おくれ"], ["迷っ", "まよっ"], ["迷う", "まよう"],
+    ["止ま", "とま"], ["着き", "つき"], ["着く", "つく"],
+    ["急い", "いそい"], ["急ぐ", "いそぐ"],
+    ["事故", "じこ"], ["渋滞", "じゅうたい"],
+    ["試合", "しあい"], ["食事", "しょくじ"], ["買い物", "かいもの"],
+    ["動物園", "どうぶつえん"], ["博物館", "はくぶつかん"], ["展覧会", "てんらんかい"],
+    ["映画", "えいが"], ["野球", "やきゅう"],
+    ["感動", "かんどう"], ["難し", "むずかし"], ["楽し", "たのし"],
+    ["登り", "のぼり"], ["登っ", "のぼっ"], ["登る", "のぼる"],
+    ["住み", "すみ"], ["人", "ひと"],
+    ["後で", "あとで"], ["前に", "まえに"],
+  ];
+
+  function normalizeJpEquiv(str) {
+    let s = normalizeJp(str);
+    for (const [from, to] of KANJI_KANA_EQUIV) {
+      if (s.includes(from)) s = s.split(from).join(to);
+    }
+    return s;
+  }
+
+  function isJpMatch(inputStr, acceptedStr) {
+    return (
+      normalizeJp(inputStr) === normalizeJp(acceptedStr) ||
+      normalizeJpEquiv(inputStr) === normalizeJpEquiv(acceptedStr)
+    );
+  }
+
+  function includesJpMatch(inputStr, tokenStr) {
+    return (
+      normalizeJp(inputStr).includes(normalizeJp(tokenStr)) ||
+      normalizeJpEquiv(inputStr).includes(normalizeJpEquiv(tokenStr))
+    );
+  }
+
   function hasKanji(str) {
     return /[\u4e00-\u9faf\u3400-\u4dbf]/.test(str || "");
   }
@@ -484,13 +561,64 @@
       }
     }
     if (po && Array.isArray(po.requiredGroups) && po.requiredGroups.length > 0) {
-      const norm = normalizeJp(t);
       const okAll = po.requiredGroups.every((grp) =>
-        grp.some((tok) => norm.includes(normalizeJp(tok)))
+        grp.some((tok) => includesJpMatch(t, tok))
       );
       if (!okAll) return false;
     }
     return true;
+  }
+
+  function ensureTelemetryBucket(section, bucket) {
+    if (!state.telemetry || typeof state.telemetry !== "object") state.telemetry = {};
+    if (!bucket) {
+      if (!state.telemetry[section] || typeof state.telemetry[section] !== "object") {
+        state.telemetry[section] = {};
+      }
+      return state.telemetry[section];
+    }
+    if (!state.telemetry[section] || typeof state.telemetry[section] !== "object") {
+      state.telemetry[section] = {};
+    }
+    if (!state.telemetry[section][bucket] || typeof state.telemetry[section][bucket] !== "object") {
+      state.telemetry[section][bucket] = {};
+    }
+    return state.telemetry[section][bucket];
+  }
+
+  function recordResponseTime(bucket, itemId, startTs) {
+    if (!itemId || !startTs) return;
+    const elapsed = Math.min(300000, Math.max(100, Date.now() - startTs));
+    const store = ensureTelemetryBucket("timingsMs", bucket);
+    const cur = store[itemId] || { tries: 0, totalMs: 0, lastMs: 0 };
+    cur.tries += 1;
+    cur.totalMs += elapsed;
+    cur.lastMs = elapsed;
+    store[itemId] = cur;
+  }
+
+  function recordAssistUse(bucket, itemId) {
+    if (!itemId) return;
+    const store = ensureTelemetryBucket("assists", bucket);
+    store[itemId] = (store[itemId] || 0) + 1;
+  }
+
+  function avgTimingMs(bucketObj) {
+    if (!bucketObj || typeof bucketObj !== "object") return 0;
+    let totalMs = 0;
+    let tries = 0;
+    for (const v of Object.values(bucketObj)) {
+      if (v && v.tries > 0) {
+        totalMs += v.totalMs || 0;
+        tries += v.tries;
+      }
+    }
+    return tries ? Math.round(totalMs / tries) : 0;
+  }
+
+  function sumAssistCounts(bucketObj) {
+    if (!bucketObj || typeof bucketObj !== "object") return 0;
+    return Object.values(bucketObj).reduce((acc, n) => acc + (Number(n) || 0), 0);
   }
 
   function logWrongAttempt(bucket, itemId, rawInput, reason = "") {
@@ -524,9 +652,8 @@
       }
     }
     if (po && Array.isArray(po.requiredGroups) && po.requiredGroups.length > 0) {
-      const norm = normalizeJp(t);
       const missing = po.requiredGroups.find(
-        (grp) => !grp.some((tok) => norm.includes(normalizeJp(tok)))
+        (grp) => !grp.some((tok) => includesJpMatch(t, tok))
       );
       if (missing) {
         return `Chưa dùng mẫu bắt buộc của câu này (cần có: ${missing.slice(0, 2).join(" hoặc ")}).`;
@@ -558,7 +685,16 @@
       .replace(/1つ目/g, "ひとつめ")
       .replace(/2つ目/g, "ふたつめ")
       .replace(/3つ目/g, "みっつめ")
-      .replace(/20分/g, "にじゅっぷん");
+      .replace(/20分/g, "にじゅっぷん")
+      .replace(/10日/g, "とおか")
+      .replace(/14日/g, "じゅうよっか")
+      .replace(/20日/g, "はつか")
+      .replace(/24日/g, "にじゅうよっか")
+      .replace(/20歳/g, "はたち")
+      .replace(/4時半/g, "よじはん")
+      .replace(/30分/g, "さんじゅっぷん")
+      .replace(/17時/g, "じゅうしちじ")
+      .replace(/2004年/g, "にせんよねん");
   }
 
   function speakJapanese(text, rate = 0.92) {
@@ -1494,9 +1630,10 @@
     const mSubmit = document.getElementById("ca1-meaning-submit");
     const handleMeaning = () => {
       if (!currentMeaning || !mInput) return;
-      const val = normalizeJp(mInput.value);
-      if (!val) return;
-      const ok = currentMeaning.accepted.some((a) => normalizeJp(a) === val);
+      const raw = mInput.value.trim();
+      if (!normalizeJp(raw)) return;
+      recordResponseTime("ca1Meaning", currentMeaning.id, promptShownAt.ca1m);
+      const ok = currentMeaning.accepted.some((a) => isJpMatch(raw, a));
       meaningLastResult = { ok, display: currentMeaning.display, hanViet: currentMeaning.hanViet || "" };
       meaningQueue.shift();
       if (ok) {
@@ -1505,7 +1642,7 @@
         }
         speakJapanese(currentMeaning.reading);
       } else {
-        logWrongAttempt("ca1Meaning", currentMeaning.id, mInput.value.trim());
+        logWrongAttempt("ca1Meaning", currentMeaning.id, raw);
         meaningQueue.push(currentMeaning.id);
       }
       recordAttemptResult(ok);
@@ -1550,6 +1687,7 @@
         return;
       }
       const norm = normalizeJp(raw);
+      recordResponseTime("ca1Reading", currentReading.id, promptShownAt.ca1r);
       const valid = [currentReading.answer, ...(currentReading.alts || [])].map(normalizeJp);
       const ok = valid.includes(norm);
       readingLastResult = {
@@ -1592,6 +1730,8 @@
       updateHeaderProgress();
       renderCurrentCa();
     });
+    promptShownAt.ca1m = Date.now();
+    promptShownAt.ca1r = Date.now();
   }
 
   /* ------------------------------------------------------------------------
@@ -1683,7 +1823,20 @@
     if (ansList.includes("を") && (u === "に" || u === "で") && (drill.prompt || "").match(/曲が|渡/)) {
       return "Sai trợ từ chỉ đường! Điểm mốc rẽ/băng qua (角・信号・橋・道) đi với「を」(vd: 角を右に曲がる / 橋を渡る).";
     }
-    // 10. Te-form rule hints
+    // 10. Day 04 appointment, experience (V-たことがある), and verb conjugation diagnostics
+    if (ansList.some((a) => a.includes("まだ")) && (u.includes("ませんでした") || u.includes("ていません"))) {
+      return "Câu hỏi「もう V-ましたか？」khi trả lời CHƯA làm phải dùng「いいえ、まだです」(không dùng ませんでした).";
+    }
+    if (ansList.some((a) => a.includes("ことがあり") || a.includes("ことあり")) && (u.includes("ることがあり") || u.includes("ますことがあり") || u.includes("いくことがあり") || u.includes("いきますことがあり"))) {
+      return "Mẫu trải nghiệm trong đời phải chia động từ sang THỂ た + ことがあります (vd: 行ったことがあります), không dùng V-る hay V-ます.";
+    }
+    if (u.includes("行いた") || u.includes("いいた")) {
+      return "Ngoại lệ Nhóm 1: 行く chia thể て/た là「行って / 行った」(KHÔNG phải 行いて / 行いた)!";
+    }
+    if (u.includes("ますに行き")) {
+      return "Mẫu đi để làm V: bỏ「ます」+ に行きませんか (vd: 食べに行きませんか).";
+    }
+    // 11. Te-form rule hints
     if ((drill.kind || "").includes("THỂ て")) {
       return "Kiểm tra lại quy tắc chia thể て Nhóm 1 ở Bảng 5: (う/つ/る → って) · (む/ぶ/ぬ → んで) · (く → いて).";
     }
@@ -2026,9 +2179,9 @@
     const handleDrillSubmit = () => {
       if (!currentDrill || !drillInput) return;
       const raw = drillInput.value.trim();
-      const val = normalizeJp(raw);
-      if (!val) return;
-      const ok = currentDrill.accepted.some((a) => normalizeJp(a) === val);
+      if (!normalizeJp(raw)) return;
+      recordResponseTime("ca2Drills", currentDrill.id, promptShownAt.ca2d);
+      const ok = currentDrill.accepted.some((a) => isJpMatch(raw, a));
       grammarLastResult = {
         ok,
         userInput: raw,
@@ -2055,8 +2208,16 @@
 
     document.getElementById("ca2-drill-hint-btn")?.addEventListener("click", () => {
       const f = document.getElementById("ca2-drill-formula");
-      if (f) f.hidden = !f.hidden;
+      if (f) {
+        const opening = f.hidden;
+        f.hidden = !f.hidden;
+        if (opening && currentDrill) {
+          recordAssistUse("ca2Formula", currentDrill.id);
+          persistState();
+        }
+      }
     });
+    promptShownAt.ca2d = Date.now();
 
     if (drillSubmit) drillSubmit.addEventListener("click", handleDrillSubmit);
     if (drillInput) {
@@ -2221,6 +2382,29 @@
                   <h2 class="section-title">Bước 2 · Nghe Chép Chính Tả (Dictation)</h2>
                   <span class="tag ${dictOk ? "tag-ok" : ""}">${dictOk ? "✓ Đạt" : "Bắt buộc"}</span>
                 </div>
+                ${
+                  Array.isArray(tr.preVocab) && tr.preVocab.length > 0
+                    ? `
+                  <div class="prevocab-box">
+                    <div class="prevocab-title">Từ riêng trong Track này (bấm để nghe trước khi gõ):</div>
+                    <div class="prevocab-chips">
+                      ${tr.preVocab
+                        .map(
+                          (pv) => `
+                        <button class="prevocab-chip js-speak" data-text="${escapeHtml(pv.reading)}" type="button">
+                          <span class="jp" style="font-weight:700">${escapeHtml(pv.jp)}</span>
+                          <span class="jp" style="opacity:0.85">(${escapeHtml(pv.reading)})</span>
+                          ${pv.hv ? `<span class="prevocab-hv">${escapeHtml(pv.hv)}</span>` : ""}
+                          <span>· ${escapeHtml(pv.vi)}</span>
+                        </button>
+                      `
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                `
+                    : ""
+                }
                 <p class="drill-hint" style="margin-bottom:8px">${tr.dictationPrompt}</p>
                 <div class="input-row">
                   <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật..." autocomplete="off" />
@@ -2357,9 +2541,9 @@
     }
 
     dictSubmit?.addEventListener("click", () => {
-      const val = normalizeJp(dictInput ? dictInput.value : "");
-      if (!val) return;
-      const ok = tr.dictationAccepted.some((a) => normalizeJp(a) === val);
+      const rawDict = dictInput ? dictInput.value : "";
+      if (!normalizeJp(rawDict)) return;
+      const ok = tr.dictationAccepted.some((a) => isJpMatch(rawDict, a));
       if (ok) {
         state.listening.dictationPassed[tr.id] = true;
         listeningDictFeedback = null;
@@ -2368,7 +2552,7 @@
         state.listening.dictationPassed[tr.id] = false;
         state.listening.dictationAttempts[tr.id] =
           (state.listening.dictationAttempts[tr.id] || 0) + 1;
-        logWrongAttempt("ca3Dict", tr.id, dictInput ? dictInput.value : "");
+        logWrongAttempt("ca3Dict", tr.id, rawDict);
         listeningDictFeedback = "wrong";
       }
       recordAttemptResult(ok);
@@ -2378,6 +2562,9 @@
 
     root.querySelectorAll(".js-reveal-script").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (!(blindOk && dictOk)) {
+          recordAssistUse("ca3ScriptPeek", btn.dataset.trackId);
+        }
         state.listening.scriptRevealed[btn.dataset.trackId] = true;
         persistState();
         renderCurrentCa();
@@ -2529,6 +2716,12 @@
       return `${idx + 1}. [${d.id}] ${typed || "(trống)"}`;
     });
 
+    const avgCa2Ms = avgTimingMs((tel.timingsMs || {}).ca2Drills);
+    const avgCa4Ms = avgTimingMs((tel.timingsMs || {}).ca4Reflex);
+    const fAssists = sumAssistCounts((tel.assists || {}).ca2Formula);
+    const sPeeks = sumAssistCounts((tel.assists || {}).ca3ScriptPeek);
+    const hAssists = sumAssistCounts((tel.assists || {}).ca4Hint);
+
     const dayPad = String(currentDayNum).padStart(2, "0");
     const totalDays = DATA?.meta?.totalDays || 180;
     const meaningTotal = DATA.vocabSession.meaningRecallQuiz.length;
@@ -2540,11 +2733,11 @@
     const reflexTotal = DATA.reflexSession.drills.length;
     return [
       `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (CHIẾN DỊCH SIÊU CỨNG N3 & PASS PV → T7/T8 LÊN N2) ===`,
-      `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục)`,
+      `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục) | App: ${APP_VERSION}`,
       `- Ca 1 (Từ vựng ${meaningTotal} nhớ nghĩa + ${readingTotal} đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/${deckTotal})`,
-      `- Ca 2 (Ngữ pháp ${drillTotal} câu + ${poTotal} câu cá nhân): ${comp.counts[2]}`,
-      `- Ca 3 (Nghe & Chép chính tả ${trackTotal} Track): ${comp.counts[3]}`,
-      `- Ca 4 (Phản xạ Việt → Nhật ${reflexTotal} câu): ${comp.counts[4]}`,
+      `- Ca 2 (Ngữ pháp ${drillTotal} câu + ${poTotal} câu cá nhân): ${comp.counts[2]} | TB phản xạ: ${avgCa2Ms ? (avgCa2Ms / 1000).toFixed(1) + "s" : "-"} | Mở công thức: ${fAssists} lần`,
+      `- Ca 3 (Nghe & Chép chính tả ${trackTotal} Track): ${comp.counts[3]} | Mở Script trước: ${sPeeks} lần`,
+      `- Ca 4 (Phản xạ Việt → Nhật ${reflexTotal} câu): ${comp.counts[4]} | TB phản xạ: ${avgCa4Ms ? (avgCa4Ms / 1000).toFixed(1) + "s" : "-"} | Mở gợi ý: ${hAssists} lần`,
       ``,
       `[NHẬT KÝ LỖI & CÂU VẤP TRONG LÚC HỌC]:`,
       logLines.length
@@ -2557,6 +2750,93 @@
       `[${reflexTotal} CÂU PHẢN XẠ ĐÃ GÕ Ở CA 4 (ĐỂ RÀ LỖI NGỮ PHÁP / SẮC THÁI)]:`,
       ...ca4DraftLines,
     ].join("\n");
+  }
+
+  function buildDayTelemetryObject() {
+    const tel = state.telemetry && typeof state.telemetry === "object" ? state.telemetry : {};
+    const durs = (DATA?.meta && DATA.meta.caDurationsMinutes) || { 1: 60, 2: 90, 3: 60, 4: 30 };
+    const elapsedByCa = {};
+    [1, 2, 3, 4].forEach((ca) => {
+      const totalSec = (durs[ca] || 60) * 60;
+      const remain = typeof state.timers[ca] === "number" ? state.timers[ca] : totalSec;
+      elapsedByCa[ca] = Math.max(0, totalSec - remain);
+    });
+    const timings = tel.timingsMs || {};
+    const assists = tel.assists || {};
+    return {
+      schemaVersion: "jissen-day-telemetry-v2",
+      appVersion: APP_VERSION,
+      exportedAt: new Date().toISOString(),
+      day: currentDayNum,
+      dayTitle: DATA?.meta?.dayTitle || "",
+      completion: computeCompletion(),
+      timerElapsedSecondsByCa: elapsedByCa,
+      vocabStudiedCount: state.vocab.studiedIds.length,
+      assists: {
+        ca2Formula: assists.ca2Formula || {},
+        ca3ScriptPeek: assists.ca3ScriptPeek || {},
+        ca4Hint: assists.ca4Hint || {},
+      },
+      wrongAttempts: {
+        ca1Meaning: DATA.vocabSession.meaningRecallQuiz
+          .filter((q) => tel.ca1Meaning?.[q.id]?.fails > 0)
+          .map((q) => ({ id: q.id, prompt: q.viPrompt, ...tel.ca1Meaning[q.id] })),
+        ca1Reading: DATA.vocabSession.readingQuiz
+          .filter((q) => tel.ca1Reading?.[q.id]?.fails > 0)
+          .map((q) => ({ id: q.id, prompt: q.prompt, ...tel.ca1Reading[q.id] })),
+        ca2Drills: DATA.grammarSession.verbDrills
+          .filter((d) => tel.ca2Drills?.[d.id]?.fails > 0)
+          .map((d) => ({ id: d.id, prompt: d.prompt, ...tel.ca2Drills[d.id] })),
+        ca3Blind: DATA.listeningSession.tracks
+          .filter((tr) => tel.ca3Blind?.[tr.id]?.fails > 0)
+          .map((tr) => ({ id: tr.id, title: tr.title, ...tel.ca3Blind[tr.id] })),
+        ca3Dict: DATA.listeningSession.tracks
+          .filter((tr) => tel.ca3Dict?.[tr.id]?.fails > 0 || (state.listening.dictationAttempts?.[tr.id] || 0) > 0)
+          .map((tr) => ({
+            id: tr.id,
+            title: tr.title,
+            fails: Math.max(tel.ca3Dict?.[tr.id]?.fails || 0, state.listening.dictationAttempts?.[tr.id] || 0),
+            samples: tel.ca3Dict?.[tr.id]?.samples || [],
+          })),
+        ca4Checks: DATA.reflexSession.drills
+          .filter((d) => tel.ca4Checks?.[d.id]?.fails > 0)
+          .map((d) => ({ id: d.id, vi: d.vi, ...tel.ca4Checks[d.id] })),
+      },
+      responseTimesMs: {
+        averages: {
+          ca1Meaning: avgTimingMs(timings.ca1Meaning),
+          ca1Reading: avgTimingMs(timings.ca1Reading),
+          ca2Drills: avgTimingMs(timings.ca2Drills),
+          ca4Reflex: avgTimingMs(timings.ca4Reflex),
+        },
+        ca1Meaning: timings.ca1Meaning || {},
+        ca1Reading: timings.ca1Reading || {},
+        ca2Drills: timings.ca2Drills || {},
+        ca4Reflex: timings.ca4Reflex || {},
+      },
+      finalOutputs: {
+        ca2PersonalOutputs: DATA.grammarSession.personalOutputs.map((po) => {
+          const text = (state.grammar.personalOutputs[po.id] || "").trim();
+          return { id: po.id, label: po.label, text, valid: isPersonalSentenceValid(text, po) };
+        }),
+        ca3Dictation: DATA.listeningSession.tracks.map((tr) => ({
+          id: tr.id,
+          title: tr.title,
+          passed: !!state.listening.dictationPassed[tr.id],
+          attempts: state.listening.dictationAttempts[tr.id] || 0,
+          draft: (state.listening.dictationDrafts[tr.id] || "").trim(),
+          peekedScriptEarly: (assists.ca3ScriptPeek?.[tr.id] || 0) > 0,
+        })),
+        ca4Reflex: DATA.reflexSession.drills.map((d) => ({
+          id: d.id,
+          vi: d.vi,
+          mastered: state.reflex.mastered.includes(d.id),
+          retries: state.reflex.retryCount[d.id] || 0,
+          failedChecks: tel.ca4Checks?.[d.id]?.fails || 0,
+          finalDraft: (state.reflex.drafts[d.id] || "").trim(),
+        })),
+      },
+    };
   }
 
   function renderCa4Reflex(root) {
@@ -2668,11 +2948,14 @@
           </div>
 
           <div class="panel">
-            <div class="section-head">
+            <div class="section-head" style="flex-wrap:wrap;gap:6px">
               <h2 class="section-title">Tổng Kết &amp; Xuất Báo Cáo Ngày ${dayPad}</h2>
-              <button id="copy-report-btn" class="btn btn-sm btn-primary" type="button">Copy Báo Cáo</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button id="export-day-json-btn" class="btn btn-sm btn-primary" type="button">Tải Data Chấm (.json)</button>
+                <button id="copy-report-btn" class="btn btn-sm" type="button">Copy Tóm Tắt</button>
+              </div>
             </div>
-            <p class="drill-hint" style="margin-bottom:6px">Bấm Copy và gửi lại vào cuộc trò chuyện sau khi hoàn thành Ngày ${dayPad}.</p>
+            <p class="drill-hint" style="margin-bottom:6px">Tải file <strong>.json</strong> gửi vào chat để chấm full số liệu (thời gian phản xạ, số lần mở gợi ý/script, mọi lỗi gõ &amp; câu cuối ở cả 4 Ca).</p>
             <div class="report-box" id="day1-report-box">${escapeHtml(buildDay1Report())}</div>
           </div>
         </aside>
@@ -2689,7 +2972,14 @@
 
     document.getElementById("ca4-hint-toggle")?.addEventListener("click", () => {
       const hintText = document.getElementById("ca4-hint-text");
-      if (hintText) hintText.hidden = !hintText.hidden;
+      if (hintText) {
+        const opening = hintText.hidden;
+        hintText.hidden = !hintText.hidden;
+        if (opening && current) {
+          recordAssistUse("ca4Hint", current.id);
+          persistState();
+        }
+      }
     });
 
     document.getElementById("ca4-speak-draft")?.addEventListener("click", () => {
@@ -2716,8 +3006,9 @@
         if (raw.includes(trap.pattern)) reflexTrapWarnings.push(trap.msg);
       }
 
+      recordResponseTime("ca4Reflex", current.id, promptShownAt.ca4r);
       const missingGroups = (current.requiredGroups || []).filter(
-        (grp) => !grp.some((tok) => norm.includes(normalizeJp(tok)))
+        (grp) => !grp.some((tok) => includesJpMatch(raw, tok))
       );
 
       if (missingGroups.length > 0) {
@@ -2786,6 +3077,22 @@
       renderCurrentCa();
     });
 
+    document.getElementById("export-day-json-btn")?.addEventListener("click", () => {
+      persistState();
+      const obj = buildDayTelemetryObject();
+      const blob = new Blob([JSON.stringify(obj, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jissen_ngay_${dayPad}_data.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
     const copyBtn = document.getElementById("copy-report-btn");
     copyBtn?.addEventListener("click", async () => {
       const report = buildDay1Report();
@@ -2793,12 +3100,13 @@
         await navigator.clipboard.writeText(report);
         copyBtn.textContent = "Đã Copy ✓";
         setTimeout(() => {
-          copyBtn.textContent = "Copy Báo Cáo";
+          copyBtn.textContent = "Copy Tóm Tắt";
         }, 1800);
       } catch (_) {
         alert("Không copy tự động được, bạn hãy bôi đen khung báo cáo để copy nhé.");
       }
     });
+    promptShownAt.ca4r = Date.now();
   }
 
   /* ------------------------------------------------------------------------

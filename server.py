@@ -100,6 +100,19 @@ AUDIO_MANIFEST: list[tuple[Path, list[str]]] = [
             "Y_[06-10]_kotoba1.mp3",
             "Y_[06-12]_kiku.mp3",
             "Y_[06-13]_kaiwa.mp3",
+            "Y_[07-01]_kiku1.mp3",
+            "Y_[07-02]_kiku2.mp3",
+            "Y_[07-04]_kiku4.mp3",
+            "Y_[07-05]_kaiwa.mp3",
+            "Y_[07-06]_katachi.mp3",
+            "Y_[08-01]_kiku1.mp3",
+            "Y_[08-02]_kiku2.mp3",
+            "Y_[08-04]_kiku4.mp3",
+            "Y_[08-06]_kiku6.mp3",
+            "Y_[08-12]_kaiwa.mp3",
+            "Y_[08-16]_kiku1.mp3",
+            "Y_[08-17]_kiku2.mp3",
+            "Y_[08-19]_kiku4.mp3",
         ],
     ),
 ]
@@ -256,7 +269,11 @@ def list_available_days() -> dict:
         {"day": entry["day"], "file": entry["file"], "title": entry["title"]}
         for _, entry in items
     ]
-    _write_json_atomic(DAYS_MANIFEST_FILE, {"days": manifest_days})
+    existing_manifest = _read_json_dict(DAYS_MANIFEST_FILE)
+    manifest_out = {"days": manifest_days}
+    if "appVersion" in existing_manifest:
+        manifest_out["appVersion"] = existing_manifest["appVersion"]
+    _write_json_atomic(DAYS_MANIFEST_FILE, manifest_out)
     return {"days": [entry for _, entry in items], "prefs": read_global_prefs()}
 
 
