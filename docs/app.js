@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261227v18";
+  const APP_VERSION = "20261228v19";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -76,12 +76,15 @@
   // Ephemeral drill queues
   let meaningQueue = [];
   let meaningLastResult = null;
+  let meaningNeedsCorrection = false;
 
   let readingQueue = [];
   let readingLastResult = null;
+  let readingNeedsCorrection = false;
 
   let grammarQueue = [];
   let grammarLastResult = null;
+  let grammarNeedsCorrection = false;
 
   let listeningDictFeedback = null;
 
@@ -194,9 +197,9 @@
       },
       {
         jpHtml:
-          "すごいスピードだ！まず6〜7<ruby>月<rt>がつ</rt></ruby>までにN3を<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>極<rt>きわ</rt></ruby>めてIT<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>突破<rt>とっぱ</rt></ruby>だ！",
-        jpPlain: "すごいスピードだ！まずろくしちがつまでにエヌさんをかんぺきにきわめて、あいてぃーめんせつをとっぱだ！",
-        vi: "Tốc độ quá khủng! Quyết rèn N3 siêu cứng + pass phỏng vấn vào T6–T7 trước khi bật sang N2!",
+          "すごいスピードだ！まず6<ruby>月<rt>がつ</rt></ruby>までにN3を<ruby>完璧<rt>かんぺき</rt></ruby>に<ruby>極<rt>きわ</rt></ruby>めて、7<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>ついたち</rt></ruby>からN2<ruby>突入<rt>とつにゅう</rt></ruby>だ！",
+        jpPlain: "すごいスピードだ！まずろくがつまでにエヌさんをかんぺきにきわめて、しちがつついたちからエヌにとつにゅうだ！",
+        vi: "Tốc độ rất tốt! Quyết khóa chặt N3 siêu cứng + pass phỏng vấn trong tháng 6 để 01/07 bật thẳng lên N2 Real!",
       },
     ],
     wrong: [
@@ -238,9 +241,9 @@
       },
       {
         jpHtml:
-          "7<ruby>月<rt>がつ</rt></ruby>までじっくりN3を<ruby>極<rt>きわ</rt></ruby>めてもOK！8<ruby>月<rt>がつ</rt></ruby>から<ruby>最強<rt>さいきょう</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>でN2へ<ruby>進化<rt>しんか</rt></ruby>だ！",
-        jpPlain: "しちがつまでじっくりエヌさんをきわめてもオーケー！はちがつからさいきょうのどだいでエヌにへしんかだ！",
-        vi: "Hoặc chốt N3 thật cứng tới tháng 7 thì tháng 8 lên N2 với bệ phóng cực mạnh!",
+          "12<ruby>月<rt>がつ</rt></ruby>のJLPT N2で130〜145<ruby>点<rt>てん</rt></ruby>をつかみ<ruby>取<rt>と</rt></ruby>ろう！",
+        jpPlain: "じゅうにがつのジェイエルピーティーエヌにで、ひゃくさんじゅうからひゃくよんじゅうごてんをつかみとろう！",
+        vi: "Mục tiêu khóa cứng: 01/07 bật sang N2 Real, chinh phục 130–145/180 kỳ JLPT N2 tháng 12/2027!",
       },
       {
         jpHtml:
@@ -291,7 +294,7 @@
     }
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `./days/${encodeURIComponent(fileName)}?t=${Date.now()}`;
+      script.src = `./days/${encodeURIComponent(fileName)}?v=${APP_VERSION}&t=${Date.now()}`;
       script.onload = () => {
         if (window.JISSEN_DAYS && window.JISSEN_DAYS[dayNum]) {
           resolve(window.JISSEN_DAYS[dayNum]);
@@ -1408,15 +1411,30 @@
                 <div class="drill-prompt">${escapeHtml(currentMeaning.viPrompt)}</div>
                 <p class="drill-hint jp">Ngữ cảnh: ${escapeHtml(currentMeaning.contextClue)}</p>
                 <div class="input-row">
-                  <input id="ca1-meaning-input" class="text-input" type="text" placeholder="Gõ Hiragana hoặc Kanji..." autocomplete="off" />
-                  <button id="ca1-meaning-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                  <input id="ca1-meaning-input" class="text-input ${meaningNeedsCorrection ? "is-correction-input" : ""}" type="text" placeholder="${meaningNeedsCorrection ? "Gõ lại đáp án đúng bên dưới rồi nhấn Enter..." : "Gõ Hiragana hoặc Kanji..."}" autocomplete="off" />
+                  <button id="ca1-meaning-submit" class="btn btn-primary" type="button">${meaningNeedsCorrection ? "Gõ đúng để tiếp →" : "Kiểm tra"}</button>
                 </div>
                 ${
                   meaningLastResult
                     ? `
                   <div class="feedback-box ${meaningLastResult.ok ? "is-ok" : "is-err"}">
-                    <strong>${meaningLastResult.ok ? "Chuẩn xác!" : "Chưa đúng — từ này được xếp lặp lại."}</strong>
+                    <strong>${meaningLastResult.ok ? `✓ Câu trước (${escapeHtml(meaningLastResult.promptLabel || "")}): Chuẩn xác!` : "✗ Chưa đúng — Đang khóa tại từ này (sẽ lặp lại ở cuối hàng đợi)"}</strong>
+                    ${
+                      !meaningLastResult.ok && meaningLastResult.userInput
+                        ? `<div class="diag-row"><strong>Bạn gõ:</strong> <span class="jp diag-bad">${escapeHtml(meaningLastResult.userInput)}</span></div>`
+                        : ""
+                    }
+                    ${
+                      !meaningLastResult.ok && meaningLastResult.whyWrong
+                        ? `<div class="diag-reason">${escapeHtml(meaningLastResult.whyWrong)}</div>`
+                        : ""
+                    }
                     <div class="feedback-ans jp">${meaningLastResult.display}${meaningLastResult.hanViet ? ` <span class="fc-hv-pill" style="margin-left:4px">${escapeHtml(meaningLastResult.hanViet)}</span>` : ""}</div>
+                    ${
+                      meaningNeedsCorrection
+                        ? `<div style="margin-top:8px"><button id="ca1-meaning-requeue-btn" class="btn btn-sm" type="button">Đã hiểu · Đẩy xuống cuối →</button></div>`
+                        : ""
+                    }
                   </div>
                 `
                     : ""
@@ -1447,8 +1465,8 @@
                 <p class="drill-hint" style="margin-bottom:${currentReading.hanViet ? "4px" : "12px"}">Nghĩa: ${escapeHtml(currentReading.hint)}</p>
                 ${currentReading.hanViet ? `<p class="drill-hint" style="margin-top:0">Hán Việt: <strong style="color:var(--warn)">${escapeHtml(currentReading.hanViet)}</strong></p>` : ""}
                 <div class="input-row">
-                  <input id="ca1-reading-input" class="text-input" type="text" placeholder="Gõ Hiragana thuần (vd: よにん)..." autocomplete="off" />
-                  <button id="ca1-reading-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                  <input id="ca1-reading-input" class="text-input ${readingNeedsCorrection ? "is-correction-input" : ""}" type="text" placeholder="${readingNeedsCorrection ? "Gõ lại đúng Hiragana rồi nhấn Enter..." : "Gõ Hiragana thuần (vd: よにん)..."}" autocomplete="off" />
+                  <button id="ca1-reading-submit" class="btn btn-primary" type="button">${readingNeedsCorrection ? "Gõ đúng để tiếp →" : "Kiểm tra"}</button>
                 </div>
                 ${
                   readingLastResult
@@ -1456,11 +1474,21 @@
                   <div class="feedback-box ${readingLastResult.status}">
                     <strong>${readingLastResult.title}</strong>
                     ${
+                      readingLastResult.status === "is-err" && readingLastResult.userInput
+                        ? `<div class="diag-row"><strong>Bạn gõ:</strong> <span class="jp diag-bad">${escapeHtml(readingLastResult.userInput)}</span></div>`
+                        : ""
+                    }
+                    ${
                       readingLastResult.answer
                         ? `<div class="feedback-ans jp">${readingLastResult.prompt} → ${readingLastResult.answer}</div>`
                         : ""
                     }
                     <div>${escapeHtml(readingLastResult.explain)}</div>
+                    ${
+                      readingNeedsCorrection
+                        ? `<div style="margin-top:8px"><button id="ca1-reading-requeue-btn" class="btn btn-sm" type="button">Đã hiểu · Đẩy xuống cuối →</button></div>`
+                        : ""
+                    }
                   </div>
                 `
                     : ""
@@ -1620,6 +1648,8 @@
     root.querySelectorAll(".js-quiz-mode").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.vocab.quizMode = btn.dataset.mode;
+        meaningNeedsCorrection = false;
+        readingNeedsCorrection = false;
         persistState();
         renderCurrentCa();
       });
@@ -1632,18 +1662,49 @@
       if (!currentMeaning || !mInput) return;
       const raw = mInput.value.trim();
       if (!normalizeJp(raw)) return;
-      recordResponseTime("ca1Meaning", currentMeaning.id, promptShownAt.ca1m);
       const ok = currentMeaning.accepted.some((a) => isJpMatch(raw, a));
-      meaningLastResult = { ok, display: currentMeaning.display, hanViet: currentMeaning.hanViet || "" };
-      meaningQueue.shift();
+
+      if (meaningNeedsCorrection) {
+        if (ok) {
+          const id = meaningQueue.shift();
+          if (id) meaningQueue.push(id);
+          meaningNeedsCorrection = false;
+          meaningLastResult = null;
+          speakJapanese(currentMeaning.reading);
+        } else if (meaningLastResult) {
+          meaningLastResult.userInput = raw;
+          meaningLastResult.whyWrong =
+            "Hãy nhìn đáp án đúng ngay bên dưới và gõ lại chính xác 1 lần trước khi sang từ mới.";
+        }
+        renderCurrentCa();
+        return;
+      }
+
+      recordResponseTime("ca1Meaning", currentMeaning.id, promptShownAt.ca1m);
       if (ok) {
+        meaningLastResult = {
+          ok: true,
+          promptLabel: currentMeaning.viPrompt,
+          display: currentMeaning.display,
+          hanViet: currentMeaning.hanViet || "",
+        };
+        meaningQueue.shift();
         if (!state.vocab.meaningMastered.includes(currentMeaning.id)) {
           state.vocab.meaningMastered.push(currentMeaning.id);
         }
         speakJapanese(currentMeaning.reading);
       } else {
         logWrongAttempt("ca1Meaning", currentMeaning.id, raw);
-        meaningQueue.push(currentMeaning.id);
+        meaningNeedsCorrection = true;
+        meaningLastResult = {
+          ok: false,
+          promptLabel: currentMeaning.viPrompt,
+          userInput: raw,
+          whyWrong: "Hãy gõ lại đáp án đúng 1 lần vào ô trên để khóa trí nhớ cơ tay (hoặc bấm 'Đẩy xuống cuối →').",
+          display: currentMeaning.display,
+          hanViet: currentMeaning.hanViet || "",
+        };
+        speakJapanese(currentMeaning.reading);
       }
       recordAttemptResult(ok);
       persistState();
@@ -1651,6 +1712,14 @@
       renderCurrentCa();
     };
     mSubmit?.addEventListener("click", handleMeaning);
+    document.getElementById("ca1-meaning-requeue-btn")?.addEventListener("click", () => {
+      if (!currentMeaning) return;
+      const id = meaningQueue.shift();
+      if (id) meaningQueue.push(id);
+      meaningNeedsCorrection = false;
+      meaningLastResult = null;
+      renderCurrentCa();
+    });
     if (mInput) {
       mInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -1663,6 +1732,7 @@
     document.getElementById("ca1-meaning-reset")?.addEventListener("click", () => {
       state.vocab.meaningMastered = [];
       meaningLastResult = null;
+      meaningNeedsCorrection = false;
       rebuildQueues();
       persistState();
       updateHeaderProgress();
@@ -1687,25 +1757,51 @@
         return;
       }
       const norm = normalizeJp(raw);
-      recordResponseTime("ca1Reading", currentReading.id, promptShownAt.ca1r);
       const valid = [currentReading.answer, ...(currentReading.alts || [])].map(normalizeJp);
       const ok = valid.includes(norm);
-      readingLastResult = {
-        status: ok ? "is-ok" : "is-err",
-        title: ok ? "Chính xác!" : "Chưa đúng âm đọc — đã xếp lặp lại.",
-        prompt: currentReading.prompt,
-        answer: currentReading.answer,
-        explain: currentReading.explain,
-      };
-      readingQueue.shift();
+
+      if (readingNeedsCorrection) {
+        if (ok) {
+          const id = readingQueue.shift();
+          if (id) readingQueue.push(id);
+          readingNeedsCorrection = false;
+          readingLastResult = null;
+          speakJapanese(currentReading.answer);
+        } else if (readingLastResult) {
+          readingLastResult.userInput = raw;
+          readingLastResult.explain =
+            "Hãy nhìn âm Hiragana đúng ngay bên dưới và gõ lại chính xác 1 lần trước khi sang thẻ mới.";
+        }
+        renderCurrentCa();
+        return;
+      }
+
+      recordResponseTime("ca1Reading", currentReading.id, promptShownAt.ca1r);
       if (ok) {
+        readingLastResult = {
+          status: "is-ok",
+          title: `✓ Câu trước (${currentReading.prompt}): Chính xác!`,
+          prompt: currentReading.prompt,
+          answer: currentReading.answer,
+          explain: currentReading.explain,
+        };
+        readingQueue.shift();
         if (!state.vocab.readingMastered.includes(currentReading.id)) {
           state.vocab.readingMastered.push(currentReading.id);
         }
         speakJapanese(currentReading.answer);
       } else {
         logWrongAttempt("ca1Reading", currentReading.id, raw);
-        readingQueue.push(currentReading.id);
+        readingNeedsCorrection = true;
+        readingLastResult = {
+          status: "is-err",
+          title: "✗ Chưa đúng âm đọc — Đang khóa tại thẻ này (sẽ lặp lại ở cuối hàng đợi)",
+          userInput: raw,
+          prompt: currentReading.prompt,
+          answer: currentReading.answer,
+          explain: `${currentReading.explain} Hãy gõ lại đúng 1 lần để mở khóa (hoặc bấm 'Đẩy xuống cuối →').`,
+        };
+        speakJapanese(currentReading.answer);
       }
       recordAttemptResult(ok);
       persistState();
@@ -1713,6 +1809,14 @@
       renderCurrentCa();
     };
     rSubmit?.addEventListener("click", handleReading);
+    document.getElementById("ca1-reading-requeue-btn")?.addEventListener("click", () => {
+      if (!currentReading) return;
+      const id = readingQueue.shift();
+      if (id) readingQueue.push(id);
+      readingNeedsCorrection = false;
+      readingLastResult = null;
+      renderCurrentCa();
+    });
     if (rInput) {
       rInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -1725,6 +1829,7 @@
     document.getElementById("ca1-reading-reset")?.addEventListener("click", () => {
       state.vocab.readingMastered = [];
       readingLastResult = null;
+      readingNeedsCorrection = false;
       rebuildQueues();
       persistState();
       updateHeaderProgress();
@@ -1778,6 +1883,11 @@
     if (ansList.some((a) => a.includes("になります") || a.includes("になりました")) && u.includes("くな")) {
       return "Sai loại từ! Đây là TÍNH TỪ な hoặc DANH TỪ nên phải dùng「に + なる」, KHÔNG dùng「く + なる」(く chỉ dùng cho い-Adj).";
     }
+    // 6b. Confused もう V-ましたか affirmative with experience あります (must run before generic Rule 7 past-tense check)
+    const expectsExp = ansList.some((a) => a.includes("ことがあり") || a.includes("ことあり") || a.includes("ことはあり") || a.includes("ことない"));
+    if (!expectsExp && ansList.some((a) => a.includes("もういきました") || a.includes("もう行きました")) && u.includes("あります")) {
+      return "Nhầm sang mẫu trải nghiệm! Câu hỏi「もう行きましたか？」hỏi trực tiếp động từ 行く (không có こと), nên đáp khẳng định phải lặp lại động từ「はい、（もう）行きました」, KHÔNG dùng「はい、あります」!";
+    }
     // 7. Static past: forgot past tense
     if (expectsStaticPast && (u.endsWith("です") || u.endsWith("ますが") || u.endsWith("ます") || u.endsWith("ですが"))) {
       return "Lệch thì! Đề hỏi QUÁ KHỨ (có dấu hiệu 'đã' / 'hôm qua' / 'どうでしたか？') nhưng bạn đang gõ HIỆN TẠI (です / ます) → đổi sang かったです / でした / ました.";
@@ -1824,19 +1934,37 @@
       return "Sai trợ từ chỉ đường! Điểm mốc rẽ/băng qua (角・信号・橋・道) đi với「を」(vd: 角を右に曲がる / 橋を渡る).";
     }
     // 10. Day 04 appointment, experience (V-たことがある), and verb conjugation diagnostics
+    if (expectsExp && (u.endsWith("ました") || u.endsWith("ませんでした"))) {
+      return "Sai bản chất ngữ pháp!「〜ました / ませんでした」chỉ là quá khứ đơn (hôm qua/lúc nãy đã làm). Để nói 'TRONG ĐỜI ĐÃ/CHƯA TỪNG', bắt buộc danh từ hóa bằng「V-た + こと + が + あります / ありません」!";
+    }
+    if (expectsExp && !u.includes("こと") && !u.includes("事") && (u.includes("あります") || u.includes("ありません") || u.includes("ないです"))) {
+      return "「はい、あります / いいえ、ありません」chỉ dùng khi ĐÁP NGẮN cho câu hỏi có sẵn. Ở đề Tự kể này, bạn phải tự chia động từ sang thể た +「ことがあります / ことがありません」!";
+    }
     if (ansList.some((a) => a.includes("まだ")) && (u.includes("ませんでした") || u.includes("ていません"))) {
       return "Câu hỏi「もう V-ましたか？」khi trả lời CHƯA làm phải dùng「いいえ、まだです」(không dùng ませんでした).";
     }
     if (ansList.some((a) => a.includes("ことがあり") || a.includes("ことあり")) && (u.includes("ることがあり") || u.includes("ますことがあり") || u.includes("いくことがあり") || u.includes("いきますことがあり"))) {
       return "Mẫu trải nghiệm trong đời phải chia động từ sang THỂ た + ことがあります (vd: 行ったことがあります), không dùng V-る hay V-ます.";
     }
+    if (ansList.some((a) => a.startsWith("のまえ") || a.startsWith("のあと") || a.startsWith("の前") || a.startsWith("の後")) && !u.includes("の") && (u.includes("まえ") || u.includes("前") || u.includes("あと") || u.includes("後"))) {
+      return "Thiếu trợ từ「の」! Đứng sau DANH TỪ (打ち合わせ・食事・買い物) bắt buộc phải có「の」→「N + の前に / N + のあとで」(chỉ sau động từ V-る/V-た mới không có の).";
+    }
     if (u.includes("行いた") || u.includes("いいた")) {
       return "Ngoại lệ Nhóm 1: 行く chia thể て/た là「行って / 行った」(KHÔNG phải 行いて / 行いた)!";
+    }
+    if (ansList.includes("きた") && u.includes("くた")) {
+      return "Bất quy tắc Nhóm 3: 来る (くる) chia thể て/た biến âm thành「きて / きた」, không đọc くた!";
+    }
+    if (ansList.some((a) => a.endsWith("いだ") || a.endsWith("んだ")) && (u.endsWith("いた") || u.endsWith("った") || u.endsWith("んた"))) {
+      return "Thiếu biến âm đục (ten-ten)! Động từ đuôi ぐ → いだ (泳いだ), đuôi む・ぶ・ぬ → んだ (遊んだ)!";
     }
     if (u.includes("ますに行き")) {
       return "Mẫu đi để làm V: bỏ「ます」+ に行きませんか (vd: 食べに行きませんか).";
     }
-    // 11. Te-form rule hints
+    // 11. Te-form / Ta-form rule hints
+    if ((drill.kind || "").includes("THỂ た")) {
+      return "Kiểm tra quy tắc chia thể た ở Bảng 4: (う/つ/る → った) · (む/ぶ/ぬ → んだ) · (く → いた, riêng 行く → 行った) · (ぐ → いだ) · (す → した) · (Nhóm 2 bỏ る + た).";
+    }
     if ((drill.kind || "").includes("THỂ て")) {
       return "Kiểm tra lại quy tắc chia thể て Nhóm 1 ở Bảng 5: (う/つ/る → って) · (む/ぶ/ぬ → んで) · (く → いて).";
     }
@@ -2091,14 +2219,14 @@
               <p class="drill-hint">${escapeHtml(currentDrill.target)}</p>
               ${currentDrill.formula ? `<p class="drill-formula-box jp" id="ca2-drill-formula" hidden><strong>Công thức:</strong> ${escapeHtml(currentDrill.formula)}</p>` : ""}
               <div class="input-row">
-                <input id="ca2-drill-input" class="text-input" type="text" placeholder="Gõ tiếng Nhật rồi nhấn Enter..." autocomplete="off" />
-                <button id="ca2-drill-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                <input id="ca2-drill-input" class="text-input ${grammarNeedsCorrection ? "is-correction-input" : ""}" type="text" placeholder="${grammarNeedsCorrection ? "Gõ lại đáp án đúng bên dưới rồi nhấn Enter để qua câu..." : "Gõ tiếng Nhật rồi nhấn Enter..."}" autocomplete="off" />
+                <button id="ca2-drill-submit" class="btn btn-primary" type="button">${grammarNeedsCorrection ? "Gõ đúng để tiếp →" : "Kiểm tra"}</button>
               </div>
               ${
                 grammarLastResult
                   ? `
                 <div class="feedback-box ${grammarLastResult.ok ? "is-ok" : "is-err"}">
-                  <strong>${grammarLastResult.ok ? "✓ Chuẩn xác!" : "✗ Sai rồi — đã đẩy lại cuối hàng đợi để làm lại."}</strong>
+                  <strong>${grammarLastResult.ok ? `✓ Đúng ngay lần đầu (${escapeHtml(grammarLastResult.promptLabel || "")}):` : "✗ Chưa đúng — Đang khóa tại câu này (sẽ lặp lại ở cuối hàng đợi)"}</strong>
                   ${
                     !grammarLastResult.ok && grammarLastResult.userInput
                       ? `<div class="diag-row"><strong>Bạn gõ:</strong> <span class="jp diag-bad">${escapeHtml(grammarLastResult.userInput)}</span></div>`
@@ -2111,6 +2239,11 @@
                   }
                   <div class="feedback-ans jp"><strong>Đáp án đúng:</strong> ${grammarLastResult.display} <span style="font-weight:500;opacity:0.8">(${grammarLastResult.reading})</span></div>
                   <div style="margin-top:4px">${escapeHtml(grammarLastResult.note)}</div>
+                  ${
+                    grammarNeedsCorrection
+                      ? `<div style="margin-top:8px"><p style="margin:0 0 6px;font-size:12px">Hãy gõ lại đáp án đúng 1 lần vào ô trên để khóa trí nhớ cơ tay (hoặc bấm 'Đẩy xuống cuối →').</p><button id="ca2-requeue-next-btn" class="btn btn-sm" type="button">Đã hiểu · Đẩy xuống cuối →</button></div>`
+                      : ""
+                  }
                 </div>
               `
                   : ""
@@ -2180,31 +2313,66 @@
       if (!currentDrill || !drillInput) return;
       const raw = drillInput.value.trim();
       if (!normalizeJp(raw)) return;
-      recordResponseTime("ca2Drills", currentDrill.id, promptShownAt.ca2d);
       const ok = currentDrill.accepted.some((a) => isJpMatch(raw, a));
-      grammarLastResult = {
-        ok,
-        userInput: raw,
-        whyWrong: ok ? "" : diagnoseGrammarMistake(raw, currentDrill),
-        display: currentDrill.display,
-        reading: currentDrill.reading,
-        note: currentDrill.note,
-      };
-      grammarQueue.shift();
+
+      if (grammarNeedsCorrection) {
+        if (ok) {
+          const id = grammarQueue.shift();
+          if (id) grammarQueue.push(id);
+          grammarNeedsCorrection = false;
+          grammarLastResult = null;
+          speakJapanese(currentDrill.reading);
+        } else if (grammarLastResult) {
+          grammarLastResult.userInput = raw;
+          grammarLastResult.whyWrong =
+            "Hãy nhìn dòng 'Đáp án đúng' ngay bên dưới và gõ lại chính xác 1 lần trước khi sang câu mới.";
+        }
+        renderCurrentCa();
+        return;
+      }
+
+      recordResponseTime("ca2Drills", currentDrill.id, promptShownAt.ca2d);
       if (ok) {
+        grammarLastResult = {
+          ok: true,
+          promptLabel: currentDrill.prompt,
+          display: currentDrill.display,
+          reading: currentDrill.reading,
+          note: currentDrill.note,
+        };
+        grammarQueue.shift();
         if (!state.grammar.drillMastered.includes(currentDrill.id)) {
           state.grammar.drillMastered.push(currentDrill.id);
         }
         speakJapanese(currentDrill.reading);
       } else {
         logWrongAttempt("ca2Drills", currentDrill.id, raw);
-        grammarQueue.push(currentDrill.id);
+        grammarNeedsCorrection = true;
+        grammarLastResult = {
+          ok: false,
+          promptLabel: currentDrill.prompt,
+          userInput: raw,
+          whyWrong: diagnoseGrammarMistake(raw, currentDrill),
+          display: currentDrill.display,
+          reading: currentDrill.reading,
+          note: currentDrill.note,
+        };
+        speakJapanese(currentDrill.reading);
       }
       recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
       renderCurrentCa();
     };
+
+    document.getElementById("ca2-requeue-next-btn")?.addEventListener("click", () => {
+      if (!currentDrill) return;
+      const id = grammarQueue.shift();
+      if (id) grammarQueue.push(id);
+      grammarNeedsCorrection = false;
+      grammarLastResult = null;
+      renderCurrentCa();
+    });
 
     document.getElementById("ca2-drill-hint-btn")?.addEventListener("click", () => {
       const f = document.getElementById("ca2-drill-formula");
@@ -2233,6 +2401,7 @@
     document.getElementById("ca2-drill-reset")?.addEventListener("click", () => {
       state.grammar.drillMastered = [];
       grammarLastResult = null;
+      grammarNeedsCorrection = false;
       rebuildQueues();
       persistState();
       updateHeaderProgress();
@@ -2732,7 +2901,7 @@
     const trackTotal = DATA.listeningSession.tracks.length;
     const reflexTotal = DATA.reflexSession.drills.length;
     return [
-      `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (CHIẾN DỊCH SIÊU CỨNG N3 & PASS PV → T7/T8 LÊN N2) ===`,
+      `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (SIÊU CỨNG N3 XONG 30/06 → 01/07 BẬT N2 REAL T12/2027) ===`,
       `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục) | App: ${APP_VERSION}`,
       `- Ca 1 (Từ vựng ${meaningTotal} nhớ nghĩa + ${readingTotal} đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/${deckTotal})`,
       `- Ca 2 (Ngữ pháp ${drillTotal} câu + ${poTotal} câu cá nhân): ${comp.counts[2]} | TB phản xạ: ${avgCa2Ms ? (avgCa2Ms / 1000).toFixed(1) + "s" : "-"} | Mở công thức: ${fAssists} lần`,
@@ -3162,8 +3331,11 @@
     stopTimer();
     state.activeCa = caNum;
     meaningLastResult = null;
+    meaningNeedsCorrection = false;
     readingLastResult = null;
+    readingNeedsCorrection = false;
     grammarLastResult = null;
+    grammarNeedsCorrection = false;
     listeningDictFeedback = null;
     reflexRevealed = false;
     reflexCanPass = false;
@@ -3246,8 +3418,11 @@
     if (!entry) return;
     stopTimer();
     meaningLastResult = null;
+    meaningNeedsCorrection = false;
     readingLastResult = null;
+    readingNeedsCorrection = false;
     grammarLastResult = null;
+    grammarNeedsCorrection = false;
     listeningDictFeedback = null;
     reflexRevealed = false;
     reflexCanPass = false;

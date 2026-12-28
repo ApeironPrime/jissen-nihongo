@@ -30,17 +30,17 @@ window.JISSEN_DAYS[4] = {
       ]
     },
     {
-      title: "Giai đoạn 4 (T6/2027 hoặc đến T7/2027): Pass Phỏng vấn IT Nhật & Đè bẹp JLPT N3 (04/07/2027)",
+      title: "Giai đoạn 4 (T6/2027 — Chốt trước 30/06/2027): Pass Phỏng vấn IT Nhật & Sẵn sàng N3 150–170+/180",
       items: [
         "Tổng lực 15 buổi Mock Interview không nhìn giấy + phản xạ cứu nguy khi nghe không kịp (恐れ入りますが、もう一度...).",
-        "Mục tiêu: Pass phỏng vấn doanh nghiệp IT Nhật và thi JLPT N3 ngày 04/07/2027 với phong độ áp đảo hoàn toàn."
+        "Mục tiêu: Pass phỏng vấn doanh nghiệp IT Nhật trước 30/06/2027. Kỳ thi JLPT N3 ngày 04/07/2027 chỉ ôn nhẹ 1 ngày làm bài test xác nhận, KHÔNG hoãn N2."
       ]
     },
     {
-      title: "Cổng Chuyển Pha N2 Real (Mở T7/2027 nếu cứng N3 từ T6 — hoặc mở T8/2027 nếu chốt N3 ở T7)",
+      title: "Chiến Dịch 2 (Khóa cứng 01/07/2027 → T12/2027): Đột Phá JLPT N2 Real (130–145/180)",
       items: [
-        "Nhánh Tốc Chiến: Cứng N3 + Pass PV trong Tháng 6/2027 → Mở khóa Chiến dịch N2 Real từ Tháng 7/2027.",
-        "Nhánh Chắc Chắn: Chốt cứng N3 + Thi 04/07 + PV trong Tháng 7/2027 → Mở khóa Chiến dịch N2 Real từ Tháng 8/2027."
+        "Bật cứng sang N2 Real từ đúng 01/07/2027 (+2.200 từ N2, +350 Kanji, ~150 mẫu văn viết N2, ビジネス日本語) — giữ kỷ luật ≥ 1 bài/ngày.",
+        "Đọc/nghe tốc độ cao và luyện đề sát thực tế để chốt mục tiêu 130–145/180 kỳ JLPT N2 tháng 12/2027."
       ]
     }
   ],
@@ -282,7 +282,7 @@ window.JISSEN_DAYS[4] = {
         id: "v36", group: "g4", wordHtml: "<ruby>一日<rt>ついたち</rt></ruby>", kanji: "一日", reading: "ついたち",
         hanViet: "NHẤT NHẬT", hanVietDetail: "Mùng 1 đầu tháng đọc là ついたち (khác いちにち = suốt 1 ngày).",
         pos: "Danh từ ngày", vi: "Ngày mùng 1 (trong tháng)", note: "Hỏi ngày sinh mà sinh mùng 1 phải nói ついたち!",
-        exHtml: "8<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>ついたち</rt></ruby>からN2を<ruby>始<rt>はじ</rt></ruby>めます。", exPlain: "8月1日からN2を始めます。", exVi: "Từ mùng 1 tháng 8 tôi bắt đầu học N2."
+        exHtml: "7<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>ついたち</rt></ruby>からN2を<ruby>始<rt>はじ</rt></ruby>めます。", exPlain: "7月1日からN2を始めます。", exVi: "Từ mùng 1 tháng 7 tôi bắt đầu chiến dịch N2."
       },
 
       // Nhóm 5: Công sở IT & báo tiến độ
@@ -521,21 +521,22 @@ window.JISSEN_DAYS[4] = {
     adjTableTitle: "4. Phân Biệt CỨNG: 「もう V-ましたか？」 vs 「V-たことがありますか？」",
     contrastGuide: [
       {
-        badge: "HOÀN THÀNH CHƯA · もう V-ましたか",
-        formula: "Có: はい、V-ました · Chưa: いいえ、まだです",
-        when: "Hỏi việc được kỳ vọng làm rồi (vd: ăn cơm chưa, check spec chưa, tới chỗ mới chưa). Phủ định BẮT BUỘC là「まだです」(KHÔNG dùng ませんでした!).",
+        badge: "TIẾN ĐỘ VIỆC CỤ THỂ · もう V-ましたか (Gốc của まだ V-ていません N4/N3)",
+        formula: "Làm rồi: はい、(もう) V-ました · Chưa làm: いいえ、まだです (= まだ V-ていません)",
+        when: "Hỏi 1 đầu việc cụ thể hiện tại ĐÃ XONG CHƯA (check thiết kế chưa, ăn trưa chưa). Động từ chính là V nên: (1) Xong rồi → lặp lại V-ました; (2) Chưa xong → bắt buộc dùng「まだです」(viết tắt của「まだ V-ていません」= hiện đang ở trạng thái chưa hoàn thành; CẤM dùng V-ませんでした vì ませんでした là quá khứ đã khép sổ không làm).",
         examples: [
-          "新しいモール、もう行きましたか？ → いいえ、まだです。",
-          "設計はもう確認しましたか？ → いいえ、まだです。"
+          "[Hỏi & đáp ngắn] 設計はもう確認しましたか？ → はい、確認しました。 / いいえ、まだです。",
+          "[Tự báo đầy đủ — cầu nối lên N3] まだ確認していません。(Em vẫn chưa kiểm tra xong.)"
         ]
       },
       {
-        badge: "TRẢI NGHIỆM TRONG ĐỜI · V-たことがありますか",
-        formula: "Có: はい、あります · Chưa: いいえ、ありません / ないです",
-        when: "Đơn thuần hỏi đã TỪNG trải qua việc đó trong đời chưa (bất kể có phải làm gần đây hay không). Bắt buộc chia V sang THỂ た!",
+        badge: "TRẢI NGHIỆM TRONG ĐỜI · [V-た + こと] が あります (Danh từ hóa こと → N3/N2)",
+        formula: "Tự kể đủ câu: V-た + ことがあります / ありません · Đáp ngắn khi được hỏi: はい、あります / いいえ、ありません",
+        when: "Cơ chế gốc đi thẳng lên N2:「こと」biến cụm động từ quá khứ「V-た」thành DANH TỪ (= 'cái trải nghiệm từng làm V'), rồi đi với「が あります / ありません」(có / không có). Vì động từ chính chốt câu là「あります」nên khi được hỏi「〜たことがありますか？」mới đáp ngắn là「はい、あります / いいえ、ありません」; còn khi TỰ KỂ bắt buộc nói đủ「V-たことがあります」!",
         examples: [
-          "富士山に登ったことがありますか？ → いいえ、ありません。",
-          "野球、したことありますか？ → いいえ、ないです。"
+          "[Tự kể đủ câu] 野球をしたことがあります。(≠ 野球をしました = hôm qua/lúc nãy đã chơi)",
+          "[Đáp ngắn khi có câu hỏi] 富士山に登ったことがありますか？ → はい、あります。 / いいえ、ありません。",
+          "[Họ hàng lên thẳng N3–N2] V-ることがある (N3: thỉnh thoảng có lúc) · V-ることはない (N2: không cần phải)."
         ]
       }
     ],
@@ -591,10 +592,10 @@ window.JISSEN_DAYS[4] = {
       { id: "vd9", kind: "THỂ た · NHÓM 3", stage: "Cấp 1 · Chia thể た (Bài 8)", prompt: "来る (đến — Nhóm 3)", target: "Chia sang thể た (chú ý âm đọc き!)", formula: "来る (くる) → 来た (きた)", accepted: ["きた", "来た"], reading: "きた", display: "<ruby>来<rt>き</rt></ruby>た", note: "Âm đọc biến đổi: くる → きて → きた." },
       { id: "vd10", kind: "THỂ て · LÝ DO", stage: "Cấp 1 · Chia thể た (Bài 8)", prompt: "道に迷う (lạc đường — báo trễ)", target: "Chia sang thể て để nối lý do 'lạc đường nên trễ'", formula: "迷う (đuôi う) → 迷って", accepted: ["みちにまよって", "道に迷って", "まよって", "迷って"], reading: "みちにまよって", display: "<ruby>道に迷って<rt>みちにまよって</rt></ruby>", note: "迷う → 迷って + 遅れます." },
 
-      { id: "vd11", kind: "TRẢ LỜI もう", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "設計はもう確認しましたか？ (Chưa xác nhận)", target: "Trả lời ngắn 'Chưa ạ' (KHÔNG dùng ませんでした!)", formula: "もう〜ましたか？ → いいえ、まだです", accepted: ["まだです", "いいえまだです", "いえまだです"], reading: "いいえ、まだです", display: "いいえ、まだです", note: "Câu hỏi「もう V-ましたか？」khi chưa làm bắt buộc dùng「まだです」." },
-      { id: "vd12", kind: "TRẢ LỜI もう", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "新しいモール、もう行きましたか？ (Chưa đi)", target: "Trả lời 'Chưa ạ' đúng chuẩn", formula: "いいえ、まだです", accepted: ["まだです", "いいえまだです", "いえまだです"], reading: "いいえ、まだです", display: "いいえ、まだです", note: "Không trả lời 行きませんでした cho câu hỏi もう." },
-      { id: "vd13", kind: "TRẢI NGHIỆM", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "野球をする (đã từng chơi chưa?)", target: "Nói 'đã từng chơi' (kết thúc bằng あります)", formula: "V-た + ことがあります", accepted: ["したことがあります", "した事があります", "やったことがあります", "やきゅうをしたことがあります", "野球をしたことがあります"], reading: "したことがあります", display: "したことがあります", note: "する → した + ことがあります." },
-      { id: "vd14", kind: "TRẢI NGHIỆM", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "日本に行く (chưa từng đi)", target: "Nói 'chưa từng đi' (dùng ありません hoặc ないです)", formula: "行ったことが + ありません / ないです", accepted: ["いったことがありません", "行ったことがありません", "いったことないです", "行ったことないです", "にほんにいったことがありません", "日本に行ったことがありません"], reading: "いったことがありません", display: "<ruby>行ったことがありません<rt>いったことがありません</rt></ruby>", note: "Ngoại lệ 行く → 行った + ことがありません." },
+      { id: "vd11", kind: "TRẢ LỜI NGẮN · もう", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "Q: 設計はもう確認しましたか？ → Đáp: 'Chưa, vẫn chưa ạ'", target: "Trả lời phủ định cho câu hỏi もう V-ましたか (KHÔNG dùng ませんでした!)", formula: "いいえ、まだです (hoặc まだ確認していません)", accepted: ["まだです", "いいえまだです", "いえまだです", "まだかくにんしていません", "まだ確認していません", "いいえまだかくにんしていません", "いいえまだ確認していません"], reading: "いいえ、まだです", display: "いいえ、まだです", note: "Câu hỏi「もう V-ましたか？」khi chưa xong bắt buộc dùng「まだです」(= まだ確認していません)." },
+      { id: "vd12", kind: "TRẢ LỜI NGẮN · もう", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "Q: 新しいモール、もう行きましたか？ → Đáp: 'Vâng, tôi đi rồi'", target: "Trả lời khẳng định cho câu hỏi もう行きましたか (chú ý động từ chính là 行きました, KHÔNG dùng あります!)", formula: "はい、(もう) 行きました", accepted: ["はいもういきました", "はいいきました", "もういきました", "いきました", "はいもう行きました", "はい行きました", "もう行きました", "行きました"], reading: "はい、もういきました", display: "はい、もう<ruby>行<rt>い</rt></ruby>きました", note: "「もう行きましたか？」hỏi trực tiếp động từ 行く → đáp「はい、（もう）行きました」, KHÔNG đáp「はい、あります」!" },
+      { id: "vd13", kind: "TỰ KỂ ĐỦ CÂU · こと", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "Tự kể: 'Tôi đã từng chơi bóng chày' (từ gốc: 野球をする)", target: "Viết câu khẳng định trải nghiệm trong đời ([V-た + こと] があります)", formula: "野球を + した + ことがあります", accepted: ["やきゅうをしたことがあります", "野球をしたことがあります", "やきゅうしたことあります", "野球したことあります", "やきゅうをしたことあります", "野球をしたことあります", "したことがあります", "した事があります", "やったことがあります", "はいやきゅうをしたことがあります", "はい野球をしたことがあります", "はいしたことがあります"], reading: "やきゅうをしたことがあります", display: "<ruby>野球<rt>やきゅう</rt></ruby>をしたことがあります", note: "Tự kể trải nghiệm: する → した + ことがあります (chỉ khi ai hỏi sẵn 野球をしたことがありますか？ mới đáp ngắn はい、あります)." },
+      { id: "vd14", kind: "TỰ KỂ ĐỦ CÂU · こと", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "Tự kể: 'Tôi chưa từng đi Nhật' (từ gốc: 日本に行く)", target: "Viết câu phủ định trải nghiệm (chú ý ngoại lệ 行く → 行った!)", formula: "日本に + 行った + ことがありません (hoặc ことないです)", accepted: ["にほんにいったことがありません", "日本に行ったことがありません", "にほんにいったことないです", "日本に行ったことないです", "にほんにいったことはありません", "日本に行ったことはありません", "いったことがありません", "行ったことがありません", "いったことないです", "行ったことないです", "いいえにほんにいったことがありません", "いいえ日本に行ったことがありません", "いいえいったことがありません", "いいえ行ったことがありません"], reading: "にほんにいったことがありません", display: "<ruby>日本<rt>にほん</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがありません", note: "Ngoại lệ 行く → 行った + ことがありません (khác 行きませんでした = lần đó đã không đi)." },
       { id: "vd15", kind: "NGUYÊN NHÂN · Nで", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "事故 [ ? ] 電車が止まりました", target: "Điền 1 trợ từ nguyên nhân đứng sau Danh từ 事故", formula: "Danh từ nguyên nhân + で", accepted: ["で"], reading: "で", display: "で", note: "Danh từ gây ra sự việc (事故・渋滞・障害) đi với で." },
       { id: "vd16", kind: "NGUYÊN NHÂN · Nで", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "サーバー障害 [ ? ] 作業が止まりました", target: "Điền 1 trợ từ nguyên nhân", formula: "Danh từ nguyên nhân + で", accepted: ["で"], reading: "で", display: "で", note: "Nguyên nhân danh từ → で." },
       { id: "vd17", kind: "ĐỀ XUẤT THAY THẾ", stage: "Cấp 2 · Phân biệt もう vs ことがある", prompt: "6時半 [ ? ] (đề xuất giờ khác)", target: "Hoàn thành mẫu '6 rưỡi cũng được chứ?'", formula: "N + でもいいですか", accepted: ["でもいいですか", "ろくじはんでもいいですか", "6じはんでもいいですか", "6時半でもいいですか"], reading: "でもいいですか", display: "でもいいですか", note: "Đưa phương án thay thế: Nでもいいですか." },
@@ -1155,18 +1156,18 @@ window.JISSEN_DAYS[4] = {
       // Nhóm 3: Trải nghiệm, thứ tự & câu phỏng vấn xoay vỏ (Bài 8)
       {
         id: "ar13", round: "Vòng 3 · Trải nghiệm & Xoay vỏ (Bài 8)",
-        vi: "[Hỏi ngắn đời thường] Đã xem bản thiết kế DB chưa? — Chưa, vẫn chưa xem ạ.",
-        hint: "データベースの設計、もう確認しましたか？ → いいえ、まだです。",
-        modelHtml: "いいえ、まだです。<ruby>今度<rt>こんど</rt></ruby>の<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせの<ruby>前<rt>まえ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>します。",
-        modelPlain: "いいえ、まだです。今度の打ち合わせの前に確認します。",
-        requiredGroups: [["まだです"], ["かくにん", "確認"]],
+        vi: "[Hỏi & đáp tiến độ IT — gõ cả câu hỏi lẫn câu trả lời] Đã kiểm tra bản thiết kế DB chưa? — Dạ chưa, vẫn chưa ạ.",
+        hint: "データベースの設計はもう確認しましたか。いいえ、まだです。",
+        modelHtml: "データベースの<ruby>設計<rt>せっけい</rt></ruby>はもう<ruby>確認<rt>かくにん</rt></ruby>しましたか。いいえ、まだです。",
+        modelPlain: "データベースの設計はもう確認しましたか。いいえ、まだです。",
+        requiredGroups: [["せっけい", "設計"], ["もう"], ["かくにん", "確認"], ["まだです"]],
         traps: [
           { pattern: "確認しませんでした", msg: "Câu hỏi「もう〜ましたか？」khi chưa làm phải trả lời「いいえ、まだです」!" }
         ]
       },
       {
         id: "ar14", round: "Vòng 3 · Trải nghiệm & Xoay vỏ (Bài 8)",
-        vi: "Bạn đã từng leo núi Phú Sĩ chưa? — Chưa, tôi chưa từng leo.",
+        vi: "[Hỏi & đáp trải nghiệm — gõ cả câu hỏi lẫn câu trả lời] Bạn đã từng leo núi Phú Sĩ chưa? — Chưa, tôi chưa từng.",
         hint: "富士山に登ったことがありますか。→ いいえ、ありません / ないです。",
         modelHtml: "<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ったことがありますか。いいえ、ありません。",
         modelPlain: "富士山に登ったことがありますか。いいえ、ありません。",
@@ -1189,8 +1190,8 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "ar16", round: "Vòng 3 · Trải nghiệm & Xoay vỏ (Bài 8)",
-        vi: "Lần tới mình cùng đi ăn tối sau giờ làm nhé? — Hay quá, nhất định cùng đi.",
-        hint: "今度、仕事のあとで一緒に食べに行きませんか。いいですね、ぜひ。",
+        vi: "Lần tới, sau giờ làm mình cùng đi ăn nhé?",
+        hint: "今度、仕事のあとで一緒に食べに行きませんか。",
         modelHtml: "<ruby>今度<rt>こんど</rt></ruby>、<ruby>仕事<rt>しごと</rt></ruby>のあとで<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べに<ruby>行<rt>い</rt></ruby>きませんか。",
         modelPlain: "今度、仕事のあとで一緒に食べに行きませんか。",
         requiredGroups: [["こんど", "今度"], ["あとで", "後で"], ["たべにいきませんか", "食べに行きませんか"]],
@@ -1220,7 +1221,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "ar19", round: "Vòng 3 · Trải nghiệm & Xoay vỏ (Bài 8)",
-        vi: "[Hỏi xoay vỏ đời thường] Bộ phim hôm qua thế nào? — Hơi khó hiểu một chút, nhưng tôi đã rất cảm động. Thực sự tuyệt vời.",
+        vi: "[Trả lời câu hỏi '昨日の映画はどうでしたか？' — chỉ gõ câu trả lời] Hơi khó một chút, nhưng tôi đã rất cảm động. Thực sự tuyệt vời.",
         hint: "ちょっと難しかったですが、感動しました。本当にすばらしかったです。",
         modelHtml: "ちょっと<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>感動<rt>かんどう</rt></ruby>しました。<ruby>本当<rt>ほんとう</rt></ruby>にすばらしかったです。",
         modelPlain: "ちょっと難しかったですが、感動しました。本当にすばらしかったです。",
@@ -1232,7 +1233,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "ar20", round: "Vòng 3 · Trải nghiệm & Xoay vỏ (Bài 8)",
-        vi: "[Cứu nguy phỏng vấn] Xin lỗi, câu hỏi lúc nãy em nghe chưa rõ lắm, anh/chị nói chậm lại một chút được không ạ? (đổi cách ngắn gọn: それ、何ですか)",
+        vi: "[Cứu nguy phỏng vấn lịch sự] Xin thất lễ, anh/chị có thể nói lại một lần nữa chậm hơn một chút được không ạ? (mở đầu bằng 恐れ入りますが…)",
         hint: "恐れ入りますが、もう一度ゆっくりお願いできますでしょうか。",
         modelHtml: "<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、もう<ruby>一度<rt>いちど</rt></ruby>ゆっくりお<ruby>願<rt>ねが</rt></ruby>いできますでしょうか。",
         modelPlain: "恐れ入りますが、もう一度ゆっくりお願いできますでしょうか。",

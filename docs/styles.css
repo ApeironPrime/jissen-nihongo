@@ -1112,6 +1112,11 @@ body.hide-furigana ruby:hover rt {
   line-height: 1.5;
 }
 
+.text-input.is-correction-input {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+}
+
 .prevocab-box {
   margin: 0 0 10px;
   padding: 9px 11px;
