@@ -85,6 +85,7 @@ body {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.6;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -102,6 +103,15 @@ body {
 
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tag,
+.timer-readout,
+.audio-time,
+.overall-pct,
+.data-table td {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Furigana */
@@ -227,6 +237,33 @@ body.hide-furigana ruby:hover rt {
   border: 1px solid var(--border);
   padding: 2px 7px;
   border-radius: 5px;
+}
+
+.next-day-pill {
+  appearance: none;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--cel-shadow-sm);
+}
+
+.next-day-pill:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.next-day-pill[hidden] {
+  display: none;
 }
 
 /* Segmented Tabs */
@@ -1115,6 +1152,23 @@ body.hide-furigana ruby:hover rt {
 .text-input.is-correction-input {
   border-color: var(--danger);
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+}
+
+.dict-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ca3-dict-input {
+  width: 100%;
+  min-width: 0;
+  font-size: 15.5px;
+  padding: 10px 12px;
+}
+
+.dict-input-row .btn {
+  align-self: flex-end;
 }
 
 .prevocab-box {

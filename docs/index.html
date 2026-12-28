@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JISSEN · Tiếng Nhật</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261228v19" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261228v19" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261228v19" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261228v20" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261228v20" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261228v20" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=20261228v19" />
+  <link rel="stylesheet" href="./styles.css?v=20261228v20" />
 </head>
 <body>
   <div id="sakura-layer" class="sakura-layer" aria-hidden="true"></div>
@@ -36,25 +36,26 @@
           <span aria-hidden="true">▾</span>
         </button>
         <span class="overall-pct mono" id="overall-progress-pct">0%</span>
+        <button class="next-day-pill mono" id="next-day-pill" type="button" hidden></button>
       </div>
 
       <nav class="ca-tabs" aria-label="4 Ca học trong ngày">
-        <button class="ca-tab is-active" data-ca="1" type="button">
+        <button class="ca-tab is-active" data-ca="1" type="button" aria-label="Ca 1 · Từ vựng (60 phút)">
           <span class="ca-tab-check" data-ca-check="1"></span>
           <span class="ca-tab-label">01 · Từ vựng</span>
           <span class="ca-tab-dur mono">60p</span>
         </button>
-        <button class="ca-tab" data-ca="2" type="button">
+        <button class="ca-tab" data-ca="2" type="button" aria-label="Ca 2 · Ngữ pháp (90 phút)">
           <span class="ca-tab-check" data-ca-check="2"></span>
           <span class="ca-tab-label">02 · Ngữ pháp</span>
           <span class="ca-tab-dur mono">90p</span>
         </button>
-        <button class="ca-tab" data-ca="3" type="button">
+        <button class="ca-tab" data-ca="3" type="button" aria-label="Ca 3 · Nghe và Nhại (60 phút)">
           <span class="ca-tab-check" data-ca-check="3"></span>
           <span class="ca-tab-label">03 · Nghe &amp; Nhại</span>
           <span class="ca-tab-dur mono">60p</span>
         </button>
-        <button class="ca-tab" data-ca="4" type="button">
+        <button class="ca-tab" data-ca="4" type="button" aria-label="Ca 4 · Phản xạ (30 phút)">
           <span class="ca-tab-check" data-ca-check="4"></span>
           <span class="ca-tab-label">04 · Phản xạ</span>
           <span class="ca-tab-dur mono">30p</span>
@@ -173,6 +174,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261228v19"></script>
+  <script src="./app.js?v=20261228v20"></script>
 </body>
 </html>

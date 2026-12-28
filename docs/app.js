@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261228v19";
+  const APP_VERSION = "20261228v20";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -63,8 +63,13 @@
       ca4Checks: {},
       timingsMs: { ca1Meaning: {}, ca1Reading: {}, ca2Drills: {}, ca4Reflex: {} },
       assists: { ca2Formula: {}, ca3ScriptPeek: {}, ca4Hint: {} },
+      activeSecondsByCa: { 1: 0, 2: 0, 3: 0, 4: 0 },
     },
   };
+
+  let lastInteractionAt = Date.now();
+  let passiveTimerInterval = null;
+  let dynamicKanjiPairs = [];
 
   const promptShownAt = { ca1m: Date.now(), ca1r: Date.now(), ca2d: Date.now(), ca4r: Date.now() };
 
@@ -485,51 +490,286 @@
       .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
   }
 
-  // Canonicalize common Kanji/orthography variants to Hiragana/digits for grading
-  // Ca 1 meaning, Ca 2 drills, Ca 3 dictation, and Ca 4 reflex (NEVER used for pure-Hiragana readingQuiz).
+  // Canonicalize common Kanji/orthography variants + Kanji numerals + Katakana to Hiragana/digits
+  // for grading Ca 1 meaning, Ca 2 drills, Ca 3 dictation, and Ca 4 reflex (NEVER used for pure-Hiragana readingQuiz).
+  const FIXED_NUMERAL_WORDS = [
+    ["一緒", "いっしょ"], ["一度", "いちど"], ["一番", "いちばん"], ["一昨日", "おととい"], ["一般", "いっぱん"],
+    ["一つ目", "1つめ"], ["二つ目", "2つめ"], ["三つ目", "3つめ"],
+    ["1つ目", "1つめ"], ["2つ目", "2つめ"], ["3つ目", "3つめ"],
+    ["ひとつめ", "1つめ"], ["ふたつめ", "2つめ"], ["みっつめ", "3つめ"],
+    ["一つ", "1つ"], ["二つ", "2つ"], ["三つ", "3つ"],
+    ["ひとつ", "1つ"], ["ふたつ", "2つ"], ["みっつ", "3つ"],
+    ["一人", "1にん"], ["二人", "2にん"], ["三人", "3にん"], ["四人", "4にん"],
+    ["ひとり", "1にん"], ["ふたり", "2にん"], ["さんにん", "3にん"], ["よにん", "4にん"],
+    ["一日中", "いちにちじゅう"], ["一日", "1にち"], ["ついたち", "1にち"],
+    ["四日", "4にち"], ["よっか", "4にち"], ["八日", "8にち"], ["ようか", "8にち"],
+    ["十日", "10にち"], ["とおか", "10にち"], ["十四日", "14にち"], ["じゅうよっか", "14にち"],
+    ["二十日", "20にち"], ["はつか", "20にち"], ["二十四日", "24にち"], ["にじゅうよっか", "24にち"],
+    ["二十歳", "20さい"], ["はたち", "20さい"], ["半年", "はんとし"],
+    ["にせんよねん", "2004ねん"], ["にせんろくねん", "2006ねん"],
+    ["じゅうにがつ", "12がつ"], ["じゅういちがつ", "11がつ"], ["じゅうがつ", "10がつ"],
+    ["くがつ", "9がつ"], ["はちがつ", "8がつ"], ["しちがつ", "7がつ"], ["ろくがつ", "6がつ"],
+    ["ごがつ", "5がつ"], ["しがつ", "4がつ"], ["さんがつ", "3がつ"], ["にがつ", "2がつ"], ["いちがつ", "1がつ"],
+    ["じゅうしちじ", "17じ"], ["じゅうにじ", "12じ"], ["じゅういちじ", "11じ"], ["じゅうじ", "10じ"],
+    ["いちじ", "1じ"], ["にじ", "2じ"], ["さんじ", "3じ"], ["よじ", "4じ"], ["ごじ", "5じ"],
+    ["ろくじ", "6じ"], ["しちじ", "7じ"], ["ななじ", "7じ"], ["はちじ", "8じ"], ["くじ", "9じ"],
+    ["さんじゅっぷん", "30ふん"], ["さんじっぷん", "30ふん"], ["にじゅっぷん", "20ふん"],
+    ["じゅうごふん", "15ふん"], ["じゅっぷん", "10ふん"], ["じっぷん", "10ふん"],
+    ["ごふん", "5ふん"], ["いっぷん", "1ふん"],
+    ["じゅっかい", "10かい"], ["きゅうかい", "9かい"], ["はっかい", "8かい"], ["ななかい", "7かい"],
+    ["ろっかい", "6かい"], ["ごかい", "5かい"], ["よんかい", "4かい"], ["さんかい", "3かい"],
+    ["にかい", "2かい"], ["いっかい", "1かい"],
+    ["はっぴゃくえん", "800えん"], ["ごひゃくえん", "500えん"],
+    ["いちねん", "1ねん"], ["にねん", "2ねん"],
+  ];
+
+  const KANJI_DIGIT_MAP = {
+    "〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+  };
+  const KANJI_MULT_MAP = { "十": 10, "百": 100, "千": 1000 };
+
+  function kanjiNumeralsToDigits(str) {
+    return str.replace(/[〇零一二三四五六七八九十百千]+/g, (seq) => {
+      if (/^[〇零一二三四五六七八九]+$/.test(seq)) {
+        return seq.split("").map((ch) => String(KANJI_DIGIT_MAP[ch])).join("");
+      }
+      let total = 0;
+      let cur = 0;
+      for (const ch of seq) {
+        if (ch in KANJI_DIGIT_MAP) {
+          cur = KANJI_DIGIT_MAP[ch];
+        } else if (ch in KANJI_MULT_MAP) {
+          const mult = KANJI_MULT_MAP[ch];
+          total += (cur === 0 ? 1 : cur) * mult;
+          cur = 0;
+        }
+      }
+      total += cur;
+      return String(total);
+    });
+  }
+
   const KANJI_KANA_EQUIV = [
     ["優しい", "やさしい"], ["優し", "やさし"],
     ["綺麗", "きれい"], ["賑やか", "にぎやか"],
     ["下さい", "ください"], ["頂く", "いただく"], ["頂け", "いただけ"],
     ["貰う", "もらう"], ["貰え", "もらえ"],
     ["事", "こと"], ["所", "ところ"],
-    ["一緒", "いっしょ"], ["色々", "いろいろ"],
-    ["沢山", "たくさん"], ["是非", "ぜひ"],
+    ["色々", "いろいろ"], ["沢山", "たくさん"], ["是非", "ぜひ"],
     ["可愛い", "かわいい"], ["可愛", "かわい"],
     ["素晴らし", "すばらし"], ["面白", "おもしろ"], ["美味し", "おいし"],
     ["寝坊", "ねぼう"], ["間違え", "まちがえ"],
     ["出来", "でき"], ["分か", "わか"], ["判", "わか"],
     ["友達", "ともだち"], ["友だち", "ともだち"],
     ["子供", "こども"], ["子ども", "こども"],
-    ["一つ目", "1つめ"], ["二つ目", "2つめ"], ["三つ目", "3つめ"],
-    ["1つ目", "1つめ"], ["2つ目", "2つめ"], ["3つ目", "3つめ"],
-    ["ひとつめ", "1つめ"], ["ふたつめ", "2つめ"], ["みっつめ", "3つめ"],
-    ["一人", "1にん"], ["二人", "2にん"], ["三人", "3にん"], ["四人", "4にん"],
-    ["1人", "1にん"], ["2人", "2にん"], ["3人", "3にん"], ["4人", "4にん"],
-    ["ひとり", "1にん"], ["ふたり", "2にん"], ["さんにん", "3にん"], ["よにん", "4にん"],
     ["今日", "きょう"], ["明日", "あした"], ["昨日", "きのう"], ["今度", "こんど"],
     ["時間", "じかん"], ["場所", "ばしょ"], ["電車", "でんしゃ"],
     ["受付", "うけつけ"], ["改札", "かいさつ"], ["集合", "しゅうごう"],
     ["案内", "あんない"], ["待ち合わせ", "まちあわせ"], ["打ち合わせ", "うちあわせ"],
     ["遅れ", "おくれ"], ["迷っ", "まよっ"], ["迷う", "まよう"],
     ["止ま", "とま"], ["着き", "つき"], ["着く", "つく"],
-    ["急い", "いそい"], ["急ぐ", "いそぐ"],
+    ["急い", "いそい"], ["急ぐ", "いそぐ"], ["早い", "はやい"], ["早く", "はやく"],
     ["事故", "じこ"], ["渋滞", "じゅうたい"],
     ["試合", "しあい"], ["食事", "しょくじ"], ["買い物", "かいもの"],
     ["動物園", "どうぶつえん"], ["博物館", "はくぶつかん"], ["展覧会", "てんらんかい"],
     ["映画", "えいが"], ["野球", "やきゅう"],
     ["感動", "かんどう"], ["難し", "むずかし"], ["楽し", "たのし"],
     ["登り", "のぼり"], ["登っ", "のぼっ"], ["登る", "のぼる"],
-    ["住み", "すみ"], ["人", "ひと"],
-    ["後で", "あとで"], ["前に", "まえに"],
+    ["住み", "すみ"], ["住む", "すむ"],
+    ["その後", "そのあと"], ["の後で", "のあとで"], ["の後", "のあと"], ["後で", "あとで"],
+    ["の前に", "のまえに"], ["の前に", "のまえに"], ["前に", "まえに"], ["の前", "のまえ"],
+    ["行く", "いく"], ["行き", "いき"], ["行っ", "いっ"], ["行か", "いか"], ["行け", "いけ"], ["行こ", "いこ"],
+    ["来る", "くる"], ["来ます", "きます"], ["来まし", "きまし"], ["来て", "きて"], ["来た", "きた"], ["来ない", "こない"], ["来ましょ", "きましょ"],
+    ["見に行く", "みにいく"], ["見る", "みる"], ["見せて", "みせて"], ["見せ", "みせ"], ["見ま", "みま"], ["見て", "みて"], ["見た", "みた"],
+    ["食べる", "たべる"], ["食べ", "たべ"],
+    ["飲む", "のむ"], ["飲ん", "のん"], ["飲み", "のみ"],
+    ["読む", "よむ"], ["読ん", "よん"], ["読み", "よみ"],
+    ["書く", "かく"], ["書い", "かい"], ["書き", "かき"],
+    ["聞く", "きく"], ["聞い", "きい"], ["聞き", "きき"],
+    ["話す", "はなす"], ["話し", "はなし"],
+    ["教える", "おしえる"], ["教え", "おしえ"],
+    ["覚える", "おぼえる"], ["覚え", "おぼえ"],
+    ["使う", "つかう"], ["使っ", "つかっ"], ["使い", "つかい"],
+    // NOTE: Never map 買った -> かった so IME mistake 難し買ったです stays caught!
+    ["買う", "かう"], ["買い", "かい"], ["買います", "かいます"], ["買いました", "かいました"], ["買って", "かって"],
+    ["持つ", "もつ"], ["持っ", "もっ"], ["持ち", "もち"],
+    ["待つ", "まつ"], ["待っ", "まっ"], ["待ち", "まち"],
+    ["貸す", "かす"], ["貸し", "かし"],
+    ["払う", "はらう"], ["払っ", "はらっ"], ["払い", "はらい"],
+    ["通う", "かよう"], ["通っ", "かよっ"],
+    ["知る", "しる"], ["知っ", "しっ"], ["知り", "しり"],
+    ["言う", "いう"], ["言っ", "いっ"], ["言い", "いい"],
+    ["思う", "おもう"], ["思っ", "おもっ"],
+    ["出る", "でる"], ["出ま", "でま"], ["出た", "でた"], ["出て", "でて"],
+    ["入る", "はいる"], ["入っ", "はいっ"], ["入り", "はいり"],
+    ["帰る", "かえる"], ["帰っ", "かえっ"], ["帰り", "かえり"],
+    ["起きる", "おきる"], ["起き", "おき"],
+    ["働く", "はたらく"], ["働い", "はたらい"], ["働き", "はたらき"],
+    ["探す", "さがす"], ["探し", "さがし"],
+    ["頼む", "たのむ"], ["頼ん", "たのん"],
+    ["手伝う", "てつだう"], ["手伝っ", "てつだっ"], ["手伝い", "てつだい"],
+    ["始まる", "はじまる"], ["始まっ", "はじまっ"], ["始まり", "はじまり"],
+    ["始める", "はじめる"], ["始め", "はじめ"],
+    ["調べる", "しらべる"], ["調べ", "しらべ"],
+    ["学ぶ", "まなぶ"], ["学ん", "まなん"], ["学び", "まなび"],
+    ["空いて", "あいて"], ["空い", "あい"],
+    ["似て", "にて"], ["違う", "ちがう"], ["違っ", "ちがっ"], ["違い", "ちがい"],
+    ["読み方", "よみかた"], ["書き方", "かきかた"], ["使い方", "つかいかた"], ["行き方", "いきかた"], ["やり方", "やりかた"], ["し方", "しかた"],
+    ["勉強", "べんきょう"], ["練習", "れんしゅう"], ["説明", "せつめい"], ["確認", "かくにん"], ["相談", "そうだん"],
+    ["参加", "さんか"], ["連絡", "れんらく"], ["報告", "ほうこく"], ["質問", "しつもん"], ["開発", "かいはつ"],
+    ["設計", "せっけい"], ["実装", "じっそう"], ["修正", "しゅうせい"], ["用意", "ようい"], ["教室", "きょうしつ"],
+    ["公民館", "こうみんかん"], ["書類", "しょるい"], ["教科書", "きょうかしょ"], ["自信", "じしん"], ["興味", "きょうみ"],
+    ["必要", "ひつよう"], ["無料", "むりょう"], ["道具", "どうぐ"], ["意味", "いみ"], ["母語", "ぼご"],
+    ["技術", "ぎじゅつ"], ["資料", "しりょう"], ["経験", "けいけん"], ["文法", "ぶんぽう"], ["発音", "はつおん"],
+    ["文字", "もじ"], ["会話", "かいわ"], ["得意", "とくい"], ["苦手", "にがて"], ["簡単", "かんたん"],
+    ["大変", "たいへん"], ["高校", "こうこう"], ["大学", "だいがく"], ["学校", "がっこう"], ["会社", "かいしゃ"],
+    ["仕事", "しごと"], ["先生", "せんせい"], ["毎週", "まいしゅう"], ["毎月", "まいつき"], ["午前", "ごぜん"],
+    ["午後", "ごご"], ["全部", "ぜんぶ"], ["親切", "しんせつ"], ["最初", "さいしょ"],
+    ["自分", "じぶん"], ["日本語", "にほんご"], ["英語", "えいご"], ["モンゴル語", "もんごるご"], ["ベトナム語", "べとなむご"],
+    ["漢字", "かんじ"], ["書道", "しょどう"], ["合気道", "あいきどう"], ["料理", "りょうり"], ["体験", "たいけん"],
+    ["富士山", "ふじさん"], ["日本", "にほん"], ["東京", "とうきょう"], ["障害", "しょうがい"], ["納期", "のうき"],
+    ["門", "もん"], ["朝", "あさ"], ["夜", "よる"], ["週", "しゅう"], ["人", "ひと"], ["私", "わたし"],
   ];
+
+  // Exclude homophones/single kanji where auto-mapping from ruby could accidentally mask real IME errors
+  const DYNAMIC_KANJI_BLOCKLIST = new Set(["買", "買った", "速", "速い", "速く", "内容", "稼働", "詠", "詠んだ", "間", "人", "日", "月", "年", "時", "分", "回", "円", "歳"]);
+
+  function rebuildDynamicKanjiMap() {
+    const map = new Map();
+    for (const [k, v] of KANJI_KANA_EQUIV) map.set(k, v);
+    const seenTexts = new Set();
+    const walk = (node) => {
+      if (!node) return;
+      if (typeof node === "string") {
+        if (node.includes("<ruby>") && !seenTexts.has(node)) {
+          seenTexts.add(node);
+          const re = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
+          let m;
+          while ((m = re.exec(node)) !== null) {
+            const base = m[1].trim();
+            const rt = m[2].trim();
+            if (
+              base.length >= 2 &&
+              rt.length >= 1 &&
+              hasKanji(base) &&
+              !hasKanji(rt) &&
+              !/^[a-zA-Z0-9]+$/.test(base) &&
+              !DYNAMIC_KANJI_BLOCKLIST.has(base) &&
+              !map.has(base)
+            ) {
+              map.set(base, rt);
+            }
+          }
+        }
+        return;
+      }
+      if (Array.isArray(node)) {
+        node.forEach(walk);
+      } else if (typeof node === "object") {
+        Object.values(node).forEach(walk);
+      }
+    };
+    walk(DATA);
+    dynamicKanjiPairs = Array.from(map.entries()).sort((a, b) => b[0].length - a[0].length);
+  }
+
+  function katakanaToHiragana(str) {
+    return str.replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+  }
 
   function normalizeJpEquiv(str) {
     let s = normalizeJp(str);
-    for (const [from, to] of KANJI_KANA_EQUIV) {
+    // 1. Replace fixed numeral words before converting kanji numerals
+    for (const [from, to] of FIXED_NUMERAL_WORDS) {
       if (s.includes(from)) s = s.split(from).join(to);
     }
+    // 2. Convert kanji numerals (e.g. 八 -> 8, 三十 -> 30, 八百 -> 800, 二〇〇六 -> 2006)
+    s = kanjiNumeralsToDigits(s);
+    // 3. Convert numeric counters attached directly to digits (leaving standalone kanji intact)
+    s = s
+      .replace(/(\d+)時間/g, "$1じかん")
+      .replace(/(\d+)年間/g, "$1ねんかん")
+      .replace(/(\d+)年/g, "$1ねん")
+      .replace(/(\d+)月/g, "$1がつ")
+      .replace(/(\d+)日/g, "$1にち")
+      .replace(/(\d+)時/g, "$1じ")
+      .replace(/(\d+)半/g, "$1はん")
+      .replace(/(\d+)分/g, "$1ふん")
+      .replace(/(\d+)ぷん/g, "$1ふん")
+      .replace(/(\d+)回/g, "$1かい")
+      .replace(/(\d+)円/g, "$1えん")
+      .replace(/(\d+)歳/g, "$1さい")
+      .replace(/(\d+)人/g, "$1にん")
+      .replace(/(\d+)間/g, "$1かん");
+    // 4. Canonicalize longest-first Kanji <-> Kana pairs (static + dynamic from current day's ruby)
+    const pairs = dynamicKanjiPairs.length ? dynamicKanjiPairs : KANJI_KANA_EQUIV;
+    for (const [from, to] of pairs) {
+      if (s.includes(from)) s = s.split(from).join(to);
+    }
+    // 5. Fold Katakana to Hiragana while preserving long vowel mark ー
+    s = katakanaToHiragana(s);
     return s;
+  }
+
+  function detectGlobalJapaneseTraps(raw) {
+    const t = String(raw || "").trim();
+    if (!t) return [];
+    const warnings = [];
+    const halfDigits = t.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+
+    // 1. Invalid month (>12 or 0)
+    const monthRe = /(\d+)\s*月/g;
+    let mm;
+    while ((mm = monthRe.exec(halfDigits)) !== null) {
+      const mVal = Number(mm[1]);
+      if (mVal === 0 || mVal > 12) {
+        warnings.push(`Không tồn tại tháng ${mVal} (${mVal}月)! Tiếng Nhật viết theo thứ tự Năm (年) → Tháng (月) → Ngày (日), vd: 2006年10月14日.`);
+        break;
+      }
+    }
+    // 2. Invalid day (>31 or 0)
+    const dayRe = /(\d+)\s*日(?!間)/g;
+    let dm;
+    while ((dm = dayRe.exec(halfDigits)) !== null) {
+      const dVal = Number(dm[1]);
+      if (dVal === 0 || dVal > 31) {
+        warnings.push(`Ngày trong tháng chỉ từ 1日 đến 31日!`);
+        break;
+      }
+    }
+    // 3. Extra に between month and day
+    if (/\d+\s*月\s*に\s*\d+\s*日/.test(halfDigits) || /[一二三四五六七八九十]+\s*月\s*に\s*[一二三四五六七八九十]+\s*日/.test(halfDigits)) {
+      warnings.push("Cụm Tháng + Ngày là một danh từ liền mạch — KHÔNG chèn trợ từ「に」vào giữa (viết đúng: 10月14日)!");
+    }
+    // 4. Forgot to drop い before かった
+    if (/いかったです|いかったですが|いかった。|いかった$|いかった[^\w\u3040-\u309f]/.test(halfDigits)) {
+      warnings.push("Sai chia quá khứ tính từ い! BẮT BUỘC bỏ「い」trước khi thêm「かった」(vd: 難しかった / かわいかった, cấm viết いかった)!");
+    }
+    // 5. IME typo 買った for adjective past -かった (exclude verb 買う with preceding particle)
+    const kattaMatches = halfDigits.match(/[^\s。、]買った(?:です|ですが)/g) || [];
+    for (const seg of kattaMatches) {
+      const lead = seg[0];
+      if (!"をがでにもと".includes(lead)) {
+        warnings.push("Lỗi bộ gõ Kanji! Đuôi quá khứ tính từ「〜かった」phải viết bằng Hiragana, KHÔNG đổi sang chữ Hán「買った」(đã mua)!");
+        break;
+      }
+    }
+    // 6. Extra ので between nouns
+    if (/(人|私|会社|大学|高校)ので[ァ-ヶー一-龯]/.test(halfDigits)) {
+      warnings.push("Danh từ bổ nghĩa danh từ chỉ dùng「の」(vd: 4人のチーム / 3人のインターン), không dùng「ので」!");
+    }
+    // 7. Using を with intransitive 始まる
+    if (/を始まり|を始まっ|を始まる/.test(halfDigits)) {
+      warnings.push("「始まる」là TỰ ĐỘNG TỪ nên phải đi với「が」(イベントが始まります). Muốn dùng「を」phải đổi sang tha động từ「始める」!");
+    }
+    // 8. Double き in 来きます
+    if (/来き(ます|ました|ません|ましょう)/.test(halfDigits)) {
+      warnings.push("Dư chữ「き」! Chữ「来」trong「来ます」đã mang âm き rồi → viết đúng là「来ます」(và nếu bạn đi tới chỗ người nghe đang đợi thì dùng「行きます」)!");
+    }
+    return warnings;
   }
 
   function isJpMatch(inputStr, acceptedStr) {
@@ -558,6 +798,7 @@
     const t = (str || "").trim();
     const minLen = (po && po.minLength) || 8;
     if (t.length < minLen || !hasJapaneseChars(t)) return false;
+    if (currentDayNum >= 4 && detectGlobalJapaneseTraps(t).length > 0) return false;
     if (po && Array.isArray(po.traps)) {
       for (const trapPattern of po.traps) {
         if (trapPattern && t.includes(trapPattern)) return false;
@@ -647,6 +888,10 @@
     if (!t) return "";
     const minLen = (po && po.minLength) || 8;
     if (!hasJapaneseChars(t)) return "Cần gõ bằng tiếng Nhật.";
+    if (currentDayNum >= 4) {
+      const globalTraps = detectGlobalJapaneseTraps(t);
+      if (globalTraps.length > 0) return globalTraps[0];
+    }
     if (po && Array.isArray(po.traps)) {
       for (const trapPattern of po.traps) {
         if (trapPattern && t.includes(trapPattern)) {
@@ -2575,8 +2820,8 @@
                     : ""
                 }
                 <p class="drill-hint" style="margin-bottom:8px">${tr.dictationPrompt}</p>
-                <div class="input-row">
-                  <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật..." autocomplete="off" />
+                <div class="input-row dict-input-row">
+                  <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật (số thường, số Hán, Kanji hoặc Hiragana đều được)..." autocomplete="off" />
                   <button id="ca3-dict-submit" class="btn btn-primary" type="button">Kiểm tra</button>
                 </div>
                 ${
@@ -2900,9 +3145,11 @@
     const poTotal = DATA.grammarSession.personalOutputs.length;
     const trackTotal = DATA.listeningSession.tracks.length;
     const reflexTotal = DATA.reflexSession.drills.length;
+    const activeSec = (tel.activeSecondsByCa && typeof tel.activeSecondsByCa === "object") ? tel.activeSecondsByCa : {};
+    const totalActiveMin = Math.round(([1, 2, 3, 4].reduce((s, k) => s + (Number(activeSec[k]) || 0), 0)) / 60);
     return [
       `=== BÁO CÁO HOÀN THÀNH NGÀY ${dayPad} / ${totalDays} (SIÊU CỨNG N3 XONG 30/06 → 01/07 BẬT N2 REAL T12/2027) ===`,
-      `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục) | App: ${APP_VERSION}`,
+      `Tổng tiến độ: ${comp.pct}% (${comp.done}/${comp.total} mục) | App: ${APP_VERSION} | Thời gian học thật: ${totalActiveMin}p`,
       `- Ca 1 (Từ vựng ${meaningTotal} nhớ nghĩa + ${readingTotal} đọc âm): ${comp.counts[1]} (Flashcard đã xem: ${state.vocab.studiedIds.length}/${deckTotal})`,
       `- Ca 2 (Ngữ pháp ${drillTotal} câu + ${poTotal} câu cá nhân): ${comp.counts[2]} | TB phản xạ: ${avgCa2Ms ? (avgCa2Ms / 1000).toFixed(1) + "s" : "-"} | Mở công thức: ${fAssists} lần`,
       `- Ca 3 (Nghe & Chép chính tả ${trackTotal} Track): ${comp.counts[3]} | Mở Script trước: ${sPeeks} lần`,
@@ -2940,6 +3187,7 @@
       dayTitle: DATA?.meta?.dayTitle || "",
       completion: computeCompletion(),
       timerElapsedSecondsByCa: elapsedByCa,
+      activeStudySecondsByCa: tel.activeSecondsByCa || { 1: 0, 2: 0, 3: 0, 4: 0 },
       vocabStudiedCount: state.vocab.studiedIds.length,
       assists: {
         ca2Formula: assists.ca2Formula || {},
@@ -3174,6 +3422,11 @@
       for (const trap of current.traps || []) {
         if (raw.includes(trap.pattern)) reflexTrapWarnings.push(trap.msg);
       }
+      if (currentDayNum >= 4) {
+        for (const msg of detectGlobalJapaneseTraps(raw)) {
+          if (!reflexTrapWarnings.includes(msg)) reflexTrapWarnings.push(msg);
+        }
+      }
 
       recordResponseTime("ca4Reflex", current.id, promptShownAt.ca4r);
       const missingGroups = (current.requiredGroups || []).filter(
@@ -3342,10 +3595,52 @@
     reflexTrapWarnings = [];
     reflexMissingHint = "";
     setSenpaiKind(`ca${caNum}`);
+    syncUrlParams();
     persistState();
     updateHeaderProgress();
     renderTimer();
     renderCurrentCa();
+  }
+
+  function syncUrlParams() {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("day", String(currentDayNum));
+      u.searchParams.set("ca", String(state.activeCa || 1));
+      window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (_) {}
+  }
+
+  function updateNextDayPill() {
+    const pill = document.getElementById("next-day-pill");
+    if (!pill) return;
+    const maxDay = availableDays.reduce((m, d) => Math.max(m, d.day), currentDayNum);
+    if (currentDayNum < maxDay) {
+      pill.hidden = false;
+      pill.textContent = `Ngày ${String(maxDay).padStart(2, "0")} mới →`;
+      pill.onclick = () => switchDay(maxDay);
+    } else {
+      pill.hidden = true;
+      pill.onclick = null;
+    }
+  }
+
+  function startPassiveStudyTimer() {
+    if (passiveTimerInterval) return;
+    const bump = () => {
+      lastInteractionAt = Date.now();
+    };
+    ["keydown", "click", "input"].forEach((ev) =>
+      document.addEventListener(ev, bump, { passive: true })
+    );
+    passiveTimerInterval = setInterval(() => {
+      if (!DATA || document.hidden) return;
+      if (Date.now() - lastInteractionAt >= 180000) return;
+      const store = ensureTelemetryBucket("activeSecondsByCa");
+      const ca = state.activeCa || 1;
+      store[ca] = (Number(store[ca]) || 0) + 5;
+      if (store[ca] % 30 === 0) persistState();
+    }, 5000);
   }
 
   function renderRoadmapModal() {
@@ -3431,11 +3726,14 @@
 
     currentDayNum = dayNum;
     DATA = await loadDayScript(dayNum, entry.file);
+    rebuildDynamicKanjiMap();
     await loadState(dayNum, null);
     rebuildQueues();
     lastEvoStage = getPartnerPokemon(computeCompletion().pct).stage;
     setSenpaiKind(`ca${state.activeCa || 1}`);
     updateDayLabel();
+    updateNextDayPill();
+    syncUrlParams();
     renderRoadmapModal();
     updateHeaderProgress();
     renderTimer();
@@ -3580,13 +3878,31 @@
   async function init() {
     const manifest = await loadDaysManifest();
     const prefs = manifest.prefs || {};
-    const desiredDay = Number(prefs.lastActiveDay) || 1;
+    const params = new URLSearchParams(window.location.search);
+    const urlDay = Number(params.get("day"));
+    const urlCa = Number(params.get("ca"));
+
+    const maxDay = availableDays.reduce((m, d) => Math.max(m, d.day), 1);
+    let desiredDay = Number(prefs.lastActiveDay) || 1;
+    if (urlDay >= 1 && availableDays.some((d) => d.day === urlDay)) {
+      desiredDay = urlDay;
+    } else if (!urlDay) {
+      const prevEntry = availableDays.find((d) => d.day === desiredDay);
+      if (prevEntry && prevEntry.summary && prevEntry.summary.pct >= 100 && desiredDay < maxDay) {
+        desiredDay = maxDay;
+      }
+    }
+
     const targetEntry =
       availableDays.find((d) => d.day === desiredDay) || availableDays[0];
 
     currentDayNum = targetEntry.day;
     DATA = await loadDayScript(currentDayNum, targetEntry.file);
+    rebuildDynamicKanjiMap();
     await loadState(currentDayNum, prefs);
+    if (urlCa >= 1 && urlCa <= 4) {
+      state.activeCa = urlCa;
+    }
     rebuildQueues();
     lastEvoStage = getPartnerPokemon(computeCompletion().pct).stage;
     applyTheme();
@@ -3595,8 +3911,11 @@
     applySakura();
     setSenpaiKind(`ca${state.activeCa || 1}`);
     updateDayLabel();
+    updateNextDayPill();
+    syncUrlParams();
     renderRoadmapModal();
     bindGlobalControls();
+    startPassiveStudyTimer();
     updateHeaderProgress();
     renderTimer();
     renderCurrentCa();
