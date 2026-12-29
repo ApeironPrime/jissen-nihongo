@@ -867,6 +867,7 @@ body.hide-furigana ruby:hover rt {
 .autopsy-jp {
   font-size: 14.5px;
   font-weight: 500;
+  line-height: 2.05;
 }
 
 .autopsy-why {

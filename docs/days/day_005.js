@@ -479,28 +479,49 @@ window.JISSEN_DAYS[5] = {
       { label: "NHỜ VẢ & ĐỀ NGHỊ GIÚP", particle: "V-てもらえませんか / V-ましょうか", anchor: true, example: "教えてもらえませんか" }
     ],
 
-    autopsiesTitle: "2. Giải Phẫu 3 Cụm Lỗi Thật Từ File Telemetry Ngày 04",
+    autopsiesTitle: "2. Giải Phẫu 6 Lỗi Thật Từ Bài Làm Ngày 04",
     autopsies: [
       {
-        bad: "p1: 2006年14月10日生まれです / ar1: 2004年5月に20日生まれです",
+        bad: "2006年14月10日生まれです。",
         good: "2006<ruby>年<rt>ねん</rt></ruby>10<ruby>月<rt>がつ</rt></ruby>14<ruby>日<rt>か</rt></ruby><ruby>生<rt>う</rt></ruby>まれです。<ruby>今<rt>いま</rt></ruby>、<ruby>二十歳<rt>はたち</rt></ruby>です。",
         goodPlain: "2006年10月14日生まれです。今、二十歳です。",
         explain:
-          "LỖI TỬ THẦN PHỎNG VẤN: viết 14月10日 là bê nguyên trật tự Việt (ngày trước tháng sau)! Tiếng Nhật BẮT BUỘC đi từ LỚN → NHỎ: 年 → 月 → 日 liền mạch, TUYỆT ĐỐI KHÔNG chèn に giữa tháng và ngày. Đọc chuẩn: にせんろくねん・じゅうがつ・じゅうよっか."
+          "Viết 14月10日 là bê nguyên trật tự Việt (ngày trước tháng sau). Tiếng Nhật BẮT BUỘC đi từ LỚN → NHỎ: 年 → 月 → 日 liền mạch, KHÔNG chèn に giữa tháng với ngày (như 5月に20日). Đọc chuẩn: にせんろくねん・じゅうがつ・じゅうよっか。"
       },
       {
-        bad: "tr10: かわいいかったです / tr11: 難しい買ったです / ar19: 感動したいです",
-        good: "かわいかったです。 / ちょっと<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>感動<rt>かんどう</rt></ruby>しました。",
-        goodPlain: "かわいかったです。ちょっと難しかったですが、感動しました。",
+        bad: "ちょっと難しい買ったですが、感動したいです。",
+        good: "ちょっと<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>感動<rt>かんどう</rt></ruby>しました。",
+        goodPlain: "ちょっと難しかったですが、感動しました。",
         explain:
-          "2 lỗi chí mạng ở tính từ い & thì: (1) Bắt buộc BỎ い cuối trước khi gắn かった (KHÔNG viết いかった). (2) Cấm bấm Space đổi かった thành chữ Hán 買った (đã mua)! (3) 'Đã cảm động' là 感動しました, không phải 感動したいです (muốn cảm động)."
+          "3 lỗi trong 1 câu: (1) Tính từ い chia quá khứ phải BỎ い trước khi gắn かった (tương tự: かわいかったです, KHÔNG viết かわいいかったです). (2) Không bấm Space đổi かった thành chữ Hán 買った (đã mua). (3) 'Đã cảm động' là 感動しました, không phải 感動したいです (muốn cảm động)."
       },
       {
-        bad: "ar2: 三人ので / ar7: イベントを始まります / ar14: 富士山が登った / ar10: いそいで来きます",
-        good: "3<ruby>人<rt>にん</rt></ruby>のインターン · イベントが<ruby>始<rt>はじ</rt></ruby>まります · <ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>った · <ruby>急<rt>いそ</rt></ruby>いで<ruby>行<rt>い</rt></ruby>きます",
-        goodPlain: "イベントが始まります。富士山に登りました。今から急いで行きます。",
+        bad: "午後、10日の5時にイベントを始まります。",
+        good: "10<ruby>日<rt>か</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>5<ruby>時<rt>じ</rt></ruby>にイベントが<ruby>始<rt>はじ</rt></ruby>まります。",
+        goodPlain: "10日の午後5時にイベントが始まります。",
         explain:
-          "4 lỗi trợ từ & động từ gốc N4: (1) Danh từ + の + Danh từ (không dùng ので). (2) 始まる là TỰ động từ đi với が (イベントが始まります); tha động từ 始める mới đi với を (会議を始めます). (3) Đích đến/leo lên/tới ga dùng に (富士山に登る・駅に着く). (4) 'Đi tới chỗ người nghe' là 行きます (KHÔNG 来ます), và 来 đã đọc き nên cấm viết dư 来きます!"
+          "始まる là TỰ động từ nên bắt buộc đi với が (イベントが始まります); tha động từ 始める mới đi với を (会議を始めます). Thứ tự thời gian cũng phải đi từ lớn → nhỏ: 10日の午後5時。"
+      },
+      {
+        bad: "富士山が登ったことがありますか。",
+        good: "<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ったことがありますか。",
+        goodPlain: "富士山に登ったことがありますか。",
+        explain:
+          "Động từ chỉ đích đến/điểm leo lên như 登る và 着く đi với trợ từ に (富士山に登る・駅に着く), không dùng が hay で。"
+      },
+      {
+        bad: "今からいそいで来きます。",
+        good: "<ruby>今<rt>いま</rt></ruby>から<ruby>急<rt>いそ</rt></ruby>いで<ruby>行<rt>い</rt></ruby>きます。",
+        goodPlain: "今から急いで行きます。",
+        explain:
+          "Đi từ chỗ mình tới chỗ người nghe phải dùng 行きます (không dùng 来ます). Ngoài ra, chữ 来 trong 来ます đã mang âm き sẵn nên tuyệt đối không viết dư 来きます。"
+      },
+      {
+        bad: "三人のでインターンは大変でしたが、いい経験になりました。",
+        good: "3<ruby>人<rt>にん</rt></ruby>のインターンは<ruby>大変<rt>たいへん</rt></ruby>でしたが、いい<ruby>経験<rt>けいけん</rt></ruby>になりました。",
+        goodPlain: "3人のインターンは大変でしたが、いい経験になりました。",
+        explain:
+          "Khi nối danh từ bổ nghĩa danh từ (N1 の N2), chỉ dùng trợ từ の (3人のインターン / 4人のチーム), không ghép chồng thành ので。"
       }
     ],
 
