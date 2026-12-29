@@ -1058,11 +1058,11 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar3", round: "Vòng 1 · Vá đứt gốc 5 cụm lỗi Ngày 04",
-        vi: "Buổi học hôm qua hơi khó một chút, nhưng giảng viên rất thân thiện.",
-        hint: "昨日の授業はちょっと難しかったですが、先生はとても親切でした。(tránh いかった & 買った!)",
-        modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>はちょっと<ruby>難<rt>むずか</rt></ruby>しかったですが、<ruby>先生<rt>せんせい</rt></ruby>はとても<ruby>親切<rt>しんせつ</rt></ruby>でした。",
-        modelPlain: "昨日の授業はちょっと難しかったですが、先生はとても親切でした。",
-        requiredGroups: [["きのう", "昨日"], ["むずかしかった", "難しかった"], ["せんせい", "先生"], ["しんせつでした", "親切でした"]],
+        vi: "Bài kiểm tra hôm qua hơi khó một chút, nhưng rất thú vị.",
+        hint: "昨日のテストはちょっと難しかったですが、とてもおもしろかったです。",
+        modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>のテストはちょっと<ruby>難<rt>むずか</rt></ruby>しかったですが、とてもおもしろかったです。",
+        modelPlain: "昨日のテストはちょっと難しかったですが、とてもおもしろかったです。",
+        requiredGroups: [["きのう", "昨日"], ["むずかしかった", "難しかった"], ["おもしろかった", "面白かった"]],
         traps: [
           { pattern: "難しいかった", msg: "Bỏ い trước khi thêm かった → 難しかった!" },
           { pattern: "買ったです", msg: "Lỗi IME: không đổi かった thành chữ Hán 買った!" }
@@ -1070,13 +1070,12 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar4", round: "Vòng 1 · Vá đứt gốc 5 cụm lỗi Ngày 04",
-        vi: "Bây giờ tôi đi vội tới phòng họp đây. Bạn dẫn đường giúp tôi tới đó được không?",
-        hint: "今から会議室に急いで行きます。そこまで案内してもらえませんか。",
-        modelHtml: "<ruby>今<rt>いま</rt></ruby>から<ruby>会議室<rt>かいぎしつ</rt></ruby>に<ruby>急<rt>いそ</rt></ruby>いで<ruby>行<rt>い</rt></ruby>きます。そこまで<ruby>案内<rt>あんない</rt></ruby>してもらえませんか。",
-        modelPlain: "今から会議室に急いで行きます。そこまで案内してもらえませんか。",
-        requiredGroups: [["いまから", "今から"], ["いそいで", "急いで"], ["いきます", "行きます"], ["あんない", "案内"], ["もらえませんか", "いただけませんか"]],
+        vi: "Xin lỗi, bây giờ tôi đi vội tới quầy lễ tân ngay.",
+        hint: "すみません、今から受付に急いで行きます。",
+        modelHtml: "すみません、<ruby>今<rt>いま</rt></ruby>から<ruby>受付<rt>うけつけ</rt></ruby>に<ruby>急<rt>いそ</rt></ruby>いで<ruby>行<rt>い</rt></ruby>きます。",
+        modelPlain: "すみません、今から受付に急いで行きます。",
+        requiredGroups: [["いまから", "今から"], ["うけつけ", "受付"], ["いそいで", "急いで"], ["いきます", "行きます"]],
         traps: [
-          { pattern: "内容して", msg: "Chọn nhầm chữ Hán! Dẫn đường là 案内 (あんない), không phải 内容 (nội dung)!" },
           { pattern: "来きます", msg: "Dư chữ き và sai hướng! Đi tới chỗ người nghe dùng 行きます." }
         ]
       },
@@ -1095,11 +1094,11 @@ window.JISSEN_DAYS[5] = {
       // Vòng 2: Phản xạ Bài 9 + công sở IT
       {
         id: "ar6", round: "Vòng 2 · Bài 9 & Công sở IT",
-        vi: "Bạn học tiếng Nhật bằng cách nào? — Tôi tự mình học bằng ứng dụng và sách.",
-        hint: "アプリと本で自分で勉強しました。",
-        modelHtml: "アプリと<ruby>本<rt>ほん</rt></ruby>で、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>しました。",
-        modelPlain: "アプリと本で、自分で勉強しました。",
-        requiredGroups: [["あぷり", "アプリ"], ["ほんで", "本で", "アプリで"], ["じぶんで", "自分で"], ["べんきょう", "勉強"]],
+        vi: "Tôi đã tự mình học tiếng Nhật bằng ứng dụng.",
+        hint: "アプリで、自分で日本語を勉強しました。",
+        modelHtml: "アプリで、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しました。",
+        modelPlain: "アプリで、自分で日本語を勉強しました。",
+        requiredGroups: [["あぷり", "アプリ"], ["じぶんで", "自分で"], ["べんきょう", "勉強"]],
         traps: []
       },
       {
@@ -1122,11 +1121,11 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar9", round: "Vòng 2 · Bài 9 & Công sở IT",
-        vi: "Xin lỗi, tôi không biết cách dùng thư viện này. Bạn chỉ giúp tôi được không?",
-        hint: "すみません、このライブラリの使い方がわかりません。教えてもらえませんか。",
-        modelHtml: "すみません、このライブラリの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がわかりません。<ruby>教<rt>おし</rt></ruby>えてもらえませんか。",
-        modelPlain: "すみません、このライブラリの使い方がわかりません。教えてもらえませんか。",
-        requiredGroups: [["つかいかた", "使い方"], ["わかりません"], ["おしえて", "教えて"], ["もらえませんか", "いただけませんか"]],
+        vi: "Tôi không rõ cách viết tài liệu này. Bạn chỉ giúp tôi được không?",
+        hint: "この書類の書き方がわかりません。教えてもらえませんか。",
+        modelHtml: "この<ruby>書類<rt>しょるい</rt></ruby>の<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>がわかりません。<ruby>教<rt>おし</rt></ruby>えてもらえませんか。",
+        modelPlain: "この書類の書き方がわかりません。教えてもらえませんか。",
+        requiredGroups: [["しょるい", "書類"], ["かきかた", "書き方"], ["おしえて", "教えて"], ["もらえませんか", "いただけませんか"]],
         traps: []
       },
       {
@@ -1151,20 +1150,20 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar12", round: "Vòng 2 · Bài 9 & Công sở IT",
-        vi: "Bạn nói bằng từ đơn giản hơn một chút và cho tôi mượn từ điển được không?",
-        hint: "もう少し簡単なことばで言って、辞書を貸してもらえませんか。",
-        modelHtml: "もう<ruby>少<rt>すこ</rt></ruby>し<ruby>簡単<rt>かんたん</rt></ruby>なことばで<ruby>言<rt>い</rt></ruby>って、<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してもらえませんか。",
-        modelPlain: "もう少し簡単なことばで言って、辞書を貸してもらえませんか。",
-        requiredGroups: [["かんたんな", "簡単な"], ["じしょ", "辞書"], ["かして", "貸して"], ["もらえませんか", "いただけませんか"]],
+        vi: "Bạn giải thích bằng từ đơn giản hơn một chút giúp tôi được không?",
+        hint: "もう少し簡単なことばで説明してもらえませんか。",
+        modelHtml: "もう<ruby>少<rt>すこ</rt></ruby>し<ruby>簡単<rt>かんたん</rt></ruby>なことばで<ruby>説明<rt>せつめい</rt></ruby>してもらえませんか。",
+        modelPlain: "もう少し簡単なことばで説明してもらえませんか。",
+        requiredGroups: [["かんたんな", "簡単な"], ["せつめい", "説明"], ["もらえませんか", "いただけませんか"]],
         traps: []
       },
       {
         id: "ar13", round: "Vòng 2 · Bài 9 & Công sở IT",
-        vi: "Trước khi hỏi tiền bối, tôi sẽ tự mình điều tra nguyên nhân lỗi trước.",
-        hint: "先輩に質問する前に、まず自分でエラーの原因を調べます。",
-        modelHtml: "<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に、まず<ruby>自分<rt>じぶん</rt></ruby>でエラーを<ruby>調<rt>しら</rt></ruby>べます。",
-        modelPlain: "先輩に質問する前に、まず自分でエラーを調べます。",
-        requiredGroups: [["しつもんするまえに", "質問する前に"], ["じぶんで", "自分で"], ["しらべます", "調べます"]],
+        vi: "Trước khi đặt câu hỏi, tôi sẽ tự mình tra cứu trước.",
+        hint: "質問の前に、まず自分で調べます。",
+        modelHtml: "<ruby>質問<rt>しつもん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、まず<ruby>自分<rt>じぶん</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べます。",
+        modelPlain: "質問の前に、まず自分で調べます。",
+        requiredGroups: [["しつもんのまえに", "質問の前に"], ["じぶんで", "自分で"], ["しらべます", "調べます"]],
         traps: []
       },
 
@@ -1180,20 +1179,20 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar15", round: "Vòng 3 · Bài 10 & Phỏng vấn sống còn",
-        vi: "Lớp ở nhà văn hóa công cộng tuần 1 buổi, miễn phí và thầy cô rất thân thiện.",
-        hint: "公民館の教室は週に1回です。無料で、先生はとても親切です。",
-        modelHtml: "<ruby>公民館<rt>こうみんかん</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>は<ruby>週<rt>しゅう</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>です。<ruby>無料<rt>むりょう</rt></ruby>で、<ruby>先生<rt>せんせい</rt></ruby>はとても<ruby>親切<rt>しんせつ</rt></ruby>です。",
-        modelPlain: "公民館の教室は週に1回です。無料で、先生はとても親切です。",
-        requiredGroups: [["こうみんかん", "公民館"], ["しゅうに1かい", "週に1回"], ["むりょう", "無料", "ただ"], ["しんせつ", "親切"]],
+        vi: "Lớp học ở nhà văn hóa công cộng mỗi tuần 1 buổi và miễn phí.",
+        hint: "公民館の教室は週に1回で、無料です。",
+        modelHtml: "<ruby>公民館<rt>こうみんかん</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>は<ruby>週<rt>しゅう</rt></ruby>に1<ruby>回<rt>かい</rt></ruby>で、<ruby>無料<rt>むりょう</rt></ruby>です。",
+        modelPlain: "公民館の教室は週に1回で、無料です。",
+        requiredGroups: [["こうみんかん", "公民館"], ["しゅうに1かい", "週に1回"], ["むりょう", "無料", "ただ"]],
         traps: []
       },
       {
         id: "ar16", round: "Vòng 3 · Bài 10 & Phỏng vấn sống còn",
-        vi: "Xin chờ một chút. Lớp thứ 6 đã kín chỗ rồi, lớp thứ 5 cũng được chứ? Mỗi buổi trả 800 yên.",
-        hint: "少々お待ちください。金曜日はもういっぱいです。木曜日でもいいですか。1回800円払ってください。",
-        modelHtml: "<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。<ruby>金曜日<rt>きんようび</rt></ruby>はもういっぱいです。<ruby>木曜日<rt>もくようび</rt></ruby>でもいいですか。1<ruby>回<rt>かい</rt></ruby>800<ruby>円<rt>えん</rt></ruby><ruby>払<rt>はら</rt></ruby>ってください。",
-        modelPlain: "少々お待ちください。金曜日はもういっぱいです。木曜日でもいいですか。1回800円払ってください。",
-        requiredGroups: [["いっぱい"], ["もくようび", "木曜日"], ["1かい", "1回"], ["800えん", "800円"], ["はらって", "払って"]],
+        vi: "Mỗi buổi học vui lòng trả 800 yên.",
+        hint: "1回800円払ってください。",
+        modelHtml: "1<ruby>回<rt>かい</rt></ruby>800<ruby>円<rt>えん</rt></ruby><ruby>払<rt>はら</rt></ruby>ってください。",
+        modelPlain: "1回800円払ってください。",
+        requiredGroups: [["1かい", "1回"], ["800えん", "800円"], ["はらって", "払って"]],
         traps: []
       },
       {
@@ -1209,29 +1208,29 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "ar18", round: "Vòng 3 · Bài 10 & Phỏng vấn sống còn",
-        vi: "Lần tới tôi mang sách giáo khoa và tờ rơi đến cho bạn nhé?",
-        hint: "今度、教科書とチラシを持って来ましょうか。",
-        modelHtml: "<ruby>今度<rt>こんど</rt></ruby>、<ruby>教科書<rt>きょうかしょ</rt></ruby>とチラシを<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>ましょうか。",
-        modelPlain: "今度、教科書とチラシを持って来ましょうか。",
-        requiredGroups: [["こんど", "今度"], ["きょうかしょ", "教科書"], ["ちらし", "チラシ"], ["もってきましょうか", "持って来ましょうか", "持ってきましょうか"]],
+        vi: "Lần tới tôi mang sách giáo khoa đến cho bạn nhé?",
+        hint: "今度、教科書を持って来ましょうか。",
+        modelHtml: "<ruby>今度<rt>こんど</rt></ruby>、<ruby>教科書<rt>きょうかしょ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>来<rt>き</rt></ruby>ましょうか。",
+        modelPlain: "今度、教科書を持って来ましょうか。",
+        requiredGroups: [["こんど", "今度"], ["きょうかしょ", "教科書"], ["もってきましょうか", "持って来ましょうか", "持ってきましょうか"]],
         traps: []
       },
       {
         id: "ar19", round: "Vòng 3 · Bài 10 & Phỏng vấn sống còn",
-        vi: "[Cứu nguy phỏng vấn] Xin lỗi, từ 'mẫu ngữ (ぼご)' có nghĩa là gì ạ? Tiếng mẹ đẻ của tôi là tiếng Việt.",
-        hint: "すみません、「ぼご」はどういう意味ですか。私の母語はベトナム語です。",
-        modelHtml: "すみません、「ぼご」はどういう<ruby>意味<rt>いみ</rt></ruby>ですか。<ruby>私<rt>わたし</rt></ruby>の<ruby>母語<rt>ぼご</rt></ruby>はベトナム<ruby>語<rt>ご</rt></ruby>です。",
-        modelPlain: "すみません、「ぼご」はどういう意味ですか。私の母語はベトナム語です。",
-        requiredGroups: [["どういういみですか", "どういう意味ですか"], ["ぼご", "母語"], ["べとなむご", "ベトナム語"]],
+        vi: "[Cứu nguy phỏng vấn] Xin lỗi, từ 'mẫu ngữ (ぼご)' có nghĩa là gì ạ?",
+        hint: "すみません、「ぼご」はどういう意味ですか。",
+        modelHtml: "すみません、「ぼご」はどういう<ruby>意味<rt>いみ</rt></ruby>ですか。",
+        modelPlain: "すみません、「ぼご」はどういう意味ですか。",
+        requiredGroups: [["すみません"], ["ぼご", "母語"], ["どういういみですか", "どういう意味ですか"]],
         traps: []
       },
       {
         id: "ar20", round: "Vòng 3 · Bài 10 & Phỏng vấn sống còn",
-        vi: "Khi rảnh rỗi, tôi thích đọc tài liệu kỹ thuật. Liệu lớp vẫn còn chỗ trống không ạ?",
-        hint: "暇なとき、技術資料を読むのが好きです。まだ空いていますか。",
-        modelHtml: "<ruby>暇<rt>ひま</rt></ruby>なとき、<ruby>技術資料<rt>ぎじゅつしりょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのが<ruby>好<rt>す</rt></ruby>きです。まだ<ruby>空<rt>あ</rt></ruby>いていますか。",
-        modelPlain: "暇なとき、技術資料を読むのが好きです。まだ空いていますか。",
-        requiredGroups: [["ひまなとき", "暇なとき", "暇な時"], ["よむのが", "読むのが"], ["あいていますか", "空いていますか"]],
+        vi: "Tôi muốn thử tham gia lớp tiếng Nhật, hiện vẫn còn chỗ trống không ạ?",
+        hint: "日本語教室に参加してみたいんですが、まだ空いていますか。",
+        modelHtml: "<ruby>日本語教室<rt>にほんごきょうしつ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>してみたいんですが、まだ<ruby>空<rt>あ</rt></ruby>いていますか。",
+        modelPlain: "日本語教室に参加してみたいんですが、まだ空いていますか。",
+        requiredGroups: [["きょうしつ", "教室"], ["さんかしてみたい", "参加してみたい"], ["あいていますか", "空いていますか"]],
         traps: []
       }
     ]
