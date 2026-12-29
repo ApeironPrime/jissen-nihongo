@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261229v22";
+  const APP_VERSION = "20261229v23";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -768,6 +768,18 @@
     // 8. Double き in 来きます
     if (/来き(ます|ました|ません|ましょう)/.test(halfDigits)) {
       warnings.push("Dư chữ「き」! Chữ「来」trong「来ます」đã mang âm き rồi → viết đúng là「来ます」(và nếu bạn đi tới chỗ người nghe đang đợi thì dùng「行きます」)!");
+    }
+    // 9. IME typo に -> 二 before verb (from Day 05 ar14: プロジェクト二参加)
+    if (/[^\d０-９一三四五六七八九十百千]二(参加|行|来|登|着|入|住|乗|会)/.test(halfDigits)) {
+      warnings.push("Lỗi bộ gõ IME! Trợ từ「に」bị đổi nhầm thành chữ số Hán「二」(số 2)!");
+    }
+    // 10. Extra の before で for means/language (from Day 05 ar12: 言葉ので)
+    if (/(ことば|言葉|日本語|英語|ベトナム語|アプリ|アニメ|本)ので/.test(halfDigits)) {
+      warnings.push("Chỉ phương tiện/ngôn ngữ chỉ dùng trợ từ「で」(簡単なことばで / アプリで), KHÔNG chèn「の」trước で!");
+    }
+    // 11. Present tense 生まれます for past birth year (from Day 05 ar1)
+    if (/\d+\s*年[\s\S]{0,16}生まれます/.test(halfDigits)) {
+      warnings.push("Sai thì! Bạn đã sinh ra trong quá khứ → phải dùng「〜に生まれました」hoặc「〜生まれです」, KHÔNG dùng「生まれます」!");
     }
     return warnings;
   }
@@ -2205,6 +2217,19 @@
     }
     if (u.includes("ますに行き")) {
       return "Mẫu đi để làm V: bỏ「ます」+ に行きませんか (vd: 食べに行きませんか).";
+    }
+    // 10b. Day 05/06 V-てみたい vs V-たみたい & Adj-そう appearance diagnostics
+    if (ansList.some((a) => a.includes("てみたい")) && u.includes("たみたい")) {
+      return "Nhầm「て」với「た」! Muốn THỬ làm gì phải dùng thể て「V-て + みたい」(参加してみたい); còn「V-た + みたい」nghĩa là 'hình như đã làm rồi'!";
+    }
+    if (
+      ansList.some((a) => a.includes("そうです") || a.includes("そうな")) &&
+      (/(おいしい|からい|あまい|にがい|むずかしい|やさしい|うすい|こい)そう/.test(u) ||
+        /(かんたん|たいへん|げんき)なそう/.test(u) ||
+        u.includes("いそうです") ||
+        u.includes("いいそうです"))
+    ) {
+      return "Mẫu nhận xét vẻ bề ngoài「〜そうです / 〜そうなN」: Tính từ い phải BỎ い (おいしそう・辛そうな), Tính từ な phải BỎ な (簡単そう), riêng いい đổi thành「よさそう」! (Giữ nguyên い thành おいしいそうです sẽ đổi nghĩa thành 'Nghe đồn là ngon').";
     }
     // 11. Te-form / Ta-form rule hints
     if ((drill.kind || "").includes("THỂ た")) {

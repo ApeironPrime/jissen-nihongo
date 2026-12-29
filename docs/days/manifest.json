@@ -1,5 +1,5 @@
 {
-  "appVersion": "20261229v22",
+  "appVersion": "20261229v23",
   "days": [
     {
       "day": 1,
@@ -25,6 +25,11 @@
       "day": 5,
       "file": "day_005.js",
       "title": "Vá 7 lỗi Ngày 04 · V-るのが / V-方 / V-てもらえませんか / とき · Bài 9–10"
+    },
+    {
+      "day": 6,
+      "file": "day_006.js",
+      "title": "7 Thứ Trong Tuần · V-て行く / どっち / 〜そうです / Tự-Tha 入る-入れる · Bài 11–12"
     }
   ]
 }
