@@ -1,5 +1,5 @@
 {
-  "appVersion": "20261230v24",
+  "appVersion": "20261230v25",
   "days": [
     {
       "day": 1,
@@ -30,6 +30,11 @@
       "day": 6,
       "file": "day_006.js",
       "title": "7 Thứ Trong Tuần · V-て行く / どっち / 〜そうです / Tự-Tha 入る-入れる · Bài 11–12"
+    },
+    {
+      "day": 7,
+      "file": "day_007.js",
+      "title": "Vá 6 Lỗi Ngày 06 · Vị Trí Văn Phòng · Báo Sự Cố, Tiến Độ & Xin Phép (Bài 13–14)"
     }
   ]
 }

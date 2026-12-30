@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261230v24";
+  const APP_VERSION = "20261230v25";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -656,6 +656,27 @@
     ["町", "まち"], ["橋", "はし"], ["角", "かど"], ["本", "ほん"], ["家", "いえ"], ["車", "くるま"],
     ["雨", "あめ"], ["風", "かぜ"], ["雪", "ゆき"], ["春", "はる"], ["夏", "なつ"], ["秋", "あき"],
     ["冬", "ふゆ"], ["花", "はな"], ["桜", "さくら"], ["海", "うみ"], ["山", "やま"], ["緑", "みどり"],
+    ["会議室", "かいぎしつ"], ["管理室", "かんりしつ"], ["再起動", "さいきどう"], ["電気", "でんき"], ["数字", "すうじ"],
+    ["連絡先", "れんらくさき"], ["早退", "そうたい"], ["休憩", "きゅうけい"], ["上司", "じょうし"], ["社長", "しゃちょう"],
+    ["主任", "しゅにん"], ["役所", "やくしょ"], ["用事", "ようじ"], ["理由", "りゆう"], ["都合", "つごう"],
+    ["食品", "しょくひん"], ["財布", "さいふ"], ["倉庫", "そうこ"], ["業者", "ぎょうしゃ"], ["電話", "でんわ"],
+    ["申し訳", "もうしわけ"],
+    ["動く", "うごく"], ["動か", "うごか"], ["動き", "うごき"], ["動い", "うごい"],
+    ["押す", "おす"], ["押し", "おし"],
+    ["終わる", "おわる"], ["終わり", "おわり"], ["終わっ", "おわっ"], ["終わら", "おわら"],
+    ["開ける", "あける"], ["開け", "あけ"],
+    ["並べる", "ならべる"], ["並べ", "ならべ"],
+    ["戻す", "もどす"], ["戻し", "もどし"], ["戻る", "もどる"], ["戻り", "もどり"], ["戻っ", "もどっ"],
+    ["混んで", "こんで"], ["混む", "こむ"],
+    ["忘れる", "わすれる"], ["忘れ", "わすれ"],
+    ["伝える", "つたえる"], ["伝え", "つたえ"],
+    ["取る", "とる"], ["取っ", "とっ"], ["取り", "とり"],
+    ["出す", "だす"], ["出し", "だし"], ["出さ", "ださ"],
+    ["吸う", "すう"], ["吸っ", "すっ"],
+    ["遅く", "おそく"], ["遅い", "おそい"],
+    ["悪い", "わるい"], ["悪く", "わるく"],
+    ["後ろ", "うしろ"], ["入口", "いりぐち"], ["机", "つくえ"], ["音", "おと"], ["熱", "ねつ"],
+    ["棚", "たな"], ["扉", "とびら"], ["外", "そと"], ["横", "よこ"],
   ];
 
   // Exclude numerals, counters, and homophones/multi-reading single kanji where auto-mapping could mask real IME errors
@@ -857,6 +878,22 @@
     if (/\d+\s*年[\s\S]{0,16}生まれます/.test(halfDigits)) {
       warnings.push("Sai thì! Bạn đã sinh ra trong quá khứ → phải dùng「〜に生まれました」hoặc「〜生まれです」, KHÔNG dùng「生まれます」!");
     }
+    // 12. Object particle の instead of を before nominalized transitive verb (from Day 06 ar3)
+    if (/(漢字|日本語|英語|ベトナム語|本|資料|書類|仕様書|コード|料理|野菜|果物|飲み物)の(読む|書く|話す|聞く|見る|食べる|飲む|作る|使う|調べる)の(は|が|も)/.test(halfDigits)) {
+      warnings.push("Sai trợ từ tân ngữ! Trước động từ danh từ hóa「V-るのは / V-るのが」vẫn phải giữ trợ từ「を」(vd: 漢字を読むのは), KHÔNG dùng「の」(chỉ danh từ thật như 漢字の読み方 mới dùng の)!");
+    }
+    // 13. Dropped い before です on い-adjectives (from Day 06 tr10/tr12)
+    if (/(おいし|美味し|むずかし|難し|たのし|楽し|やさし|優し|あたらし|新し|いそがし|忙し|すばらし|素晴らし|すずし|涼し)です/.test(halfDigits)) {
+      warnings.push("Rơi chữ「い」cuối tính từ! Chỉ khi ghép「そうです」mới bỏ い (おいしそう), còn đứng trước「です」BẮT BUỘC giữ đủ「おいしいです / 難しいです」!");
+    }
+    // 14. Split compound 苦手 into 苦い手 (from Day 06 ar18)
+    if (/苦い手/.test(halfDigits)) {
+      warnings.push("「苦手」(にがて = kém/không hợp) là một tính từ な liền khối — TUYỆT ĐỐI không chèn「い」thành「苦い手」!");
+    }
+    // 15. Missing に after 今日中 before action verb (from Day 06 tr7)
+    if (/今日中(食べ|たべ|準備|じゅんび|確認|かくにん|報告|ほうこく|連絡|れんらく|出|だ|送|おく|終わ|おわ|しま|やり)/.test(halfDigits)) {
+      warnings.push("Thiếu trợ từ「に」chỉ hạn chót! Phải nói「今日中に + V」(hoàn thành V nội trong hôm nay)!");
+    }
     return warnings;
   }
 
@@ -871,6 +908,7 @@
     ["行き", "言い"],
     ["漢字", "感じ"],
     ["種類", "書類"],
+    ["商品", "食品"],
     ["早い", "速い"],
     ["早く", "速く"],
   ];
@@ -2348,6 +2386,19 @@
         u.includes("いいそうです"))
     ) {
       return "Mẫu nhận xét vẻ bề ngoài「〜そうです / 〜そうなN」: Tính từ い phải BỎ い (おいしそう・辛そうな), Tính từ な phải BỎ な (簡単そう), riêng いい đổi thành「よさそう」! (Giữ nguyên い thành おいしいそうです sẽ đổi nghĩa thành 'Nghe đồn là ngon').";
+    }
+    // 10c. Day 06/07 te-form adjective っくて, しょうです, Group 1 う→わない, ますそう
+    if (/(苦|にが|甘|あま|辛|から|薄|うす|濃|こ|悪|わる|早|はや|遅|おそ)っくて/.test(u)) {
+      return "Tính từ い bỏ「い」rồi gắn thẳng「くて」(vd: 苦くて / 甘くて), KHÔNG thêm xúc âm「っ」!";
+    }
+    if (ansList.some((a) => a.includes("そうです") || a.includes("そう")) && u.includes("しょうです")) {
+      return "Sai âm! Mẫu vẻ ngoài/dự đoán là「そうです」(そ), không phải「しょうです」.";
+    }
+    if (/(買|か|使|つか|言|い|思|おも|払|はら|手伝|てつだ|吸|す)あな/.test(u)) {
+      return "Động từ Nhóm 1 tận cùng bằng「う」khi sang thể ない phải đổi「う → わ」(買わない・使わない・言わない), KHÔNG đổi sang「あ」!";
+    }
+    if (u.includes("ますそう")) {
+      return "Dự đoán với động từ phải BỎ「ます」rồi mới gắn「そうです」(vd: 終わりそうです / かかりそうです)!";
     }
     // 11. Te-form / Ta-form rule hints
     if ((drill.kind || "").includes("THỂ た")) {
