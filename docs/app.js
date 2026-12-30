@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261229v23";
+  const APP_VERSION = "20261230v24";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -630,35 +630,111 @@
     ["漢字", "かんじ"], ["書道", "しょどう"], ["合気道", "あいきどう"], ["料理", "りょうり"], ["体験", "たいけん"],
     ["富士山", "ふじさん"], ["日本", "にほん"], ["東京", "とうきょう"], ["障害", "しょうがい"], ["納期", "のうき"],
     ["門", "もん"], ["朝", "あさ"], ["夜", "よる"], ["週", "しゅう"], ["人", "ひと"], ["私", "わたし"],
+    ["大丈夫", "だいじょうぶ"], ["お腹", "おなか"], ["お茶", "おちゃ"], ["お酒", "おさけ"], ["お皿", "おさら"],
+    ["お湯", "おゆ"], ["お金", "おかね"], ["お寺", "おてら"], ["お弁当", "おべんとう"], ["お刺身", "おさしみ"],
+    ["お好み焼き", "おこのみやき"], ["お元気", "おげんき"], ["お久しぶり", "おひさしぶり"], ["お願い", "おねがい"], ["お待たせ", "おまたせ"],
+    ["作る", "つくる"], ["作っ", "つくっ"], ["作り", "つくり"],
+    ["入れる", "いれる"], ["入れま", "いれま"], ["入れて", "いれて"], ["入れた", "いれた"],
+    ["甘い", "あまい"], ["甘く", "あまく"], ["甘そう", "あまそう"],
+    ["辛い", "からい"], ["辛く", "からく"], ["辛そう", "からそう"],
+    ["苦い", "にがい"], ["苦く", "にがく"], ["苦そう", "にがそう"],
+    ["薄い", "うすい"], ["薄く", "うすく"], ["薄そう", "うすそう"],
+    ["濃い", "こい"], ["濃く", "こく"],
+    ["卵焼き", "たまごやき"], ["焼き鳥", "やきとり"], ["茶碗蒸し", "ちゃわんむし"],
+    ["鶏肉", "とりにく"], ["牛肉", "ぎゅうにく"], ["豚肉", "ぶたにく"],
+    ["果物", "くだもの"], ["野菜", "やさい"], ["飲み物", "のみもの"], ["食べ物", "たべもの"],
+    ["材料", "ざいりょう"], ["準備", "じゅんび"], ["両方", "りょうほう"],
+    ["今日中", "きょうじゅう"], ["一年中", "いちねんじゅう"],
+    ["来週", "らいしゅう"], ["今週", "こんしゅう"], ["先週", "せんしゅう"],
+    ["去年", "きょねん"], ["来年", "らいねん"], ["今年", "ことし"], ["毎日", "まいにち"],
+    ["昼休み", "ひるやすみ"], ["商品", "しょうひん"], ["方法", "ほうほう"], ["手順", "てじゅん"],
+    ["原因", "げんいん"], ["種類", "しゅるい"], ["無理", "むり"], ["全然", "ぜんぜん"],
+    ["本当に", "ほんとうに"], ["本当", "ほんとう"],
+    ["月曜日", "げつようび"], ["火曜日", "かようび"], ["水曜日", "すいようび"], ["木曜日", "もくようび"],
+    ["金曜日", "きんようび"], ["土曜日", "どようび"], ["日曜日", "にちようび"],
+    ["卵", "たまご"], ["肉", "にく"], ["塩", "しお"], ["味", "あじ"], ["国", "くに"], ["駅", "えき"],
+    ["町", "まち"], ["橋", "はし"], ["角", "かど"], ["本", "ほん"], ["家", "いえ"], ["車", "くるま"],
+    ["雨", "あめ"], ["風", "かぜ"], ["雪", "ゆき"], ["春", "はる"], ["夏", "なつ"], ["秋", "あき"],
+    ["冬", "ふゆ"], ["花", "はな"], ["桜", "さくら"], ["海", "うみ"], ["山", "やま"], ["緑", "みどり"],
   ];
 
-  // Exclude homophones/single kanji where auto-mapping from ruby could accidentally mask real IME errors
-  const DYNAMIC_KANJI_BLOCKLIST = new Set(["買", "買った", "速", "速い", "速く", "内容", "稼働", "詠", "詠んだ", "間", "人", "日", "月", "年", "時", "分", "回", "円", "歳"]);
+  // Exclude numerals, counters, and homophones/multi-reading single kanji where auto-mapping could mask real IME errors
+  const DYNAMIC_KANJI_BLOCKLIST = new Set([
+    "〇", "零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千",
+    "買", "買った", "速", "速い", "速く", "内容", "稼働", "詠", "詠んだ",
+    "間", "人", "日", "月", "年", "時", "分", "回", "円", "歳",
+    "何", "来", "入", "行", "言", "生", "少", "遅", "道", "店",
+    "上", "下", "中", "前", "後", "方", "好", "大", "小", "出", "合", "開", "足",
+  ]);
 
   function rebuildDynamicKanjiMap() {
     const map = new Map();
     for (const [k, v] of KANJI_KANA_EQUIV) map.set(k, v);
+
+    const tryAddPair = (kRaw, rRaw) => {
+      const k = String(kRaw || "").trim();
+      const r = katakanaToHiragana(String(rRaw || "").trim());
+      if (
+        k.length >= 1 &&
+        r.length >= 1 &&
+        hasKanji(k) &&
+        !hasKanji(r) &&
+        !/[\/／〜～()（）・\s]/.test(k) &&
+        !/^[a-zA-Z0-9]+$/.test(k) &&
+        !DYNAMIC_KANJI_BLOCKLIST.has(k) &&
+        !map.has(k)
+      ) {
+        map.set(k, r);
+      }
+    };
+
+    if (DATA && DATA.vocabSession && Array.isArray(DATA.vocabSession.vocabDeck)) {
+      for (const w of DATA.vocabSession.vocabDeck) {
+        tryAddPair(w.kanji, w.reading);
+      }
+    }
+    if (DATA && DATA.listeningSession && Array.isArray(DATA.listeningSession.tracks)) {
+      for (const tr of DATA.listeningSession.tracks) {
+        if (!Array.isArray(tr.preVocab)) continue;
+        for (const pv of tr.preVocab) {
+          const jpStr = String(pv.jp || "");
+          const rdStr = String(pv.reading || "");
+          if (jpStr.includes("/") && rdStr.includes("/")) {
+            const jpParts = jpStr.split("/");
+            const rdParts = rdStr.split("/");
+            if (jpParts.length === rdParts.length) {
+              for (let i = 0; i < jpParts.length; i++) {
+                tryAddPair(jpParts[i], rdParts[i]);
+              }
+            }
+          } else {
+            tryAddPair(jpStr, rdStr);
+          }
+        }
+      }
+    }
+
     const seenTexts = new Set();
     const walk = (node) => {
       if (!node) return;
       if (typeof node === "string") {
         if (node.includes("<ruby>") && !seenTexts.has(node)) {
           seenTexts.add(node);
-          const re = /<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g;
+          const re = /([おご]?)<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>([ぁ-ん]{0,3})/g;
           let m;
           while ((m = re.exec(node)) !== null) {
-            const base = m[1].trim();
-            const rt = m[2].trim();
-            if (
-              base.length >= 2 &&
-              rt.length >= 1 &&
-              hasKanji(base) &&
-              !hasKanji(rt) &&
-              !/^[a-zA-Z0-9]+$/.test(base) &&
-              !DYNAMIC_KANJI_BLOCKLIST.has(base) &&
-              !map.has(base)
-            ) {
-              map.set(base, rt);
+            const prefix = m[1];
+            const base = m[2].trim();
+            const rt = m[3].trim();
+            const suffix = m[4];
+            if (base.length >= 2) {
+              tryAddPair(base, rt);
+              if (prefix) tryAddPair(prefix + base, prefix + rt);
+            } else if (base.length === 1) {
+              if (prefix) tryAddPair(prefix + base, prefix + rt);
+              if (suffix.length >= 1 && base !== "買" && base !== "速" && base !== "詠") {
+                tryAddPair(base + suffix, rt + suffix);
+              }
             }
           }
         }
@@ -782,6 +858,45 @@
       warnings.push("Sai thì! Bạn đã sinh ra trong quá khứ → phải dùng「〜に生まれました」hoặc「〜生まれです」, KHÔNG dùng「生まれます」!");
     }
     return warnings;
+  }
+
+  function stripRubyHtml(str) {
+    return (str || "")
+      .replace(/<ruby>([^<]+)<rt>[^<]*<\/rt><\/ruby>/g, "$1")
+      .replace(/<[^>]+>/g, "");
+  }
+
+  const CONFUSABLE_KANJI_PAIRS = [
+    ["行っ", "言っ"],
+    ["行き", "言い"],
+    ["漢字", "感じ"],
+    ["種類", "書類"],
+    ["早い", "速い"],
+    ["早く", "速く"],
+  ];
+
+  function hasConfusableKanjiConflict(rawInput, targets) {
+    const inp = String(rawInput || "");
+    const list = (targets || []).filter(Boolean);
+    for (const [kA, kB] of CONFUSABLE_KANJI_PAIRS) {
+      const hasA = list.some((t) => t.includes(kA));
+      const hasB = list.some((t) => t.includes(kB));
+      if (hasA && !hasB && inp.includes(kB)) return true;
+      if (hasB && !hasA && inp.includes(kA)) return true;
+    }
+    return false;
+  }
+
+  function matchesAcceptedList(rawInput, targets) {
+    const list = (targets || []).filter(Boolean);
+    if (!list.length || hasConfusableKanjiConflict(rawInput, list)) return false;
+    return list.some((a) => isJpMatch(rawInput, a));
+  }
+
+  function getDictationTargets(tr) {
+    const disp = stripRubyHtml((tr && tr.dictationDisplay) || "");
+    const stripped = disp.replace(/^(?:あ、|あっ、|ああ、|えーと、|えっと、|あのう、|あの、|うーん、)\s*/, "");
+    return [disp, stripped !== disp ? stripped : "", ...((tr && tr.dictationAccepted) || [])].filter(Boolean);
   }
 
   function isJpMatch(inputStr, acceptedStr) {
@@ -1919,7 +2034,7 @@
       if (!currentMeaning || !mInput) return;
       const raw = mInput.value.trim();
       if (!normalizeJp(raw)) return;
-      const ok = currentMeaning.accepted.some((a) => isJpMatch(raw, a));
+      const ok = matchesAcceptedList(raw, currentMeaning.accepted);
 
       if (meaningNeedsCorrection) {
         if (ok) {
@@ -2100,6 +2215,9 @@
      CA 2 — 90p · Grammar & Conjugation
      ------------------------------------------------------------------------ */
   function diagnoseGrammarMistake(userRaw, drill) {
+    if (/hiragana thuần/i.test((drill && drill.target) || "") && hasKanji(userRaw)) {
+      return "Câu này khóa âm đọc — hãy gõ bằng Hiragana thuần (không bấm Space đổi sang chữ Hán)!";
+    }
     const u = normalizeJp(userRaw);
     const ansList = (drill.accepted || []).map((a) => normalizeJp(a));
     const expectsChange = ansList.some((a) => a.includes("なります") || a.includes("なりました"));
@@ -2583,7 +2701,9 @@
       if (!currentDrill || !drillInput) return;
       const raw = drillInput.value.trim();
       if (!normalizeJp(raw)) return;
-      const ok = currentDrill.accepted.some((a) => isJpMatch(raw, a));
+      const requiresPureHiragana = /hiragana thuần/i.test(currentDrill.target || "");
+      const drillTargets = [stripRubyHtml(currentDrill.display || ""), ...(currentDrill.accepted || [])].filter(Boolean);
+      const ok = requiresPureHiragana && hasKanji(raw) ? false : matchesAcceptedList(raw, drillTargets);
 
       if (grammarNeedsCorrection) {
         if (ok) {
@@ -2982,7 +3102,7 @@
     dictSubmit?.addEventListener("click", () => {
       const rawDict = dictInput ? dictInput.value : "";
       if (!normalizeJp(rawDict)) return;
-      const ok = tr.dictationAccepted.some((a) => isJpMatch(rawDict, a));
+      const ok = matchesAcceptedList(rawDict, getDictationTargets(tr));
       if (ok) {
         state.listening.dictationPassed[tr.id] = true;
         listeningDictFeedback = null;

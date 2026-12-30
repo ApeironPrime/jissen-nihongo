@@ -966,7 +966,14 @@ window.JISSEN_DAYS[6] = {
           { label: "Vì dị ứng với trứng", correct: false }
         ],
         dictationPrompt: "Gõ lại câu ('Không sao đâu ạ. Tôi no bụng rồi'):",
-        dictationAccepted: ["あだいじょうぶですもうおなかがいっぱいです", "だいじょうぶですもうおなかがいっぱいです", "大丈夫ですもうお腹がいっぱいです"],
+        dictationAccepted: [
+          "あだいじょうぶですもうおなかがいっぱいです",
+          "だいじょうぶですもうおなかがいっぱいです",
+          "あだいじょうぶですもうお腹がいっぱいです",
+          "だいじょうぶですもうお腹がいっぱいです",
+          "あ大丈夫ですもうお腹がいっぱいです",
+          "大丈夫ですもうお腹がいっぱいです"
+        ],
         dictationDisplay: "あ、だいじょうぶです。もうお腹がいっぱいです。",
         lines: [
           { speaker: "A", jp: "お<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>き、どう？おいしい？", vi: "Okonomiyaki thấy sao? Ngon không?" },
