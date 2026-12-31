@@ -64,55 +64,55 @@ window.JISSEN_DAYS[6] = {
       // Nhóm 1: 7 thứ trong tuần & thời hạn
       {
         id: "v1", group: "g1", wordHtml: "<ruby>月曜日<rt>げつようび</rt></ruby>", kanji: "月曜日", reading: "げつようび",
-        hanViet: "NGUYỆT DIỆU NHẬT", hanVietDetail: "月 (mặt trăng) · 曜日 (ngày thứ)",
+        hanViet: "NGUYỆT DIỆU NHẬT", hanVietDetail: "月 NGUYỆT (mặt trăng) · 曜 DIỆU (ánh sáng, ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 2", note: "Bắt đầu tuần mới trong lịch Nhật.",
         exHtml: "<ruby>月曜日<rt>げつようび</rt></ruby>から<ruby>仕事<rt>しごと</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まります。", exPlain: "月曜日から仕事が始まります。", exVi: "Công việc bắt đầu từ thứ 2."
       },
       {
         id: "v2", group: "g1", wordHtml: "<ruby>火曜日<rt>かようび</rt></ruby>", kanji: "火曜日", reading: "かようび",
-        hanViet: "HỎA DIỆU NHẬT", hanVietDetail: "火 (lửa) · 曜日 (ngày thứ)",
+        hanViet: "HỎA DIỆU NHẬT", hanVietDetail: "火 HỎA (lửa) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 3", note: "Chú ý chỉ là か ngắn (KHÔNG かあようび).",
         exHtml: "<ruby>火曜日<rt>かようび</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>勉強<rt>べんきょう</rt></ruby>します。", exPlain: "火曜日の夜に勉強します。", exVi: "Tôi học vào tối thứ 3."
       },
       {
         id: "v3", group: "g1", wordHtml: "<ruby>水曜日<rt>すいようび</rt></ruby>", kanji: "水曜日", reading: "すいようび",
-        hanViet: "THỦY DIỆU NHẬT", hanVietDetail: "水 (nước) · 曜日 (ngày thứ)",
+        hanViet: "THỦY DIỆU NHẬT", hanVietDetail: "水 THỦY (nước) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 4", note: "Đọc rõ すいようび.",
         exHtml: "<ruby>水曜日<rt>すいようび</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせがあります。", exPlain: "水曜日に打ち合わせがあります。", exVi: "Thứ 4 có buổi họp trao đổi."
       },
       {
         id: "v4", group: "g1", wordHtml: "<ruby>木曜日<rt>もくようび</rt></ruby>", kanji: "木曜日", reading: "もくようび",
-        hanViet: "MỘC DIỆU NHẬT", hanVietDetail: "木 (cây) · 曜日 (ngày thứ)",
+        hanViet: "MỘC DIỆU NHẬT", hanVietDetail: "木 MỘC (cây) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 5", note: "Âm On もく (không đọc き!).",
         exHtml: "<ruby>木曜日<rt>もくようび</rt></ruby>のほうがいいです。", exPlain: "木曜日のほうがいいです。", exVi: "Thứ 5 thì tốt hơn ạ."
       },
       {
         id: "v5", group: "g1", wordHtml: "<ruby>金曜日<rt>きんようび</rt></ruby>", kanji: "金曜日", reading: "きんようび",
-        hanViet: "KIM DIỆU NHẬT", hanVietDetail: "金 (vàng/kim) · 曜日 (ngày thứ)",
+        hanViet: "KIM DIỆU NHẬT", hanVietDetail: "金 KIM (vàng, kim loại) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 6", note: "Ngày cuối tuần làm việc ở công ty Nhật.",
         exHtml: "<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>資料<rt>しりょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。", exPlain: "金曜日に資料を確認します。", exVi: "Thứ 6 tôi sẽ xác nhận tài liệu."
       },
       {
         id: "v6", group: "g1", wordHtml: "<ruby>土曜日<rt>どようび</rt></ruby>", kanji: "土曜日", reading: "どようび",
-        hanViet: "THỔ DIỆU NHẬT", hanVietDetail: "土 (đất) · 曜日 (ngày thứ)",
+        hanViet: "THỔ DIỆU NHẬT", hanVietDetail: "土 THỔ (đất) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Thứ 7", note: "Chỉ đọc ど ngắn (không どうようび!).",
         exHtml: "<ruby>土曜日<rt>どようび</rt></ruby>も<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。", exPlain: "土曜日も日本語を勉強します。", exVi: "Thứ 7 tôi cũng học tiếng Nhật."
       },
       {
         id: "v7", group: "g1", wordHtml: "<ruby>日曜日<rt>にちようび</rt></ruby>", kanji: "日曜日", reading: "にちようび",
-        hanViet: "NHẬT DIỆU NHẬT", hanVietDetail: "日 (mặt trời) · 曜日 (ngày thứ)",
+        hanViet: "NHẬT DIỆU NHẬT", hanVietDetail: "日 NHẬT (mặt trời) · 曜 DIỆU (ngày trong tuần) · 日 NHẬT (ngày)",
         pos: "Danh từ thời gian", vi: "Chủ nhật", note: "Đọc にちようび.",
         exHtml: "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。", exPlain: "日曜日に買い物に行きます。", exVi: "Chủ nhật tôi đi mua sắm."
       },
       {
         id: "v8", group: "g1", wordHtml: "<ruby>来週<rt>らいしゅう</rt></ruby>", kanji: "来週", reading: "らいしゅう",
-        hanViet: "LAI CHU", hanVietDetail: "来 (tới) · 週 (tuần)",
+        hanViet: "LAI CHU", hanVietDetail: "来 LAI (sắp tới) · 週 CHU (tuần)",
         pos: "Danh từ thời gian", vi: "Tuần sau", note: "Có trường âm しゅう.",
         exHtml: "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いましょう。", exPlain: "来週の月曜日に会いましょう。", exVi: "Hẹn gặp thứ 2 tuần sau nhé."
       },
       {
         id: "v9", group: "g1", wordHtml: "<ruby>今日中<rt>きょうじゅう</rt></ruby>", kanji: "今日中", reading: "きょうじゅう",
-        hanViet: "KIM NHẬT TRUNG", hanVietDetail: "今日 (hôm nay) · 中 (trong vòng — biến âm じゅう!)",
+        hanViet: "KIM NHẬT TRUNG", hanVietDetail: "今 KIM (nay) · 日 NHẬT (ngày) · 中 TRUNG (trong vòng)",
         pos: "Danh từ thời hạn", vi: "Nội trong hôm nay", note: "Rất hay dùng trong IT & công sở: 今日中に提出 / 準備.",
         exHtml: "この<ruby>資料<rt>しりょう</rt></ruby>は<ruby>今日中<rt>きょうじゅう</rt></ruby>に<ruby>準備<rt>じゅんび</rt></ruby>します。", exPlain: "この資料は今日中に準備します。", exVi: "Tài liệu này tôi sẽ chuẩn bị xong trong hôm nay."
       },
@@ -120,19 +120,19 @@ window.JISSEN_DAYS[6] = {
       // Nhóm 2: Chuẩn bị, đồ ăn & lựa chọn (Bài 11)
       {
         id: "v10", group: "g2", wordHtml: "<ruby>準備<rt>じゅんび</rt></ruby>", kanji: "準備", reading: "じゅんび",
-        hanViet: "CHUẨN BỊ", hanVietDetail: "準 (chuẩn) · 備 (bị sẵn sàng)",
+        hanViet: "CHUẨN BỊ", hanVietDetail: "準 CHUẨN (mực thước) · 備 BỊ (sẵn sàng)",
         pos: "Danh từ / Nhóm 3", vi: "Sự chuẩn bị", note: "Vá lỗi Ngày 05 mq17: phân biệt với 用意 (sẵn đồ dùng cụ thể).",
         exHtml: "<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせの<ruby>準備<rt>じゅんび</rt></ruby>をしました。", exPlain: "打ち合わせの準備をしました。", exVi: "Tôi đã chuẩn bị cho buổi họp."
       },
       {
         id: "v11", group: "g2", wordHtml: "<ruby>料理<rt>りょうり</rt></ruby>", kanji: "料理", reading: "りょうり",
-        hanViet: "LIỆU LÝ", hanVietDetail: "料 (nguyên liệu) · 理 (chế biến)",
+        hanViet: "LIỆU LÝ", hanVietDetail: "料 LIỆU (nguyên liệu) · 理 LÝ (xử lý, chế biến)",
         pos: "Danh từ / Nhóm 3", vi: "Món ăn, nấu ăn", note: "Trường âm りょう ở đầu.",
         exHtml: "この<ruby>料理<rt>りょうり</rt></ruby>、<ruby>卵<rt>たまご</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていますか。", exPlain: "この料理、卵が入っていますか。", exVi: "Món này có trứng bên trong không?"
       },
       {
         id: "v12", group: "g2", wordHtml: "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>", kanji: "飲み物", reading: "のみもの",
-        hanViet: "ẨM VẬT", hanVietDetail: "飲み (uống) · 物 (thứ, đồ)",
+        hanViet: "ẨM VẬT", hanVietDetail: "飲 ẨM (uống) · 物 VẬT (đồ vật)",
         pos: "Danh từ", vi: "Đồ uống", note: "Cặp đôi với 食べ物 (đồ ăn).",
         exHtml: "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>は何がいいですか。", exPlain: "飲み物は何がいいですか。", exVi: "Đồ uống bạn muốn gì ạ?"
       },
@@ -144,13 +144,13 @@ window.JISSEN_DAYS[6] = {
       },
       {
         id: "v14", group: "g2", wordHtml: "<ruby>野菜<rt>やさい</rt></ruby>", kanji: "野菜", reading: "やさい",
-        hanViet: "DÃ THÁI", hanVietDetail: "野 (đồng) · 菜 (rau cải)",
+        hanViet: "DÃ THÁI", hanVietDetail: "野 DÃ (cánh đồng) · 菜 THÁI (rau cải)",
         pos: "Danh từ", vi: "Rau củ", note: "Đọc やさい.",
         exHtml: "<ruby>毎日<rt>まいにち</rt></ruby><ruby>野菜<rt>やさい</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。", exPlain: "毎日野菜を食べます。", exVi: "Mỗi ngày tôi đều ăn rau."
       },
       {
         id: "v15", group: "g2", wordHtml: "<ruby>果物<rt>くだもの</rt></ruby>", kanji: "果物", reading: "くだもの",
-        hanViet: "QUẢ VẬT", hanVietDetail: "果 (trái cây) · 物 (vật)",
+        hanViet: "QUẢ VẬT", hanVietDetail: "果 QUẢ (trái cây) · 物 VẬT (đồ vật)",
         pos: "Danh từ", vi: "Trái cây, hoa quả", note: "Âm đọc đặc biệt: くだもの.",
         exHtml: "<ruby>果物<rt>くだもの</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。", exPlain: "果物を買って行きます。", exVi: "Tôi sẽ mua trái cây mang đi."
       },
@@ -162,13 +162,13 @@ window.JISSEN_DAYS[6] = {
       },
       {
         id: "v17", group: "g2", wordHtml: "<ruby>材料<rt>ざいりょう</rt></ruby>", kanji: "材料", reading: "ざいりょう",
-        hanViet: "TÀI LIỆU", hanVietDetail: "材 (nguyên vật liệu) · 料 (chất liệu)",
+        hanViet: "TÀI LIỆU", hanVietDetail: "材 TÀI (vật liệu) · 料 LIỆU (nguyên liệu)",
         pos: "Danh từ", vi: "Nguyên liệu (nấu ăn/chế tạo)", note: "PHÂN BIỆT: 材料 (nguyên liệu) ≠ 資料 (tài liệu họp!).",
         exHtml: "この<ruby>料理<rt>りょうり</rt></ruby>の<ruby>材料<rt>ざいりょう</rt></ruby>は何ですか。", exPlain: "この料理の材料は何ですか。", exVi: "Nguyên liệu món này là gì?"
       },
       {
         id: "v18", group: "g2", wordHtml: "<ruby>両方<rt>りょうほう</rt></ruby>", kanji: "両方", reading: "りょうほう",
-        hanViet: "LƯỠNG PHƯƠNG", hanVietDetail: "両 (hai) · 方 (phía/bên)",
+        hanViet: "LƯỠNG PHƯƠNG", hanVietDetail: "両 LƯỠNG (cả hai) · 方 PHƯƠNG (phía, bên)",
         pos: "Danh từ", vi: "Cả hai", note: "Trường âm cả hai: りょう・ほう.",
         exHtml: "じゃあ、<ruby>両方<rt>りょうほう</rt></ruby><ruby>買<rt>か</rt></ruby>いましょう。", exPlain: "じゃあ、両方買いましょう。", exVi: "Vậy mình mua cả hai nhé."
       },
@@ -176,19 +176,19 @@ window.JISSEN_DAYS[6] = {
       // Nhóm 3: Mang đi, chứa sẵn / cho vào & bảo quản (Bài 11–12)
       {
         id: "v19", group: "g3", wordHtml: "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>く", kanji: "持って行く", reading: "もっていく",
-        hanViet: "TRÌ · HÀNH", hanVietDetail: "持って (cầm giữ) + 行く (đi tới nơi kia)",
+        hanViet: "TRÌ · HÀNH", hanVietDetail: "持 TRÌ (cầm giữ) · 行 HÀNH (đi tới nơi kia)",
         pos: "Cụm động từ", vi: "Mang đi", note: "Khác 持って来る (mang tới đây chỗ mình).",
         exHtml: "<ruby>明日<rt>あした</rt></ruby>、ノートPCを<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。", exPlain: "明日、ノートPCを持って行きます。", exVi: "Ngày mai tôi mang laptop đi."
       },
       {
         id: "v20", group: "g3", wordHtml: "<ruby>買<rt>か</rt></ruby>って<ruby>行<rt>い</rt></ruby>く", kanji: "買って行く", reading: "かっていく",
-        hanViet: "MÃI · HÀNH", hanVietDetail: "買って (mua) + 行く (rồi đi)",
+        hanViet: "MÃI · HÀNH", hanVietDetail: "買 MÃI (mua) · 行 HÀNH (đi)",
         pos: "Cụm động từ", vi: "Mua mang đi", note: "Mẫu V-て行く diễn tả làm V trước rồi đi.",
         exHtml: "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>行<rt>い</rt></ruby>きますね。", exPlain: "飲み物を買って行きますね。", exVi: "Tôi mua đồ uống mang đi nhé."
       },
       {
         id: "v21", group: "g3", wordHtml: "<ruby>作<rt>つく</rt></ruby>って<ruby>行<rt>い</rt></ruby>く", kanji: "作って行く", reading: "つくっていく",
-        hanViet: "TÁC · HÀNH", hanVietDetail: "作って (làm/nấu) + 行く (rồi đi)",
+        hanViet: "TÁC · HÀNH", hanVietDetail: "作 TÁC (làm, nấu) · 行 HÀNH (đi)",
         pos: "Cụm động từ", vi: "Làm/nấu mang đi", note: "Thể て của 作る là 作って.",
         exHtml: "<ruby>明日<rt>あした</rt></ruby>、お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます。", exPlain: "明日、お弁当を作って行きます。", exVi: "Ngày mai tôi làm cơm hộp mang đi."
       },
@@ -218,7 +218,7 @@ window.JISSEN_DAYS[6] = {
       },
       {
         id: "v26", group: "g3", wordHtml: "もつ", kanji: "もつ", reading: "もつ",
-        hanViet: "TRÌ", hanVietDetail: "持つ (để được lâu, không bị hỏng)",
+        hanViet: "TRÌ (viết Hiragana)", hanVietDetail: "持 TRÌ (giữ, bảo quản được lâu) — thường viết Hiragana",
         pos: "Động từ Nhóm 1", vi: "Để được, bảo quản được", note: "Thường viết Hiragana khi hỏi hạn sử dụng.",
         exHtml: "<ruby>明日<rt>あした</rt></ruby>までもちますか。", exPlain: "明日までもちますか。", exVi: "Có để được tới ngày mai không ạ?"
       },
@@ -232,7 +232,7 @@ window.JISSEN_DAYS[6] = {
       // Nhóm 4: Vị giác & bề ngoài (Bài 12)
       {
         id: "v28", group: "g4", wordHtml: "お<ruby>弁当<rt>べんとう</rt></ruby>", kanji: "お弁当", reading: "おべんとう",
-        hanViet: "BIỆN ĐƯƠNG", hanVietDetail: "弁当 (hộp cơm mang theo)",
+        hanViet: "BIỆN ĐƯƠNG", hanVietDetail: "弁 BIỆN (chuẩn bị tiện gọn) · 当 ĐƯƠNG (suất ăn)",
         pos: "Danh từ", vi: "Cơm hộp (bento)", note: "Trường âm とう ở cuối.",
         exHtml: "そのお<ruby>弁当<rt>べんとう</rt></ruby>、おいしそうですね。", exPlain: "そのお弁当、おいしそうですね。", exVi: "Hộp cơm đó trông ngon quá nhỉ."
       },
@@ -262,7 +262,7 @@ window.JISSEN_DAYS[6] = {
       },
       {
         id: "v33", group: "g4", wordHtml: "すっぱい", kanji: "すっぱい", reading: "すっぱい",
-        hanViet: "TOAN", hanVietDetail: "酸っぱい (vị chua — thường viết Hiragana)",
+        hanViet: "TOAN (viết Hiragana)", hanVietDetail: "酸 TOAN (vị chua) — thường viết Hiragana",
         pos: "Tính từ い", vi: "Chua", note: "Có xúc âm っ ở giữa.",
         exHtml: "この<ruby>果物<rt>くだもの</rt></ruby>はちょっとすっぱそうです。", exPlain: "この果物はちょっとすっぱそうです。", exVi: "Quả này trông có vẻ hơi chua."
       },
@@ -280,7 +280,7 @@ window.JISSEN_DAYS[6] = {
       },
       {
         id: "v36", group: "g4", wordHtml: "お<ruby>湯<rt>ゆ</rt></ruby>", kanji: "お湯", reading: "おゆ",
-        hanViet: "THANG", hanVietDetail: "お湯 (nước nóng — khác 水 = nước lạnh)",
+        hanViet: "THANG", hanVietDetail: "湯 THANG (nước nóng)",
         pos: "Danh từ", vi: "Nước nóng", note: "Ở Nhật phải nói rõ 水 (lạnh) hay お湯 (nóng).",
         exHtml: "お<ruby>湯<rt>ゆ</rt></ruby>をここまで<ruby>入<rt>い</rt></ruby>れてください。", exPlain: "お湯をここまで入れてください。", exVi: "Hãy rót nước nóng đến vạch này."
       },
@@ -288,43 +288,43 @@ window.JISSEN_DAYS[6] = {
       // Nhóm 5: IT & vá cặp từ dễ nhầm Ngày 05
       {
         id: "v37", group: "g5", wordHtml: "<ruby>種類<rt>しゅるい</rt></ruby>", kanji: "種類", reading: "しゅるい",
-        hanViet: "CHỦNG LOẠI", hanVietDetail: "種 (chủng) · 類 (loại)",
+        hanViet: "CHỦNG LOẠI", hanVietDetail: "種 CHỦNG (giống, loại) · 類 LOẠI (phân loại)",
         pos: "Danh từ", vi: "Loại, chủng loại", note: "VÁ LỖI NGÀY 05 mq9: 種類 (しゅるい = loại) ≠ 書類 (しょるい = giấy tờ hồ sơ!).",
         exHtml: "いろいろな<ruby>種類<rt>しゅるい</rt></ruby>があります。", exPlain: "いろいろな種類があります。", exVi: "Có nhiều loại khác nhau."
       },
       {
         id: "v38", group: "g5", wordHtml: "<ruby>原因<rt>げんいん</rt></ruby>", kanji: "原因", reading: "げんいん",
-        hanViet: "NGUYÊN NHÂN", hanVietDetail: "原 (nguồn gốc) · 因 (nguyên do)",
+        hanViet: "NGUYÊN NHÂN", hanVietDetail: "原 NGUYÊN (nguồn gốc) · 因 NHÂN (nguyên do)",
         pos: "Danh từ", vi: "Nguyên nhân (lỗi, bug)", note: "Từ khóa debug: エラーの原因を調べる.",
         exHtml: "エラーの<ruby>原因<rt>げんいん</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べます。", exPlain: "エラーの原因を調べます。", exVi: "Tôi sẽ điều tra nguyên nhân lỗi."
       },
       {
         id: "v39", group: "g5", wordHtml: "<ruby>方法<rt>ほうほう</rt></ruby>", kanji: "方法", reading: "ほうほう",
-        hanViet: "PHƯƠNG PHÁP", hanVietDetail: "方 (cách) · 法 (phép)",
+        hanViet: "PHƯƠNG PHÁP", hanVietDetail: "方 PHƯƠNG (hướng, cách) · 法 PHÁP (phép tắc)",
         pos: "Danh từ", vi: "Phương pháp, cách thức", note: "Trường âm cả hai: ほう・ほう.",
         exHtml: "この<ruby>方法<rt>ほうほう</rt></ruby>、<ruby>簡単<rt>かんたん</rt></ruby>そうですね。", exPlain: "この方法、簡単そうですね。", exVi: "Phương pháp này trông có vẻ đơn giản nhỉ."
       },
       {
         id: "v40", group: "g5", wordHtml: "<ruby>手順<rt>てじゅん</rt></ruby>", kanji: "手順", reading: "てじゅん",
-        hanViet: "THỦ THUẬN", hanVietDetail: "手 (tay/bước) · 順 (thứ tự)",
+        hanViet: "THỦ THUẬN", hanVietDetail: "手 THỦ (tay, bước) · 順 THUẬN (thứ tự)",
         pos: "Danh từ IT", vi: "Quy trình, các bước thực hiện", note: "Rất hay dùng trong tài liệu hướng dẫn / deploy.",
         exHtml: "この<ruby>手順<rt>てじゅん</rt></ruby>、<ruby>難<rt>むずか</rt></ruby>しくないですか。", exPlain: "この手順、難しくないですか。", exVi: "Quy trình này không khó chứ?"
       },
       {
         id: "v41", group: "g5", wordHtml: "ライブラリ", kanji: "ライブラリ", reading: "らいぶらり",
-        hanViet: "LIBRARY (CODE)", hanVietDetail: "Thư viện phần mềm (KHÔNG dùng 図書館 = nhà sách!)",
+        hanViet: "", hanVietDetail: "",
         pos: "Danh từ IT", vi: "Thư viện code / package", note: "VÁ LỖI NGÀY 05 ar9: lập trình dùng ライブラリ, không dịch sang 図書館.",
         exHtml: "このライブラリを<ruby>使<rt>つか</rt></ruby>ってみたいです。", exPlain: "このライブラリを使ってみたいです。", exVi: "Tôi muốn thử dùng thư viện này."
       },
       {
         id: "v42", group: "g5", wordHtml: "<ruby>商品<rt>しょうひん</rt></ruby>", kanji: "商品", reading: "しょうひん",
-        hanViet: "THƯƠNG PHẨM", hanVietDetail: "商 (buôn bán) · 品 (mặt hàng)",
+        hanViet: "THƯƠNG PHẨM", hanVietDetail: "商 THƯƠNG (buôn bán) · 品 PHẨM (mặt hàng)",
         pos: "Danh từ", vi: "Sản phẩm, hàng hóa", note: "Trường âm しょう ở đầu.",
         exHtml: "この<ruby>商品<rt>しょうひん</rt></ruby>は<ruby>人気<rt>にんき</rt></ruby>があります。", exPlain: "この商品は人気があります。", exVi: "Sản phẩm này rất được ưa chuộng."
       },
       {
         id: "v43", group: "g5", wordHtml: "<ruby>昼休<rt>ひるやす</rt></ruby>み", kanji: "昼休み", reading: "ひるやすみ",
-        hanViet: "TRƯU HƯU", hanVietDetail: "昼 (trưa) · 休み (nghỉ)",
+        hanViet: "TRÚ HƯU", hanVietDetail: "昼 TRÚ (ban ngày, buổi trưa) · 休 HƯU (nghỉ ngơi)",
         pos: "Danh từ", vi: "Giờ nghỉ trưa", note: "Ở công ty Nhật thường là 12:00–13:00.",
         exHtml: "<ruby>昼休<rt>ひるやす</rt></ruby>みに<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べます。", exPlain: "昼休みに一緒に食べます。", exVi: "Giờ nghỉ trưa tôi ăn cùng mọi người."
       },
@@ -366,7 +366,7 @@ window.JISSEN_DAYS[6] = {
       { id: "mq21", viPrompt: "Loại, chủng loại (≠ 書類)", posHint: "Danh từ", contextClue: "いろいろな [ ___ ] があります。", accepted: ["しゅるい", "種類"], hanViet: "CHỦNG LOẠI", display: "<ruby>種類<rt>しゅるい</rt></ruby>", reading: "しゅるい" },
       { id: "mq22", viPrompt: "Nguyên nhân (lỗi, bug)", posHint: "Danh từ", contextClue: "エラーの [ ___ ] を調べます。", accepted: ["げんいん", "原因"], hanViet: "NGUYÊN NHÂN", display: "<ruby>原因<rt>げんいん</rt></ruby>", reading: "げんいん" },
       { id: "mq23", viPrompt: "Quy trình, các bước", posHint: "Danh từ IT", contextClue: "この [ ___ ]、難しくないですか。", accepted: ["てじゅん", "手順"], hanViet: "THỦ THUẬN", display: "<ruby>手順<rt>てじゅん</rt></ruby>", reading: "てじゅん" },
-      { id: "mq24", viPrompt: "Thư viện code (KHÔNG 図書館!)", posHint: "Danh từ IT", contextClue: "この [ ___ ] を使ってみたいです。", accepted: ["らいぶらり", "ライブラリ"], hanViet: "LIBRARY", display: "ライブラリ", reading: "らいぶらり" },
+      { id: "mq24", viPrompt: "Thư viện code (KHÔNG 図書館!)", posHint: "Danh từ IT", contextClue: "この [ ___ ] を使ってみたいです。", accepted: ["らいぶらり", "ライブラリ"], hanViet: "", display: "ライブラリ", reading: "らいぶらり" },
       { id: "mq25", viPrompt: "Quyết định, chốt (thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "予定を [ ___ ] ましょう。", accepted: ["きめる", "決める"], hanViet: "QUYẾT", display: "<ruby>決める<rt>きめる</rt></ruby>", reading: "きめる" }
     ],
 

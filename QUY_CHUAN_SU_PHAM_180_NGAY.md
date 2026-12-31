@@ -29,3 +29,10 @@ Tài liệu này là chốt chặn bắt buộc phải kiểm tra bằng script 
 3. **Không trùng lặp Ca 4:** `0` câu trùng với các ngày trước và `0` trùng nội bộ.
 4. **Kiểm định UI & mã nguồn:** `node --check` pass toàn bộ JS; `check_ui_surface.py` đạt `0 findings` và `global_tabular_nums: true`.
 5. **Chấm điểm công bằng:** chấp nhận số thường / số Hán tự / Kanji / Hiragana (nhưng giữ chặt bẫy chữ Hán đồng âm IME và `readingQuiz` thuần Hiragana).
+
+## 5. Quy Chuẩn Chiết Tự Hán Việt & Phông Chữ Tiếng Việt (`100% Per-Kanji Breakdown`)
+- **Định dạng bắt buộc** cho mọi từ có Kanji trong `vocabDeck`: `hanViet` là chuỗi âm Hán Việt chuẩn IN HOA (`DỊCH SỞ`, `SĨ DẠNG THƯ`, `TIẾN DUỆ`), và `hanVietDetail` **bắt buộc chiết tự từng chữ Hán một** theo đúng mẫu: `Chữ ÂM_HV (nghĩa gốc) · Chữ ÂM_HV (nghĩa gốc)` (kể cả chữ lặp lại như `日曜日`).
+- **Đối chiếu từ điển chuẩn** (`kanji_hack_nao_n1_n5.json` và `finalDBSHanVietSound_Production.sqlite`) — cấm đoán mò âm Hán Việt (`様 = DẠNG`, `捗 = DUỆ`, `賑 = CHẨN`, `差 = SAI`, `昼 = TRÚ`, `机 = KỶ`, `映 = ÁNH`).
+- **Cấm gán nhãn Hán Việt giả** cho từ mượn Katakana thuần (`パソコン`, `ボタン`, `ライブラリ`, `ログイン`, `デプロイ`) hoặc trợ từ/phó từ không có Kanji (`〜について`, `〜ですから`, `それに`, `たくさん`, `とりあえず`) — phải để `hanViet: ""` và `hanVietDetail: ""`.
+- **Từ thường viết Hiragana nhưng có gốc Kanji hữu ích** (như `ゆうべ ← 昨夜`, `なる ← 成る`, `にぎやか ← 賑やか`, `すばらしい ← 素晴らしい`, `もつ ← 持つ`, `すっぱい ← 酸っぱい`, `つく ← 付く`, `かかる ← 掛かる`, `あと ← 後`) ghi rõ `"(viết Hiragana)"` ở `hanViet` và chiết tự đầy đủ từng Kanji gốc ở `hanVietDetail`.
+- **Tách phông chữ JP/VN tuyệt đối:** Mọi chữ tiếng Việt (nhất là nguyên âm dấu chồng `ố, ệ, ự, ắ, ẫ, ứ`) **bắt buộc** dùng `--font-ui` (`Chakra Petch`); `--font-jp` (`Shippori Mincho`) chỉ áp dụng riêng cho ký tự tiếng Nhật (`renderMixedJpText()` / `.hv-kanji`), tuyệt đối cấm đặt cả dòng tiếng Việt lẫn tiếng Nhật vào `.jp`.

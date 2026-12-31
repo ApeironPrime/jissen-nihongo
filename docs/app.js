@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261230v25";
+  const APP_VERSION = "20261231v26";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -1138,6 +1138,34 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderMixedJpText(str) {
+    return escapeHtml(String(str || "")).replace(
+      /([\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]+)/g,
+      '<span class="jp">$1</span>'
+    );
+  }
+
+  function formatHanVietDetailHtml(detailStr) {
+    const raw = String(detailStr || "").trim();
+    if (!raw) return "";
+    const parts = raw.split(/\s*·\s*/).filter(Boolean);
+    return parts
+      .map((seg) => {
+        const m = seg.match(
+          /^([\u3400-\u4dbf\u4e00-\u9fff]+)\s+([A-ZÀ-ỸĐ]+(?:\s+[A-ZÀ-ỸĐ]+)*)(?:\s*(\([^)]+\)))?(.*)$/
+        );
+        if (m) {
+          const kanji = escapeHtml(m[1]);
+          const sound = escapeHtml(m[2]);
+          const gloss = m[3] ? `<span class="hv-gloss">${renderMixedJpText(m[3])}</span>` : "";
+          const tail = m[4] && m[4].trim() ? `<span class="hv-gloss">${renderMixedJpText(m[4].trim())}</span>` : "";
+          return `<span class="hv-chip"><span class="hv-kanji jp">${kanji}</span><strong class="hv-sound">${sound}</strong>${gloss}${tail}</span>`;
+        }
+        return `<span class="hv-chip">${renderMixedJpText(seg)}</span>`;
+      })
+      .join("");
+  }
+
   function stripRubyToPlain(html) {
     return String(html || "")
       .replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, "")
@@ -1663,7 +1691,7 @@
                   `
                       : `
                     <div class="fc-meaning-vi">${escapeHtml(card.vi)}</div>
-                    ${card.hanVietDetail ? `<div class="fc-hv-detail">Hán Việt · ${escapeHtml(card.hanVietDetail)}</div>` : ""}
+                    ${card.hanVietDetail ? `<div class="fc-hv-detail"><span class="fc-hv-label">CHIẾT TỰ:</span>${formatHanVietDetailHtml(card.hanVietDetail)}</div>` : ""}
                     <div class="fc-note">${escapeHtml(card.note)}</div>
                   `
                   }
@@ -1746,8 +1774,8 @@
                     <td class="jp" style="font-weight:700;white-space:nowrap">${w.wordHtml}${w.hanViet ? `<div class="table-hv">${escapeHtml(w.hanViet)}</div>` : ""}</td>
                     <td class="jp" style="white-space:nowrap">${escapeHtml(w.reading)}</td>
                     <td style="font-size:12px;color:var(--text-muted);white-space:nowrap">${escapeHtml(w.pos)}</td>
-                    <td><strong>${escapeHtml(w.vi)}</strong>${w.hanVietDetail ? `<div class="fc-hv-detail" style="font-size:11.5px">${escapeHtml(w.hanVietDetail)}</div>` : ""}<div style="font-size:12px;color:var(--text-muted)">${escapeHtml(w.note)}</div></td>
-                    <td class="jp" style="font-size:12.5px">${w.exHtml}<div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(w.exVi)}</div></td>
+                    <td><strong>${escapeHtml(w.vi)}</strong>${w.hanVietDetail ? `<div class="fc-hv-detail">${formatHanVietDetailHtml(w.hanVietDetail)}</div>` : ""}<div style="font-size:12px;color:var(--text-muted)">${escapeHtml(w.note)}</div></td>
+                    <td class="jp" style="font-size:12.5px">${w.exHtml}<div style="font-family:var(--font-ui);font-size:11.5px;color:var(--text-muted)">${escapeHtml(w.exVi)}</div></td>
                     <td><button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(w.reading)}" type="button">Nghe</button></td>
                   </tr>
                 `
@@ -1819,7 +1847,7 @@
                   <span class="tag">${escapeHtml(currentMeaning.posHint)}</span>
                 </div>
                 <div class="drill-prompt">${escapeHtml(currentMeaning.viPrompt)}</div>
-                <p class="drill-hint jp">Ngữ cảnh: ${escapeHtml(currentMeaning.contextClue)}</p>
+                <p class="drill-hint">Ngữ cảnh: ${renderMixedJpText(currentMeaning.contextClue)}</p>
                 <div class="input-row">
                   <input id="ca1-meaning-input" class="text-input ${meaningNeedsCorrection ? "is-correction-input" : ""}" type="text" placeholder="${meaningNeedsCorrection ? "Gõ lại đáp án đúng bên dưới rồi nhấn Enter..." : "Gõ Hiragana hoặc Kanji..."}" autocomplete="off" />
                   <button id="ca1-meaning-submit" class="btn btn-primary" type="button">${meaningNeedsCorrection ? "Gõ đúng để tiếp →" : "Kiểm tra"}</button>
@@ -2546,10 +2574,10 @@
                       (cg, idx) => `
                     <div class="contrast-card ${idx === 1 ? "is-change" : "is-static"}">
                       <div class="contrast-badge">${escapeHtml(cg.badge)}</div>
-                      <div class="contrast-formula jp">${escapeHtml(cg.formula)}</div>
+                      <div class="contrast-formula">${renderMixedJpText(cg.formula)}</div>
                       <p class="contrast-when">${escapeHtml(cg.when)}</p>
-                      <ul class="contrast-examples jp">
-                        ${cg.examples.map((ex) => `<li>${escapeHtml(ex)}</li>`).join("")}
+                      <ul class="contrast-examples">
+                        ${cg.examples.map((ex) => `<li>${renderMixedJpText(ex)}</li>`).join("")}
                       </ul>
                     </div>
                   `
@@ -2654,9 +2682,9 @@
                   <button class="btn btn-sm btn-ghost js-speak" data-text="${escapeHtml(currentDrill.reading)}" type="button">Nghe gợi ý</button>
                 </div>
               </div>
-              <div class="drill-prompt jp">${escapeHtml(currentDrill.prompt)}</div>
+              <div class="drill-prompt">${renderMixedJpText(currentDrill.prompt)}</div>
               <p class="drill-hint">${escapeHtml(currentDrill.target)}</p>
-              ${currentDrill.formula ? `<p class="drill-formula-box jp" id="ca2-drill-formula" hidden><strong>Công thức:</strong> ${escapeHtml(currentDrill.formula)}</p>` : ""}
+              ${currentDrill.formula ? `<p class="drill-formula-box" id="ca2-drill-formula" hidden><strong>Công thức:</strong> ${renderMixedJpText(currentDrill.formula)}</p>` : ""}
               <div class="input-row">
                 <input id="ca2-drill-input" class="text-input ${grammarNeedsCorrection ? "is-correction-input" : ""}" type="text" placeholder="${grammarNeedsCorrection ? "Gõ lại đáp án đúng bên dưới rồi nhấn Enter để qua câu..." : "Gõ tiếng Nhật rồi nhấn Enter..."}" autocomplete="off" />
                 <button id="ca2-drill-submit" class="btn btn-primary" type="button">${grammarNeedsCorrection ? "Gõ đúng để tiếp →" : "Kiểm tra"}</button>
@@ -2676,7 +2704,7 @@
                       ? `<div class="diag-reason"><strong>Vì sao sai:</strong> ${escapeHtml(grammarLastResult.whyWrong)}</div>`
                       : ""
                   }
-                  <div class="feedback-ans jp"><strong>Đáp án đúng:</strong> ${grammarLastResult.display} <span style="font-weight:500;opacity:0.8">(${grammarLastResult.reading})</span></div>
+                  <div class="feedback-ans"><strong>Đáp án đúng:</strong> <span class="jp">${grammarLastResult.display}</span> <span class="jp" style="font-weight:500;opacity:0.8">(${escapeHtml(grammarLastResult.reading)})</span></div>
                   <div style="margin-top:4px">${escapeHtml(grammarLastResult.note)}</div>
                   ${
                     grammarNeedsCorrection

@@ -1985,11 +1985,74 @@ body.hide-furigana ruby:hover rt {
 }
 
 .fc-hv-detail {
-  font-family: var(--font-jp);
-  font-size: 13.5px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.fc-hv-label {
+  font-family: var(--font-mono), var(--font-ui);
+  font-size: 11px;
   font-weight: 700;
   color: var(--warn);
-  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.hv-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.hv-chip .hv-kanji {
+  font-family: var(--font-jp);
+  font-size: 1.12em;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.hv-chip .hv-sound {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--warn);
+  letter-spacing: 0.02em;
+}
+
+.hv-chip .hv-gloss {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+td .fc-hv-detail {
+  gap: 4px;
+  margin-top: 3px;
+}
+
+td .hv-chip {
+  padding: 1px 6px;
+  font-size: 11.5px;
+  gap: 4px;
+}
+
+td .hv-chip .hv-gloss {
+  font-size: 11px;
 }
 
 .table-hv {

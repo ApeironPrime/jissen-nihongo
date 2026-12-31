@@ -94,25 +94,25 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v6", group: "g1", wordHtml: "<ruby>後<rt>うし</rt></ruby>ろ", kanji: "後ろ", reading: "うしろ",
-        hanViet: "HẬU", hanVietDetail: "後ろ (phía sau)",
+        hanViet: "HẬU", hanVietDetail: "後 HẬU (phía sau)",
         pos: "Danh từ vị trí", vi: "Phía sau", note: "Phân biệt: 後ろ (うしろ = phía sau vị trí) ≠ 後 (あと = sau thời gian).",
         exHtml: "<ruby>後<rt>うし</rt></ruby>ろにスペースをあけてください。", exPlain: "後ろにスペースをあけてください。", exVi: "Hãy chừa khoảng trống phía sau."
       },
       {
         id: "v7", group: "g1", wordHtml: "<ruby>入口<rt>いりぐち</rt></ruby>", kanji: "入口", reading: "いりぐち",
-        hanViet: "NHẬP KHẨU", hanVietDetail: "入 (vào) · 口 (cửa)",
+        hanViet: "NHẬP KHẨU", hanVietDetail: "入 NHẬP (đi vào) · 口 KHẨU (cửa, miệng)",
         pos: "Danh từ", vi: "Lối vào, cửa vào", note: "Cặp đối lập: 入口 (いりぐち) ≠ 出口 (でぐち).",
         exHtml: "<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>机<rt>つくえ</rt></ruby>があります。", exPlain: "入口の横に机があります。", exVi: "Cạnh lối vào có cái bàn."
       },
       {
         id: "v8", group: "g1", wordHtml: "<ruby>机<rt>つくえ</rt></ruby>", kanji: "机", reading: "つくえ",
-        hanViet: "CƠ", hanVietDetail: "机 CƠ (bàn làm việc/học)",
+        hanViet: "KỶ", hanVietDetail: "机 KỶ (cái bàn làm việc/học — ≠ 機 CƠ máy móc)",
         pos: "Danh từ", vi: "Bàn làm việc, bàn học", note: "Khác テーブル (bàn ăn/bàn hội trường tròn).",
         exHtml: "<ruby>資料<rt>しりょう</rt></ruby>は<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>してください。", exPlain: "資料は机の上に戻してください。", exVi: "Hãy trả tài liệu lên trên bàn."
       },
       {
         id: "v9", group: "g1", wordHtml: "<ruby>会議室<rt>かいぎしつ</rt></ruby>", kanji: "会議室", reading: "かいぎしつ",
-        hanViet: "HỘI NGHỊ THẤT", hanVietDetail: "会議 (cuộc họp) · 室 (phòng)",
+        hanViet: "HỘI NGHỊ THẤT", hanVietDetail: "会 HỘI (tụ họp) · 議 NGHỊ (bàn bạc) · 室 THẤT (phòng)",
         pos: "Danh từ", vi: "Phòng họp", note: "Chú ý 会議 (かいぎ) + 室 (しつ).",
         exHtml: "<ruby>会議室<rt>かいぎしつ</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>がつきません。", exPlain: "会議室の電気がつきません。", exVi: "Đèn phòng họp không bật lên."
       },
@@ -120,7 +120,7 @@ window.JISSEN_DAYS[7] = {
       // Nhóm 2: Sự cố & thiết bị (Bài 13)
       {
         id: "v10", group: "g2", wordHtml: "パソコン", kanji: "パソコン", reading: "ぱそこん",
-        hanViet: "PC", hanVietDetail: "Personal Computer (máy tính cá nhân)",
+        hanViet: "", hanVietDetail: "",
         pos: "Danh từ IT", vi: "Máy tính cá nhân", note: "Nói ngắn từ パーソナルコンピュータ.",
         exHtml: "すみません、パソコンが<ruby>動<rt>うご</rt></ruby>かないんですが。", exPlain: "すみません、パソコンが動かないんですが。", exVi: "Xin lỗi, máy tính không chạy ạ."
       },
@@ -132,19 +132,19 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v12", group: "g2", wordHtml: "<ruby>再起動<rt>さいきどう</rt></ruby>", kanji: "再起動", reading: "さいきどう",
-        hanViet: "TÁI KHỞI ĐỘNG", hanVietDetail: "再 (lại) · 起動 (khởi động)",
+        hanViet: "TÁI KHỞI ĐỘNG", hanVietDetail: "再 TÁI (lại lần nữa) · 起 KHỞI (bật lên) · 動 ĐỘNG (vận hành)",
         pos: "Danh từ / Nhóm 3 IT", vi: "Khởi động lại (restart)", note: "Từ sống còn khi debug/hỗ trợ máy tính.",
         exHtml: "とりあえず、<ruby>再起動<rt>さいきどう</rt></ruby>してみてください。", exPlain: "とりあえず、再起動してみてください。", exVi: "Trước mắt hãy thử khởi động lại xem."
       },
       {
         id: "v13", group: "g2", wordHtml: "<ruby>電気<rt>でんき</rt></ruby>", kanji: "電気", reading: "でんき",
-        hanViet: "ĐIỆN KHÍ", hanVietDetail: "電 (điện) · 気 (khí)",
+        hanViet: "ĐIỆN KHÍ", hanVietDetail: "電 ĐIỆN (điện năng) · 気 KHÍ (khí, luồng)",
         pos: "Danh từ", vi: "Điện, đèn điện", note: "Đi với がつく (đèn sáng) / をつける (bật đèn).",
         exHtml: "<ruby>会議室<rt>かいぎしつ</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>がつかないんです。", exPlain: "会議室の電気がつかないんです。", exVi: "Đèn phòng họp không sáng ạ."
       },
       {
         id: "v14", group: "g2", wordHtml: "つく", kanji: "つく", reading: "つく",
-        hanViet: "PHÓ", hanVietDetail: "付く (sáng đèn, bật lên — tự động từ)",
+        hanViet: "PHÓ (viết Hiragana)", hanVietDetail: "付 PHÓ (gắn vào, bật sáng) — thường viết Hiragana",
         pos: "Động từ Nhóm 1 (tự)", vi: "Sáng (đèn), bật (điều hòa/máy)", note: "Đi với が: 電気がつく / つかない.",
         exHtml: "<ruby>電気<rt>でんき</rt></ruby>がつかないんですが。", exPlain: "電気がつかないんですが。", exVi: "Đèn không sáng ạ."
       },
@@ -162,7 +162,7 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v17", group: "g2", wordHtml: "ボタン", kanji: "ボタン", reading: "ぼたん",
-        hanViet: "BUTTON", hanVietDetail: "Nút bấm (thiết bị, giao diện UI)",
+        hanViet: "", hanVietDetail: "",
         pos: "Danh từ IT / Đời sống", vi: "Nút bấm", note: "Đi với động từ を押す (nhấn nút).",
         exHtml: "このボタンを押すと、<ruby>始<rt>はじ</rt></ruby>まります。", exPlain: "このボタンを押すと、始まります。", exVi: "Ấn nút này thì sẽ bắt đầu."
       },
@@ -182,31 +182,31 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v20", group: "g3", wordHtml: "かかる", kanji: "かかる", reading: "かかる",
-        hanViet: "QUẢI", hanVietDetail: "掛かる (mất thời gian/chi phí)",
+        hanViet: "QUẢI (viết Hiragana)", hanVietDetail: "掛 QUẢI (mắc, tốn thời gian/chi phí) — thường viết Hiragana",
         pos: "Động từ Nhóm 1", vi: "Tốn, mất (thời gian/tiền)", note: "Hỏi tiến độ: どのぐらいかかりそうですか.",
         exHtml: "どのぐらいかかりそうですか。", exPlain: "どのぐらいかかりそうですか。", exVi: "Có vẻ sẽ mất khoảng bao lâu ạ?"
       },
       {
         id: "v21", group: "g3", wordHtml: "あと", kanji: "あと", reading: "あと",
-        hanViet: "HẬU", hanVietDetail: "あと (còn lại bao lâu/mấy cái)",
+        hanViet: "HẬU (viết Hiragana)", hanVietDetail: "後 HẬU (sau, phần còn lại) — thường viết Hiragana",
         pos: "Danh từ / Phó từ", vi: "Còn (thời gian/số lượng)", note: "あと10分 = còn 10 phút nữa.",
         exHtml: "あと10<ruby>分<rt>ぷん</rt></ruby>ぐらいで<ruby>終<rt>お</rt></ruby>わりそうです。", exPlain: "あと10分ぐらいで終わりそうです。", exVi: "Khoảng 10 phút nữa là xong."
       },
       {
         id: "v22", group: "g3", wordHtml: "とりあえず", kanji: "とりあえず", reading: "とりあえず",
-        hanViet: "TẠM THỜI", hanVietDetail: "Trước mắt, tạm thời xử lý",
+        hanViet: "", hanVietDetail: "",
         pos: "Phó từ", vi: "Trước mắt, tạm thời", note: "Cực kỳ hay dùng khi xử lý sự cố/họp IT.",
         exHtml: "とりあえず、<ruby>再起動<rt>さいきどう</rt></ruby>してみてください。", exPlain: "とりあえず、再起動してみてください。", exVi: "Trước mắt hãy thử khởi động lại."
       },
       {
         id: "v23", group: "g3", wordHtml: "やり<ruby>方<rt>かた</rt></ruby>", kanji: "やり方", reading: "やりかた",
-        hanViet: "PHƯƠNG", hanVietDetail: "やり (làm) + 方 (cách)",
+        hanViet: "PHƯƠNG", hanVietDetail: "方 PHƯƠNG (cách thức làm)",
         pos: "Danh từ", vi: "Cách làm", note: "Cấu trúc V(bỏ ます) + 方: やり方 / 使い方 / 書き方.",
         exHtml: "このやり<ruby>方<rt>かた</rt></ruby>がよくわからないんですが。", exPlain: "このやり方がよくわからないんですが。", exVi: "Tôi chưa rõ lắm cách làm này ạ."
       },
       {
         id: "v24", group: "g3", wordHtml: "コピー<ruby>機<rt>き</rt></ruby>", kanji: "コピー機", reading: "こぴーき",
-        hanViet: "CƠ", hanVietDetail: "コピー (sao chép) + 機 (máy)",
+        hanViet: "CƠ", hanVietDetail: "機 CƠ (máy móc, thiết bị)",
         pos: "Danh từ", vi: "Máy photocopy", note: "Cách đọc 機 ở cuối = き.",
         exHtml: "コピー<ruby>機<rt>き</rt></ruby>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらえませんか。", exPlain: "コピー機の使い方を教えてもらえませんか。", exVi: "Chỉ tôi cách dùng máy photocopy được không?"
       },
@@ -232,31 +232,31 @@ window.JISSEN_DAYS[7] = {
       // Nhóm 4: Báo trễ & xin nghỉ (Bài 14)
       {
         id: "v28", group: "g4", wordHtml: "<ruby>早退<rt>そうたい</rt></ruby>", kanji: "早退", reading: "そうたい",
-        hanViet: "TẢO THOÁI", hanVietDetail: "早 (sớm) · 退 (rút/về)",
+        hanViet: "TẢO THOÁI", hanVietDetail: "早 TẢO (sớm) · 退 THOÁI (rút lui, rời về)",
         pos: "Danh từ / Nhóm 3", vi: "Về sớm (xin về trước giờ)", note: "Trường âm そう ở đầu: そうたい.",
         exHtml: "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、<ruby>早退<rt>そうたい</rt></ruby>してもいいでしょうか。", exPlain: "明日の午後、早退してもいいでしょうか。", exVi: "Chiều mai tôi xin về sớm có được không ạ?"
       },
       {
         id: "v29", group: "g4", wordHtml: "<ruby>休<rt>やす</rt></ruby>みを<ruby>取<rt>と</rt></ruby>る", kanji: "休みを取る", reading: "やすみをとる",
-        hanViet: "HƯU · THỦ", hanVietDetail: "休み (ngày nghỉ) + 取る (lấy/xin)",
+        hanViet: "HƯU · THỦ", hanVietDetail: "休 HƯU (nghỉ ngơi) · 取 THỦ (lấy, nhận)",
         pos: "Cụm động từ", vi: "Xin nghỉ phép, nghỉ 1 ngày", note: "Dùng 取る (とる) thay vì chỉ nói 休む khi xin phép chính thức.",
         exHtml: "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>、<ruby>休<rt>やす</rt></ruby>みを<ruby>取<rt>と</rt></ruby>ってもいいでしょうか。", exPlain: "来週の月曜日、休みを取ってもいいでしょうか。", exVi: "Thứ 2 tuần sau tôi xin nghỉ có được không ạ?"
       },
       {
         id: "v30", group: "g4", wordHtml: "<ruby>遅<rt>おそ</rt></ruby>くなる", kanji: "遅くなる", reading: "おそくなる",
-        hanViet: "TRÌ", hanVietDetail: "遅い (chậm/muộn) → 遅くなる (bị muộn)",
+        hanViet: "TRÌ", hanVietDetail: "遅 TRÌ (chậm, muộn)",
         pos: "Cụm động từ", vi: "Bị muộn, tới trễ", note: "Khác 遅れる (おくれる = đến trễ giờ hẹn/tàu).",
         exHtml: "<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おそ</rt></ruby>くなりそうです。", exPlain: "今日は少し遅くなりそうです。", exVi: "Hôm nay có vẻ tôi sẽ đến hơi muộn."
       },
       {
         id: "v31", group: "g4", wordHtml: "<ruby>午後<rt>ごご</rt></ruby>", kanji: "午後", reading: "ごご",
-        hanViet: "NGỌ HẬU", hanVietDetail: "午 (trưa) · 後 (sau)",
+        hanViet: "NGỌ HẬU", hanVietDetail: "午 NGỌ (giữa trưa) · 後 HẬU (sau)",
         pos: "Danh từ thời gian", vi: "Buổi chiều", note: "Cặp đôi với 午前 (ごぜん = buổi sáng).",
         exHtml: "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、<ruby>早退<rt>そうたい</rt></ruby>してもいいでしょうか。", exPlain: "明日の午後、早退してもいいでしょうか。", exVi: "Chiều mai tôi về sớm được không ạ?"
       },
       {
         id: "v32", group: "g4", wordHtml: "<ruby>混<rt>こ</rt></ruby>む", kanji: "混む", reading: "こむ",
-        hanViet: "HỖN", hanVietDetail: "混む (đông đúc, kẹt cứng)",
+        hanViet: "HỖN", hanVietDetail: "混 HỖN (lẫn lộn, đông nghẹt)",
         pos: "Động từ Nhóm 1", vi: "Đông đúc, kẹt xe", note: "Thể て tiếp diễn nêu lý do: 道が混んでいて.",
         exHtml: "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいて、ぜんぜん<ruby>動<rt>うご</rt></ruby>きません。", exPlain: "道が混んでいて、ぜんぜん動きません。", exVi: "Đường đông nên hoàn toàn không di chuyển được."
       },
@@ -280,7 +280,7 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v36", group: "g4", wordHtml: "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません", kanji: "申し訳ありません", reading: "もうしわけありません",
-        hanViet: "THÂN DỊCH", hanVietDetail: "Câu xin lỗi trang trọng ở công ty Nhật",
+        hanViet: "THÂN DỊCH", hanVietDetail: "申 THÂN (thưa trình) · 訳 DỊCH (lời phân trần, xin lỗi)",
         pos: "Cụm cố định", vi: "Tôi thực sự xin lỗi", note: "Lịch sự hơn すみません khi đi muộn hoặc gây lỗi công việc.",
         exHtml: "<ruby>遅<rt>おそ</rt></ruby>くなって、<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません。", exPlain: "遅くなって、申し訳ありません。", exVi: "Tôi xin lỗi vì đã đến muộn."
       },
@@ -288,31 +288,31 @@ window.JISSEN_DAYS[7] = {
       // Nhóm 5: Thủ tục công sở & đối chiếu âm đọc Ngày 06
       {
         id: "v37", group: "g5", wordHtml: "<ruby>数字<rt>すうじ</rt></ruby>", kanji: "数字", reading: "すうじ",
-        hanViet: "SỐ TỰ", hanVietDetail: "数 (số) · 字 (chữ)",
+        hanViet: "SỐ TỰ", hanVietDetail: "数 SỐ (con số) · 字 TỰ (chữ viết)",
         pos: "Danh từ", vi: "Chữ số", note: "Trường âm すう ở đầu: すうじ.",
         exHtml: "<ruby>数字<rt>すうじ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れてください。", exPlain: "数字を入れてください。", exVi: "Hãy nhập con số vào."
       },
       {
         id: "v38", group: "g5", wordHtml: "<ruby>用事<rt>ようじ</rt></ruby>", kanji: "用事", reading: "ようじ",
-        hanViet: "DỤNG SỰ", hanVietDetail: "用 (dùng/cần) · 事 (việc)",
+        hanViet: "DỤNG SỰ", hanVietDetail: "用 DỤNG (cần dùng) · 事 SỰ (công việc)",
         pos: "Danh từ", vi: "Việc bận, việc riêng", note: "Trường âm よう ở đầu: ようじ.",
         exHtml: "<ruby>用事<rt>ようじ</rt></ruby>は<ruby>済<rt>す</rt></ruby>みましたか。", exPlain: "用事は済みましたか。", exVi: "Bạn làm xong việc bận chưa?"
       },
       {
         id: "v39", group: "g5", wordHtml: "<ruby>都合<rt>つごう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い", kanji: "都合が悪い", reading: "つごうがわるい",
-        hanViet: "ĐÔ HỢP · ÁC", hanVietDetail: "都合 (lịch/sự thuận tiện) + 悪い (xấu)",
+        hanViet: "ĐÔ HỢP · ÁC", hanVietDetail: "都 ĐÔ (tổng hợp) · 合 HỢP (phù hợp) · 悪 ÁC (xấu, bất tiện)",
         pos: "Cụm tính từ い", vi: "Không tiện, bận lịch", note: "Trường âm ごう: つごうがわるい.",
         exHtml: "すみません。<ruby>明日<rt>あした</rt></ruby>は<ruby>都合<rt>つごう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いです。", exPlain: "すみません。明日は都合が悪いです。", exVi: "Xin lỗi, ngày mai tôi không tiện."
       },
       {
         id: "v40", group: "g5", wordHtml: "<ruby>役所<rt>やくしょ</rt></ruby>", kanji: "役所", reading: "やくしょ",
-        hanViet: "DỊCH SỞ", hanVietDetail: "役 (công vụ) · 所 (nơi chốn)",
+        hanViet: "DỊCH SỞ", hanVietDetail: "役 DỊCH (việc công, phục dịch) · 所 SỞ (nơi chốn, cơ sở)",
         pos: "Danh từ", vi: "Cơ quan hành chính / ủy ban", note: "市役所 (ủy ban thành phố) = しやくしょ.",
         exHtml: "<ruby>役所<rt>やくしょ</rt></ruby>に<ruby>行<rt>い</rt></ruby>かなければならないんです。", exPlain: "役所に行かなければならないんです。", exVi: "Tôi phải đi tới cơ quan hành chính."
       },
       {
         id: "v41", group: "g5", wordHtml: "<ruby>連絡先<rt>れんらくさき</rt></ruby>", kanji: "連絡先", reading: "れんらくさき",
-        hanViet: "LIÊN LẠC TIÊN", hanVietDetail: "連絡 (liên lạc) · 先 (địa chỉ/đầu mối)",
+        hanViet: "LIÊN LẠC TIÊN", hanVietDetail: "連 LIÊN (kết nối) · 絡 LẠC (giữ liên hệ) · 先 TIÊN (đầu mối, địa chỉ)",
         pos: "Danh từ", vi: "Thông tin liên lạc", note: "Dùng khi điền đơn xin nghỉ, hồ sơ phỏng vấn.",
         exHtml: "ここに<ruby>連絡先<rt>れんらくさき</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。", exPlain: "ここに連絡先を書いてください。", exVi: "Hãy ghi thông tin liên lạc vào đây."
       },
@@ -324,19 +324,19 @@ window.JISSEN_DAYS[7] = {
       },
       {
         id: "v43", group: "g5", wordHtml: "<ruby>休憩<rt>きゅうけい</rt></ruby>", kanji: "休憩", reading: "きゅうけい",
-        hanViet: "HƯU KHẾ", hanVietDetail: "休 (nghỉ) · 憩 (nghỉ ngơi)",
+        hanViet: "HƯU KHẾ", hanVietDetail: "休 HƯU (nghỉ) · 憩 KHẾ (nghỉ ngơi thư giãn)",
         pos: "Danh từ / Nhóm 3", vi: "Nghỉ giải lao", note: "Trường âm kép: きゅう・けい.",
         exHtml: "ちょっと<ruby>休憩<rt>きゅうけい</rt></ruby>してもいいですか。", exPlain: "ちょっと休憩してもいいですか。", exVi: "Tôi nghỉ giải lao chút được không?"
       },
       {
         id: "v44", group: "g5", wordHtml: "<ruby>上司<rt>じょうし</rt></ruby>", kanji: "上司", reading: "じょうし",
-        hanViet: "THƯỢNG TƯ", hanVietDetail: "上 (trên) · 司 (quản lý)",
+        hanViet: "THƯỢNG TƯ", hanVietDetail: "上 THƯỢNG (cấp trên) · 司 TƯ (chỉ huy, quản lý)",
         pos: "Danh từ", vi: "Cấp trên, sếp", note: "Trường âm じょう ở đầu: じょうし.",
         exHtml: "<ruby>今日中<rt>きょうじゅう</rt></ruby>に<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>します。", exPlain: "今日中に上司に報告します。", exVi: "Tôi sẽ báo cáo cấp trên trong hôm nay."
       },
       {
         id: "v45", group: "g5", wordHtml: "<ruby>食品<rt>しょくひん</rt></ruby>", kanji: "食品", reading: "しょくひん",
-        hanViet: "THỰC PHẨM", hanVietDetail: "食 (ăn) · 品 (hàng hóa)",
+        hanViet: "THỰC PHẨM", hanVietDetail: "食 THỰC (ăn uống) · 品 PHẨM (hàng hóa)",
         pos: "Danh từ", vi: "Thực phẩm (≠ 商品 hàng hóa!)", note: "VÁ LỖI NGÀY 06 rq36: 食品 = しょくひん (thực phẩm) ≠ 商品 = しょうひん (sản phẩm/hàng hóa!).",
         exHtml: "<ruby>食品<rt>しょくひん</rt></ruby>と<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えないでください。", exPlain: "食品と商品を間違えないでください。", exVi: "Đừng nhầm giữa thực phẩm và sản phẩm."
       }
@@ -348,13 +348,13 @@ window.JISSEN_DAYS[7] = {
       { id: "mq3", viPrompt: "Bên ngoài", posHint: "Danh từ vị trí", contextClue: "[ ___ ] の店に頼みました。", accepted: ["そと", "外"], hanViet: "NGOẠI", display: "<ruby>外<rt>そと</rt></ruby>", reading: "そと" },
       { id: "mq4", viPrompt: "Bên cạnh (ngang)", posHint: "Danh từ vị trí", contextClue: "入口の [ ___ ] に置いてください。", accepted: ["よこ", "横"], hanViet: "HOÀNH", display: "<ruby>横<rt>よこ</rt></ruby>", reading: "よこ" },
       { id: "mq5", viPrompt: "Phía sau (vị trí)", posHint: "Danh từ vị trí", contextClue: "[ ___ ] にスペースをあけてください。", accepted: ["うしろ", "後ろ"], hanViet: "HẬU", display: "<ruby>後<rt>うし</rt></ruby>ろ", reading: "うしろ" },
-      { id: "mq6", viPrompt: "Bàn làm việc, bàn học", posHint: "Danh từ", contextClue: "資料は [ ___ ] の上に戻してください。", accepted: ["つくえ", "机"], hanViet: "CƠ", display: "<ruby>机<rt>つくえ</rt></ruby>", reading: "つくえ" },
+      { id: "mq6", viPrompt: "Bàn làm việc, bàn học", posHint: "Danh từ", contextClue: "資料は [ ___ ] の上に戻してください。", accepted: ["つくえ", "机"], hanViet: "KỶ", display: "<ruby>机<rt>つくえ</rt></ruby>", reading: "つくえ" },
       { id: "mq7", viPrompt: "Phòng họp", posHint: "Danh từ", contextClue: "[ ___ ] の電気がつきません。", accepted: ["かいぎしつ", "会議室"], hanViet: "HỘI NGHỊ THẤT", display: "<ruby>会議室<rt>かいぎしつ</rt></ruby>", reading: "かいぎしつ" },
       { id: "mq8", viPrompt: "Chạy, hoạt động (tự động từ)", posHint: "Động từ Nhóm 1", contextClue: "パソコンが [ ___ ] かないんですが。", accepted: ["うごく", "動く"], hanViet: "ĐỘNG", display: "<ruby>動く<rt>うごく</rt></ruby>", reading: "うごく" },
       { id: "mq9", viPrompt: "Khởi động lại (restart)", posHint: "Danh từ IT", contextClue: "とりあえず、[ ___ ] してみてください。", accepted: ["さいきどう", "再起動"], hanViet: "TÁI KHỞI ĐỘNG", display: "<ruby>再起動<rt>さいきどう</rt></ruby>", reading: "さいきどう" },
       { id: "mq10", viPrompt: "Ấn, nhấn (nút)", posHint: "Động từ Nhóm 1", contextClue: "このボタンを [ ___ ] と、始まります。", accepted: ["おす", "押す"], hanViet: "ÁP", display: "<ruby>押す<rt>おす</rt></ruby>", reading: "おす" },
       { id: "mq11", viPrompt: "Kết thúc, xong (tự động từ)", posHint: "Động từ Nhóm 1", contextClue: "あと10分ぐらいで [ ___ ] りそうです。", accepted: ["おわる", "終わる"], hanViet: "CHUNG", display: "<ruby>終わる<rt>おわる</rt></ruby>", reading: "おわる" },
-      { id: "mq12", viPrompt: "Trước mắt, tạm thời", posHint: "Phó từ", contextClue: "[ ___ ]、再起動してみてください。", accepted: ["とりあえず"], hanViet: "TẠM THỜI", display: "とりあえず", reading: "とりあえず" },
+      { id: "mq12", viPrompt: "Trước mắt, tạm thời", posHint: "Phó từ", contextClue: "[ ___ ]、再起動してみてください。", accepted: ["とりあえず"], hanViet: "", display: "とりあえず", reading: "とりあえず" },
       { id: "mq13", viPrompt: "Cách làm", posHint: "Danh từ", contextClue: "この [ ___ ] がよくわからないんですが。", accepted: ["やりかた", "やり方"], hanViet: "PHƯƠNG", display: "やり<ruby>方<rt>かた</rt></ruby>", reading: "やりかた" },
       { id: "mq14", viPrompt: "Trả lại chỗ cũ (tha động từ)", posHint: "Động từ Nhóm 1", contextClue: "資料を机の上に [ ___ ] てください。", accepted: ["もどす", "戻す"], hanViet: "LỆ", display: "<ruby>戻す<rt>もどす</rt></ruby>", reading: "もどす" },
       { id: "mq15", viPrompt: "Quay lại (tự động từ)", posHint: "Động từ Nhóm 1", contextClue: "15分で [ ___ ] ります。", accepted: ["もどる", "戻る"], hanViet: "LỆ", display: "<ruby>戻る<rt>もどる</rt></ruby>", reading: "もどる" },
@@ -428,7 +428,7 @@ window.JISSEN_DAYS[7] = {
       { id: "rq5", prompt: "横", hint: "Bên cạnh (ngang)", hanViet: "HOÀNH", answer: "よこ", explain: "横 = よこ." },
       { id: "rq6", prompt: "後ろ", hint: "Phía sau", hanViet: "HẬU", answer: "うしろ", explain: "後ろ = うしろ." },
       { id: "rq7", prompt: "入口", hint: "Lối vào", hanViet: "NHẬP KHẨU", answer: "いりぐち", explain: "Biến âm く → ぐ." },
-      { id: "rq8", prompt: "机", hint: "Bàn làm việc", hanViet: "CƠ", answer: "つくえ", explain: "机 = つくえ." },
+      { id: "rq8", prompt: "机", hint: "Bàn làm việc", hanViet: "KỶ", answer: "つくえ", explain: "机 = つくえ." },
       { id: "rq9", prompt: "会議室", hint: "Phòng họp", hanViet: "HỘI NGHỊ THẤT", answer: "かいぎしつ", explain: "かいぎ + しつ." },
       { id: "rq10", prompt: "動く", hint: "Hoạt động, chạy", hanViet: "ĐỘNG", answer: "うごく", explain: "動く = うごく." },
       { id: "rq11", prompt: "再起動", hint: "Khởi động lại", hanViet: "TÁI KHỞI ĐỘNG", answer: "さいきどう", explain: "Trường âm どう ở cuối." },

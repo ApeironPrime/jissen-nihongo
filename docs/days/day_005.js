@@ -150,7 +150,7 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "v15", group: "g2", wordHtml: "<ruby>教科書<rt>きょうかしょ</rt></ruby>", kanji: "教科書", reading: "きょうかしょ",
-        hanViet: "GIÁO KHOA THƯ", hanVietDetail: "教 (dạy) · 科 (môn học) · 書 (sách)",
+        hanViet: "GIÁO KHOA THƯ", hanVietDetail: "教 GIÁO (giảng dạy) · 科 KHOA (môn học) · 書 THƯ (sách)",
         pos: "Danh từ", vi: "Sách giáo khoa", note: "Trường âm きょう ở đầu; cuối là しょ ngắn.",
         exHtml: "<ruby>教科書<rt>きょうかしょ</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>で<ruby>買<rt>か</rt></ruby>います。", exPlain: "教科書は自分で買います。", exVi: "Sách giáo khoa thì tự mua."
       },
@@ -176,13 +176,13 @@ window.JISSEN_DAYS[5] = {
       // Nhóm 3: Khóa học, Chi phí & Đăng ký (Bài 10)
       {
         id: "v19", group: "g3", wordHtml: "<ruby>教室<rt>きょうしつ</rt></ruby>", kanji: "教室", reading: "きょうしつ",
-        hanViet: "GIÁO THẤT", hanVietDetail: "教 (dạy) · 室 (phòng học)",
+        hanViet: "GIÁO THẤT", hanVietDetail: "教 GIÁO (giảng dạy) · 室 THẤT (phòng)",
         pos: "Danh từ", vi: "Lớp học, phòng học", note: "Trường âm きょう ở đầu; cuối là しつ.",
         exHtml: "<ruby>日本語教室<rt>にほんごきょうしつ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>したいんですが……。", exPlain: "日本語教室に参加したいんですが……。", exVi: "Tôi muốn tham gia lớp tiếng Nhật thì..."
       },
       {
         id: "v20", group: "g3", wordHtml: "<ruby>公民館<rt>こうみんかん</rt></ruby>", kanji: "公民館", reading: "こうみんかん",
-        hanViet: "CÔNG DÂN QUÁN", hanVietDetail: "公民 (người dân công cộng) · 館 (tòa nhà)",
+        hanViet: "CÔNG DÂN QUÁN", hanVietDetail: "公 CÔNG (công cộng) · 民 DÂN (người dân) · 館 QUÁN (tòa nhà)",
         pos: "Danh từ", vi: "Nhà văn hóa công cộng", note: "Nơi hay mở lớp tiếng Nhật miễn phí ở địa phương Nhật.",
         exHtml: "<ruby>公民館<rt>こうみんかん</rt></ruby>の<ruby>教室<rt>きょうしつ</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>しています。", exPlain: "公民館の教室で勉強しています。", exVi: "Tôi đang học ở lớp tại nhà văn hóa."
       },
@@ -200,7 +200,7 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "v23", group: "g3", wordHtml: "<ruby>用意<rt>ようい</rt></ruby>", kanji: "用意", reading: "ようい",
-        hanViet: "DỤNG Ý", hanVietDetail: "用 (dùng) · 意 (tâm ý chuẩn bị)",
+        hanViet: "DỤNG Ý", hanVietDetail: "用 DỤNG (sử dụng) · 意 Ý (tâm ý chuẩn bị)",
         pos: "Danh từ / Nhóm 3", vi: "Chuẩn bị sẵn sàng", note: "Trường âm よう ở đầu.",
         exHtml: "<ruby>資料<rt>しりょう</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>こちらで<ruby>用意<rt>ようい</rt></ruby>します。", exPlain: "資料は全部こちらで用意します。", exVi: "Tài liệu toàn bộ bên tôi sẽ chuẩn bị."
       },
@@ -250,19 +250,19 @@ window.JISSEN_DAYS[5] = {
       },
       {
         id: "v31", group: "g4", wordHtml: "<ruby>一回<rt>いっかい</rt></ruby>", kanji: "一回", reading: "いっかい",
-        hanViet: "NHẤT HỒI", hanVietDetail: "一 (một) · 回 (lần, lượt — xúc âm っ!)",
+        hanViet: "NHẤT HỒI", hanVietDetail: "一 NHẤT (một) · 回 HỒI (lần, lượt)",
         pos: "Bộ đếm số lần", vi: "Một lần, một buổi", note: "Biến âm xúc âm っ: いっかい. Tần suất: 週に一回.",
         exHtml: "<ruby>週<rt>しゅう</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby>、<ruby>会議<rt>かいぎ</rt></ruby>があります。", exPlain: "週に一回、会議があります。", exVi: "Một tuần có cuộc họp 1 lần."
       },
       {
         id: "v32", group: "g4", wordHtml: "<ruby>六回<rt>ろっかい</rt></ruby>", kanji: "六回", reading: "ろっかい",
-        hanViet: "LỤC HỒI", hanVietDetail: "六 (sáu) · 回 (lần — xúc âm っ!)",
+        hanViet: "LỤC HỒI", hanVietDetail: "六 LỤC (sáu) · 回 HỒI (lần, lượt)",
         pos: "Bộ đếm số lần", vi: "Sáu lần", note: "Bẫy biến âm: ろっかい (1, 6, 8, 10 đều có xúc âm っ!).",
         exHtml: "<ruby>今月<rt>こんげつ</rt></ruby>は<ruby>六回<rt>ろっかい</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>しました。", exPlain: "今月は六回練習しました。", exVi: "Tháng này tôi đã luyện tập 6 lần."
       },
       {
         id: "v33", group: "g4", wordHtml: "<ruby>三回<rt>さんかい</rt></ruby>", kanji: "三回", reading: "さんかい",
-        hanViet: "TAM HỒI", hanVietDetail: "三 (ba) · 回 (lần — KHÔNG có ten-ten!)",
+        hanViet: "TAM HỒI", hanVietDetail: "三 TAM (ba) · 回 HỒI (lần, lượt)",
         pos: "Bộ đếm số lần", vi: "Ba lần", note: "PHÂN BIỆT: 三回 (さんかい = 3 lần) ≠ 三階 (さんがい = tầng 3!).",
         exHtml: "テストを<ruby>三回<rt>さんかい</rt></ruby><ruby>行<rt>おこな</rt></ruby>いました。", exPlain: "テストを三回行いました。", exVi: "Tôi đã chạy kiểm thử 3 lần."
       },
@@ -288,25 +288,25 @@ window.JISSEN_DAYS[5] = {
       // Nhóm 5: Công sở IT & Chủ động hỗ trợ Team
       {
         id: "v37", group: "g5", wordHtml: "<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>", kanji: "使い方", reading: "つかいかた",
-        hanViet: "SỬ · PHƯƠNG", hanVietDetail: "使い (bỏ ます) + 方 (cách thức)",
+        hanViet: "SỬ · PHƯƠNG", hanVietDetail: "使 SỬ (sử dụng) · 方 PHƯƠNG (cách thức)",
         pos: "Danh từ (V-方)", vi: "Cách sử dụng", note: "Rất hay dùng với thư viện/API: このツールの使い方.",
         exHtml: "このAPIの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらえませんか。", exPlain: "このAPIの使い方を教えてもらえませんか。", exVi: "Bạn chỉ tôi cách dùng API này được không?"
       },
       {
         id: "v38", group: "g5", wordHtml: "<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>", kanji: "書き方", reading: "かきかた",
-        hanViet: "THƯ · PHƯƠNG", hanVietDetail: "書き (bỏ ます) + 方 (cách viết)",
+        hanViet: "THƯ · PHƯƠNG", hanVietDetail: "書 THƯ (viết) · 方 PHƯƠNG (cách thức)",
         pos: "Danh từ (V-方)", vi: "Cách viết, cách điền", note: "Đọc rõ かきかた.",
         exHtml: "テストコードの<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>がわかりません。", exPlain: "テストコードの書き方がわかりません。", exVi: "Tôi không rõ cách viết test code."
       },
       {
         id: "v39", group: "g5", wordHtml: "<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>", kanji: "読み方", reading: "よみかた",
-        hanViet: "ĐỘC · PHƯƠNG", hanVietDetail: "読み (bỏ ます) + 方 (cách đọc)",
+        hanViet: "ĐỘC · PHƯƠNG", hanVietDetail: "読 ĐỘC (đọc) · 方 PHƯƠNG (cách thức)",
         pos: "Danh từ (V-方)", vi: "Cách đọc", note: "Câu hỏi xóa mù Kanji số 1 khi vào công ty Nhật!",
         exHtml: "この<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。", exPlain: "この漢字の読み方を教えてください。", exVi: "Hãy chỉ giúp tôi cách đọc chữ Hán này."
       },
       {
         id: "v40", group: "g5", wordHtml: "<ruby>手伝<rt>てつだ</rt></ruby>う", kanji: "手伝う", reading: "てつだう",
-        hanViet: "THỦ TRUYỀN", hanVietDetail: "手 (tay) · 伝 (truyền tiếp) = phụ giúp",
+        hanViet: "THỦ TRUYỀN", hanVietDetail: "手 THỦ (tay) · 伝 TRUYỀN (chuyền tiếp, phụ giúp)",
         pos: "Động từ Nhóm 1", vi: "Giúp đỡ, phụ giúp", note: "Đề nghị giúp: 手伝いましょうか.",
         exHtml: "よかったら、<ruby>手伝<rt>てつだ</rt></ruby>いましょうか。", exPlain: "よかったら、手伝いましょうか。", exVi: "Nếu được thì để tôi phụ giúp bạn nhé?"
       },

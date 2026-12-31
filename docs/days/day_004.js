@@ -212,7 +212,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "v25", group: "g3", wordHtml: "<ruby>感動<rt>かんどう</rt></ruby>", kanji: "感動", reading: "かんどう",
-        hanViet: "CẢM ĐỘNG", hanVietDetail: "感 CẢM · 動 ĐỘNG (xúc động)",
+        hanViet: "CẢM ĐỘNG", hanVietDetail: "感 CẢM (cảm xúc) · 動 ĐỘNG (rung động)",
         pos: "Danh từ / Nhóm 3", vi: "Cảm động, ấn tượng sâu sắc", note: "Dùng chia sẻ cảm tưởng sau phim/sự kiện: 感動しました.",
         exHtml: "<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>感動<rt>かんどう</rt></ruby>しました。", exPlain: "映画を見て、感動しました。", exVi: "Xem phim xong tôi thấy rất cảm động."
       },
@@ -224,7 +224,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "v27", group: "g3", wordHtml: "すばらしい", kanji: "すばらしい", reading: "すばらしい",
-        hanViet: "TUYỆT VỜI", hanVietDetail: "素晴らしい (xuất sắc, tuyệt vời — thường viết Hiragana)",
+        hanViet: "TỐ TÌNH (viết Hiragana)", hanVietDetail: "素 TỐ (thuần khiết) · 晴 TÌNH (quang đãng, rực rỡ) — thường viết Hiragana",
         pos: "Tính từ い", vi: "Tuyệt vời, xuất sắc", note: "Quá khứ: すばらしかったです.",
         exHtml: "<ruby>本当<rt>ほんとう</rt></ruby>にすばらしかったです。", exPlain: "本当にすばらしかったです。", exVi: "Thực sự rất tuyệt vời."
       },
@@ -232,55 +232,55 @@ window.JISSEN_DAYS[4] = {
       // Nhóm 4: Phản xạ Ngày sinh & Số đếm sống còn
       {
         id: "v28", group: "g4", wordHtml: "<ruby>生年月日<rt>せいねんがっぴ</rt></ruby>", kanji: "生年月日", reading: "せいねんがっぴ",
-        hanViet: "SINH NIÊN NGUYỆT NHẬT", hanVietDetail: "生 (sinh) · 年 (năm) · 月 (tháng) · 日 (ngày — biến âm がっぴ!)",
+        hanViet: "SINH NIÊN NGUYỆT NHẬT", hanVietDetail: "生 SINH (ra đời) · 年 NIÊN (năm) · 月 NGUYỆT (tháng) · 日 NHẬT (ngày — biến âm がっぴ)",
         pos: "Danh từ phỏng vấn", vi: "Ngày tháng năm sinh", note: "Bẫy tử thần phỏng vấn: 日 ở đây đọc là ぴ (xúc âm がっぴ)!",
         exHtml: "<ruby>生年月日<rt>せいねんがっぴ</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。", exPlain: "生年月日を教えてください。", exVi: "Xin hãy cho biết ngày tháng năm sinh."
       },
       {
         id: "v29", group: "g4", wordHtml: "<ruby>誕生日<rt>たんじょうび</rt></ruby>", kanji: "誕生日", reading: "たんじょうび",
-        hanViet: "ĐẢN SANH NHẬT", hanVietDetail: "誕生 (ra đời) · 日 (ngày — biến âm び)",
+        hanViet: "ĐẢN SANH NHẬT", hanVietDetail: "誕 ĐẢN (sinh nở) · 生 SANH (ra đời) · 日 NHẬT (ngày — biến âm び)",
         pos: "Danh từ", vi: "Ngày sinh nhật", note: "Hỏi đời thường: お誕生日はいつですか。",
         exHtml: "お<ruby>誕生日<rt>たんじょうび</rt></ruby>はいつですか。", exPlain: "お誕生日はいつですか。", exVi: "Sinh nhật bạn là khi nào vậy?"
       },
       {
         id: "v30", group: "g4", wordHtml: "<ruby>二十歳<rt>はたち</rt></ruby>", kanji: "二十歳", reading: "はたち",
-        hanViet: "NHỊ THẬP TUẾ", hanVietDetail: "二十歳 đọc ĐẶC BIỆT là はたち (KHÔNG にじゅっさい trong hội thoại chuẩn)",
+        hanViet: "NHỊ THẬP TUẾ", hanVietDetail: "二 NHỊ (hai) · 十 THẬP (mười) · 歳 TUẾ (tuổi — đọc đặc biệt はたち)",
         pos: "Danh từ tuổi", vi: "20 tuổi", note: "Bẫy phỏng vấn cơ bản: hỏi おいくつですか mà trả lời nhầm là mất điểm ngay.",
         exHtml: "<ruby>今<rt>いま</rt></ruby>、<ruby>二十歳<rt>はたち</rt></ruby>です。", exPlain: "今、二十歳です。", exVi: "Hiện tại tôi 20 tuổi ạ."
       },
       {
         id: "v31", group: "g4", wordHtml: "<ruby>十日<rt>とおか</rt></ruby>", kanji: "十日", reading: "とおか",
-        hanViet: "THẬP NHẬT", hanVietDetail: "十日 = ngày mùng 10 (trường âm とお + か)",
+        hanViet: "THẬP NHẬT", hanVietDetail: "十 THẬP (mười) · 日 NHẬT (ngày — đọc とおか)",
         pos: "Danh từ ngày", vi: "Ngày mùng 10 / 10 ngày", note: "Xuất hiện ngay trong Track 07-04: 10日のイベント.",
         exHtml: "10<ruby>日<rt>か</rt></ruby>のイベントは17<ruby>時<rt>じ</rt></ruby>からです。", exPlain: "10日のイベントは17時からです。", exVi: "Sự kiện ngày mùng 10 bắt đầu từ 17 giờ."
       },
       {
         id: "v32", group: "g4", wordHtml: "<ruby>十四日<rt>じゅうよっか</rt></ruby>", kanji: "十四日", reading: "じゅうよっか",
-        hanViet: "THẬP TỨ NHẬT", hanVietDetail: "Ngày 14 (xúc âm よっか, KHÔNG đọc じゅうよんにち!)",
+        hanViet: "THẬP TỨ NHẬT", hanVietDetail: "十 THẬP (mười) · 四 TỨ (bốn) · 日 NHẬT (ngày — đọc じゅうよっか)",
         pos: "Danh từ ngày", vi: "Ngày 14 / 14 ngày", note: "Ngày 24 cũng tương tự: にじゅうよっか.",
         exHtml: "14<ruby>日<rt>か</rt></ruby>に<ruby>面接<rt>めんせつ</rt></ruby>があります。", exPlain: "14日に面接があります。", exVi: "Ngày 14 có buổi phỏng vấn."
       },
       {
         id: "v33", group: "g4", wordHtml: "<ruby>二十日<rt>はつか</rt></ruby>", kanji: "二十日", reading: "はつか",
-        hanViet: "NHỊ THẬP NHẬT", hanVietDetail: "Ngày 20 (đọc đặc biệt はつか, KHÔNG đọc にじゅうにち!)",
+        hanViet: "NHỊ THẬP NHẬT", hanVietDetail: "二 NHỊ (hai) · 十 THẬP (mười) · 日 NHẬT (ngày — đọc はつか)",
         pos: "Danh từ ngày", vi: "Ngày 20 / 20 ngày", note: "Cặp sinh đôi hay quên nhất: 20日 (はつか) · 20歳 (はたち).",
         exHtml: "<ruby>誕生日<rt>たんじょうび</rt></ruby>は5<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>か</rt></ruby>です。", exPlain: "誕生日は5月20日です。", exVi: "Sinh nhật tôi là ngày 20 tháng 5."
       },
       {
         id: "v34", group: "g4", wordHtml: "<ruby>四日<rt>よっか</rt></ruby>", kanji: "四日", reading: "よっか",
-        hanViet: "TỨ NHẬT", hanVietDetail: "Ngày mùng 4 (KHÔNG đọc よんにち!)",
+        hanViet: "TỨ NHẬT", hanVietDetail: "四 TỨ (bốn) · 日 NHẬT (ngày — đọc よっか)",
         pos: "Danh từ ngày", vi: "Ngày mùng 4 / 4 ngày", note: "Phân biệt với 八日 (ようか = mùng 8, có trường âm!).",
         exHtml: "7<ruby>月<rt>がつ</rt></ruby>4<ruby>日<rt>か</rt></ruby>にJLPTがあります。", exPlain: "7月4日にJLPTがあります。", exVi: "Ngày 4 tháng 7 có kỳ thi JLPT."
       },
       {
         id: "v35", group: "g4", wordHtml: "<ruby>八日<rt>ようか</rt></ruby>", kanji: "八日", reading: "ようか",
-        hanViet: "BÁT NHẬT", hanVietDetail: "Ngày mùng 8 (trường âm ようか, KHÔNG đọc はちにち!)",
+        hanViet: "BÁT NHẬT", hanVietDetail: "八 BÁT (tám) · 日 NHẬT (ngày — đọc ようか)",
         pos: "Danh từ ngày", vi: "Ngày mùng 8 / 8 ngày", note: "Đọc kỹ: 四日 よっか (xúc âm っ) ≠ 八日 ようか (trường âm う).",
         exHtml: "8<ruby>日<rt>か</rt></ruby>に<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きます。", exPlain: "8日に会議を開きます。", exVi: "Chúng ta mở cuộc họp vào ngày mùng 8."
       },
       {
         id: "v36", group: "g4", wordHtml: "<ruby>一日<rt>ついたち</rt></ruby>", kanji: "一日", reading: "ついたち",
-        hanViet: "NHẤT NHẬT", hanVietDetail: "Mùng 1 đầu tháng đọc là ついたち (khác いちにち = suốt 1 ngày).",
+        hanViet: "NHẤT NHẬT", hanVietDetail: "一 NHẤT (một) · 日 NHẬT (ngày — mùng 1 đọc ついたち)",
         pos: "Danh từ ngày", vi: "Ngày mùng 1 (trong tháng)", note: "Hỏi ngày sinh mà sinh mùng 1 phải nói ついたち!",
         exHtml: "7<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>ついたち</rt></ruby>からN2を<ruby>始<rt>はじ</rt></ruby>めます。", exPlain: "7月1日からN2を始めます。", exVi: "Từ mùng 1 tháng 7 tôi bắt đầu chiến dịch N2."
       },
@@ -288,7 +288,7 @@ window.JISSEN_DAYS[4] = {
       // Nhóm 5: Công sở IT & báo tiến độ
       {
         id: "v37", group: "g5", wordHtml: "<ruby>動作確認<rt>どうさかくにん</rt></ruby>", kanji: "動作確認", reading: "どうさかくにん",
-        hanViet: "ĐỘNG TÁC XÁC NHẬN", hanVietDetail: "動作 (hoạt động) · 確認 (kiểm tra, xác nhận)",
+        hanViet: "ĐỘNG TÁC XÁC NHẬN", hanVietDetail: "動 ĐỘNG (chuyển động) · 作 TÁC (thao tác) · 確 XÁC (chắc chắn) · 認 NHẬN (kiểm tra)",
         pos: "Danh từ IT", vi: "Kiểm thử hoạt động (test run)", note: "Nâng cấp từ 日 03: dev dùng 動作確認している thay cho 使っている!",
         exHtml: "<ruby>今<rt>いま</rt></ruby>、<ruby>動作確認<rt>どうさかくにん</rt></ruby>をしているんですが……。", exPlain: "今、動作確認をしているんですが……。", exVi: "Em đang test hoạt động thì..."
       },
@@ -300,7 +300,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "v39", group: "g5", wordHtml: "<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ", kanji: "打ち合わせ", reading: "うちあわせ",
-        hanViet: "ĐẢ · HỢP", hanVietDetail: "打 (bàn) · 合 (thống nhất) = buổi họp trao đổi công việc",
+        hanViet: "ĐẢ · HỢP", hanVietDetail: "打 ĐẢ (bàn bạc) · 合 HỢP (thống nhất ý kiến)",
         pos: "Danh từ công sở", vi: "Buổi họp trao đổi (meeting)", note: "Phân biệt với 待ち合わせ (hẹn gặp đi chơi).",
         exHtml: "14<ruby>時<rt>じ</rt></ruby>から<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせがあります。", exPlain: "14時から打ち合わせがあります。", exVi: "Từ 14 giờ có buổi họp trao đổi công việc."
       },
@@ -312,7 +312,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "v41", group: "g5", wordHtml: "<ruby>参加<rt>さんか</rt></ruby>", kanji: "参加", reading: "さんか",
-        hanViet: "THAM GIA", hanVietDetail: "参 THAM · 加 GIA (góp mặt)",
+        hanViet: "THAM GIA", hanVietDetail: "参 THAM (tham dự) · 加 GIA (gia nhập)",
         pos: "Danh từ / Nhóm 3", vi: "Tham gia (họp, sự kiện)", note: "Đi với に: 会議に参加する.",
         exHtml: "ハッカソンに<ruby>参加<rt>さんか</rt></ruby>したことがあります。", exPlain: "ハッカソンに参加したことがあります。", exVi: "Tôi đã từng tham gia hackathon."
       },
@@ -324,7 +324,7 @@ window.JISSEN_DAYS[4] = {
       },
       {
         id: "v43", group: "g5", wordHtml: "<ruby>障害<rt>しょうがい</rt></ruby>", kanji: "障害", reading: "しょうがい",
-        hanViet: "CHƯỚNG NGẠI", hanVietDetail: "障 (chắn) · 害 (hại) = sự cố hệ thống / outage",
+        hanViet: "CHƯỚNG NGẠI", hanVietDetail: "障 CHƯỚNG (cản trở) · 害 HẠI (hư hại)",
         pos: "Danh từ IT", vi: "Sự cố hệ thống (incident)", note: "Khác 事故 (tai nạn giao thông) — server sập dùng 障害.",
         exHtml: "<ruby>サーバー障害<rt>さーばーしょうがい</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>が<ruby>止<rt>と</rt></ruby>まりました。", exPlain: "サーバー障害で作業が止まりました。", exVi: "Vì sự cố server nên công việc bị dừng."
       },
@@ -757,7 +757,7 @@ window.JISSEN_DAYS[4] = {
         file: "Y_[07-05]_kaiwa.mp3",
         shadowFocus: "Track dài ~50s: KHÔNG nhại cả bài! Mở Script và nhại đúng 2 câu đề xuất thay thế (~10s): '6時はちょっと早いです。6時半でもいいですか？'",
         preVocab: [
-          { jp: "平和の鳥", reading: "へいわのとり", hv: "HÒA BÌNH · ĐIỂU", vi: "Tượng Chim Hòa Bình" },
+          { jp: "平和の鳥", reading: "へいわのとり", hv: "BÌNH HÒA · ĐIỂU", vi: "Tượng Chim Hòa Bình" },
           { jp: "像", reading: "ぞう", hv: "TƯỢNG", vi: "Bức tượng" },
           { jp: "早い", reading: "はやい", hv: "TẢO", vi: "Sớm" }
         ],
@@ -994,7 +994,7 @@ window.JISSEN_DAYS[4] = {
         context: "Chú ý 感動しました và 本当にすばらしかったです.",
         file: "Y_[08-19]_kiku4.mp3",
         preVocab: [
-          { jp: "映画", reading: "えいが", hv: "ẢNH HỌA", vi: "Bộ phim" },
+          { jp: "映画", reading: "えいが", hv: "ÁNH HỌA", vi: "Bộ phim" },
           { jp: "ホラー映画", reading: "ほらーえいが", vi: "Phim kinh dị" }
         ],
         blindQuestion: "Người B muốn lần sau cùng đi xem thể loại phim nào?",

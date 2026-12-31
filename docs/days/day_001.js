@@ -115,7 +115,7 @@ window.JISSEN_DAYS[1] = {
         exHtml: "<ruby>大学<rt>だいがく</rt></ruby>でITを<ruby>勉強<rt>べんきょう</rt></ruby>しています。", exPlain: "大学でITを勉強しています。", exVi: "Tôi đang học CNTT tại trường đại học."
       },
       {
-        id: "v11", group: "g2", wordHtml: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby>", kanji: "専門学校", reading: "せんもんがっこう", hanViet: "CHUYÊN MÔN HỌC HIỆU", hanVietDetail: "専 CHUYÊN · 門 MÔN · 学 HỌC · 校 HIỆU (trường)",
+        id: "v11", group: "g2", wordHtml: "<ruby>専門学校<rt>せんもんがっこう</rt></ruby>", kanji: "専門学校", reading: "せんもんがっこう", hanViet: "CHUYÊN MÔN HỌC HIỆU", hanVietDetail: "専 CHUYÊN (chuyên ngành) · 門 MÔN (ngành/cửa) · 学 HỌC (học) · 校 HIỆU (trường học)",
         pos: "Danh từ", vi: "Trường chuyên môn", note: "Chú ý xúc âm っ ở 学校 (がっこう).",
         exHtml: "ITの<ruby>専門学校<rt>せんもんがっこう</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>っています。", exPlain: "ITの専門学校に通っています。", exVi: "Tôi đang theo học trường chuyên môn CNTT."
       },
@@ -256,7 +256,7 @@ window.JISSEN_DAYS[1] = {
         exHtml: "4<ruby>人<rt>にん</rt></ruby>でWebアプリを<ruby>開発<rt>かいはつ</rt></ruby>しました。", exPlain: "4人でWebアプリを開発しました。", exVi: "Tôi đã phát triển Web app cùng nhóm 4 người."
       },
       {
-        id: "v38", group: "g5", wordHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>", kanji: "仕様書", reading: "しようしょ", hanViet: "SĨ DƯƠNG THƯ", hanVietDetail: "仕 SĨ (cách) · 様 DƯƠNG (mẫu) · 書 THƯ (tài liệu)",
+        id: "v38", group: "g5", wordHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>", kanji: "仕様書", reading: "しようしょ", hanViet: "SĨ DẠNG THƯ", hanVietDetail: "仕 SĨ (cách làm) · 様 DẠNG (kiểu mẫu) · 書 THƯ (tài liệu)",
         pos: "Danh từ", vi: "Tài liệu đặc tả kỹ thuật (spec)", note: "Chú ý chữ 書 đọc しょ (KHÔNG đọc か).",
         exHtml: "<ruby>仕様書<rt>しようしょ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しました。", exPlain: "仕様書を確認しました。", exVi: "Tôi đã kiểm tra tài liệu đặc tả."
       },
@@ -317,7 +317,7 @@ window.JISSEN_DAYS[1] = {
       { id: "mq17", viPrompt: "Vất vả, khó khăn", posHint: "Tính từ な", contextClue: "毎日、とても [ ___ ] です。", accepted: ["たいへん", "大変"], display: "<ruby>大変<rt>たいへん</rt></ruby> (たいへん)", hanViet: "ĐẠI BIẾN", reading: "たいへん" },
       { id: "mq18", viPrompt: "Kém, yếu (tự nhận điểm yếu lịch sự)", posHint: "Tính từ な", contextClue: "会話はまだちょっと [ ___ ] です。", accepted: ["にがて", "苦手"], display: "<ruby>苦手<rt>にがて</rt></ruby> (にがて)", hanViet: "KHỔ THỦ", reading: "にがて" },
       { id: "mq19", viPrompt: "Phát triển (phần mềm/app, bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "Webアプリを [ ___ ] します。", accepted: ["かいはつ", "開発", "かいはつする", "開発する"], display: "<ruby>開発<rt>かいはつ</rt></ruby>(する)", hanViet: "KHAI PHÁT", reading: "かいはつする" },
-      { id: "mq20", viPrompt: "Tài liệu đặc tả kỹ thuật (spec)", posHint: "Danh từ", contextClue: "[ ___ ] を確認しました。", accepted: ["しようしょ", "仕様書"], display: "<ruby>仕様書<rt>しようしょ</rt></ruby> (しようしょ)", hanViet: "SĨ DƯƠNG THƯ", reading: "しようしょ" },
+      { id: "mq20", viPrompt: "Tài liệu đặc tả kỹ thuật (spec)", posHint: "Danh từ", contextClue: "[ ___ ] を確認しました。", accepted: ["しようしょ", "仕様書"], display: "<ruby>仕様書<rt>しようしょ</rt></ruby> (しようしょ)", hanViet: "SĨ DẠNG THƯ", reading: "しようしょ" },
       { id: "mq21", viPrompt: "Xác nhận, kiểm tra (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] していただけますか。", accepted: ["かくにん", "確認", "かくにんする", "確認する"], display: "<ruby>確認<rt>かくにん</rt></ruby>(する)", hanViet: "XÁC NHẬN", reading: "かくにんする" },
       { id: "mq22", viPrompt: "Chức năng (feature)", posHint: "Danh từ", contextClue: "ログイン [ ___ ] が終わりました。", accepted: ["きのう", "機能"], display: "<ruby>機能<rt>きのう</rt></ruby> (きのう)", hanViet: "CƠ NĂNG", reading: "きのう" },
       { id: "mq23", viPrompt: "Đặt câu hỏi / Câu hỏi (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "[ ___ ] してもよろしいでしょうか。", accepted: ["しつもん", "質問", "しつもんする", "質問する"], display: "<ruby>質問<rt>しつもん</rt></ruby>(する)", hanViet: "CHẤT VẤN", reading: "しつもんする" },
@@ -428,7 +428,7 @@ window.JISSEN_DAYS[1] = {
       { id: "rq15", prompt: "20歳", hint: "20 tuổi", hanViet: "NHỊ THẬP TUẾ", answer: "はたち", alts: ["にじゅっさい"], explain: "20歳 đọc đặc biệt là はたち." },
       { id: "rq16", prompt: "去年", hint: "Năm ngoái", hanViet: "KHỨ NIÊN", answer: "きょねん", explain: "去年 = きょねん." },
       { id: "rq17", prompt: "先月", hint: "Tháng trước", hanViet: "TIÊN NGUYỆT", answer: "せんげつ", explain: "先月 = せんげつ." },
-      { id: "rq18", prompt: "仕様書", hint: "Tài liệu đặc tả (spec)", hanViet: "SĨ DƯƠNG THƯ", answer: "しようしょ", explain: "仕様書 = し + よう + しょ." },
+      { id: "rq18", prompt: "仕様書", hint: "Tài liệu đặc tả (spec)", hanViet: "SĨ DẠNG THƯ", answer: "しようしょ", explain: "仕様書 = し + よう + しょ." },
       { id: "rq19", prompt: "確認", hint: "Xác nhận, kiểm tra", hanViet: "XÁC NHẬN", answer: "かくにん", explain: "確認 = かくにん." },
       { id: "rq20", prompt: "開発", hint: "Phát triển phần mềm", hanViet: "KHAI PHÁT", answer: "かいはつ", explain: "開発 = かいはつ." },
       { id: "rq21", prompt: "力を入れた", hint: "Đã dồn tâm huyết vào", hanViet: "LỰC · NHẬP", answer: "ちからをいれた", explain: "力 đọc ちから, 入れた đọc いれた." },

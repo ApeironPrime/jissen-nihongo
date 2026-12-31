@@ -175,7 +175,7 @@ window.JISSEN_DAYS[2] = {
       // Nhóm 3: Thời gian & Lượng từ
       {
         id: "v19", group: "g3", wordHtml: "<ruby>一年中<rt>いちねんじゅう</rt></ruby>", kanji: "一年中", reading: "いちねんじゅう",
-        hanViet: "NHẤT NIÊN TRUNG", hanVietDetail: "一 NHẤT · 年 NIÊN · 中 TRUNG (suốt cả năm)",
+        hanViet: "NHẤT NIÊN TRUNG", hanVietDetail: "一 NHẤT (một) · 年 NIÊN (năm) · 中 TRUNG (suốt cả)",
         pos: "Danh từ / Phó từ", vi: "Suốt cả năm, quanh năm", note: "Chữ 中 đọc biến âm じゅう.",
         exHtml: "<ruby>一年中<rt>いちねんじゅう</rt></ruby>、<ruby>夏<rt>なつ</rt></ruby>です。", exPlain: "一年中、夏です。", exVi: "Quanh năm đều là mùa hè."
       },
@@ -199,7 +199,7 @@ window.JISSEN_DAYS[2] = {
       },
       {
         id: "v23", group: "g3", wordHtml: "ゆうべ", kanji: "ゆうべ", reading: "ゆうべ",
-        hanViet: "KHÔNG KANJI (tối qua)", hanVietDetail: "Thường viết Hiragana (Kanji: 昨夜)",
+        hanViet: "TẠC DẠ (viết Hiragana)", hanVietDetail: "昨 TẠC (hôm qua) · 夜 DẠ (đêm) — thường viết Hiragana",
         pos: "Danh từ thời gian", vi: "Tối qua", note: "Đồng nghĩa thân mật với 昨日の夜.",
         exHtml: "ゆうべも<ruby>暑<rt>あつ</rt></ruby>かったですね。", exPlain: "ゆうべも暑かったですね。", exVi: "Tối qua trời cũng nóng nhỉ."
       },
@@ -223,7 +223,7 @@ window.JISSEN_DAYS[2] = {
       },
       {
         id: "v27", group: "g3", wordHtml: "たくさん", kanji: "たくさん", reading: "たくさん",
-        hanViet: "KHÔNG KANJI (nhiều)", hanVietDetail: "Dạng thường dùng Hiragana",
+        hanViet: "", hanVietDetail: "",
         pos: "Phó từ / Danh từ", vi: "Nhiều", note: "Đứng trước động từ không cần trợ từ.",
         exHtml: "<ruby>雨<rt>あめ</rt></ruby>がたくさん<ruby>降<rt>ふ</rt></ruby>ります。", exPlain: "雨がたくさん降ります。", exVi: "Mưa rơi rất nhiều."
       },
@@ -255,25 +255,25 @@ window.JISSEN_DAYS[2] = {
       },
       {
         id: "v32", group: "g4", wordHtml: "なる", kanji: "なる", reading: "なる",
-        hanViet: "THÀNH (viết Hiragana)", hanVietDetail: "変 thành/trở nên: い→く / な・N→に + なる",
+        hanViet: "THÀNH (viết Hiragana)", hanVietDetail: "成 THÀNH (trở nên, thành ra) — thường viết Hiragana",
         pos: "Động từ Nhóm 1", vi: "Trở nên, thành", note: "Thể て: なって. Dùng cho 1年になります, 寒くなります.",
         exHtml: "<ruby>冬<rt>ふゆ</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>くなります。", exPlain: "冬はとても寒くなります。", exVi: "Mùa đông trời trở nên rất lạnh."
       },
       {
         id: "v33", group: "g4", wordHtml: "〜について", kanji: "〜について", reading: "について",
-        hanViet: "CẤU TRÚC TRỢ TỪ", hanVietDetail: "N + について + V (hỏi/nói VỀ chủ đề N)",
+        hanViet: "", hanVietDetail: "",
         pos: "Cụm trợ từ", vi: "Về (một chủ đề)", note: "Vá lỗi ar20 Ngày 01: KHÔNG dùng の trước động từ 質問する!",
         exHtml: "<ruby>研修<rt>けんしゅう</rt></ruby>について、<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。", exPlain: "研修について、質問してもよろしいでしょうか。", exVi: "Em xin phép hỏi về việc đào tạo có được không ạ?"
       },
       {
         id: "v34", group: "g4", wordHtml: "〜ですから", kanji: "〜ですから", reading: "ですから",
-        hanViet: "CẤU TRÚC LÝ DO", hanVietDetail: "Trả lời câu hỏi どうしてですか？",
+        hanViet: "", hanVietDetail: "",
         pos: "Liên kết", vi: "Vì là... (nên...)", note: "Hay đứng cuối câu trả lời phỏng vấn: 好きですから。",
         exHtml: "<ruby>暑<rt>あつ</rt></ruby>いのが<ruby>苦手<rt>にがて</rt></ruby>ですから。", exPlain: "暑いのが苦手ですから。", exVi: "Vì tôi không chịu được nóng ạ."
       },
       {
         id: "v35", group: "g4", wordHtml: "それに", kanji: "それに", reading: "それに",
-        hanViet: "LIÊN TỪ BỔ SUNG", hanVietDetail: "Hơn nữa / Thêm vào đó",
+        hanViet: "", hanVietDetail: "",
         pos: "Liên từ", vi: "Hơn nữa, thêm vào đó", note: "Nối lý do thứ 2 rất tự nhiên trong Kaiwa & phỏng vấn.",
         exHtml: "それに、<ruby>果物<rt>くだもの</rt></ruby>もおいしいです。", exPlain: "それに、果物もおいしいです。", exVi: "Hơn nữa, trái cây cũng rất ngon."
       },
@@ -287,13 +287,13 @@ window.JISSEN_DAYS[2] = {
       // Nhóm 5: Công sở IT & Vá lỗi Ngày 01
       {
         id: "v37", group: "g5", wordHtml: "<ruby>技術<rt>ぎじゅつ</rt></ruby>ブログ", kanji: "技術ブログ", reading: "ぎじゅつぶろぐ",
-        hanViet: "KỸ THUẬT", hanVietDetail: "技 KỸ · 術 THUẬT (công nghệ/kỹ thuật)",
+        hanViet: "KỸ THUẬT", hanVietDetail: "技 KỸ (kỹ năng) · 術 THUẬT (phương pháp, kỹ thuật)",
         pos: "Danh từ IT", vi: "Blog công nghệ (Qiita/Zenn)", note: "Chú ý KHÔNG có trường âm sau じゅ: ぎ・じゅ・つ.",
         exHtml: "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>に<ruby>技術<rt>ぎじゅつ</rt></ruby>ブログを<ruby>読<rt>よ</rt></ruby>みます。", exPlain: "休みの日に技術ブログを読みます。", exVi: "Ngày nghỉ tôi đọc blog công nghệ."
       },
       {
         id: "v38", group: "g5", wordHtml: "<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>", kanji: "新入社員", reading: "しんにゅうしゃいん",
-        hanViet: "TÂN NHẬP XÃ VIÊN", hanVietDetail: "新 TÂN · 入 NHẬP · 社 XÃ · 員 VIÊN",
+        hanViet: "TÂN NHẬP XÃ VIÊN", hanVietDetail: "新 TÂN (mới) · 入 NHẬP (vào) · 社 XÃ (công ty) · 員 VIÊN (nhân viên)",
         pos: "Danh từ công sở", vi: "Nhân viên mới", note: "Khóa đào tạo nhân viên mới = 新入社員の研修 (đừng đảo ngược!).",
         exHtml: "<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>の<ruby>研修<rt>けんしゅう</rt></ruby>は3か月です。", exPlain: "新入社員の研修は3か月です。", exVi: "Khóa đào tạo nhân viên mới kéo dài 3 tháng."
       },
@@ -305,7 +305,7 @@ window.JISSEN_DAYS[2] = {
       },
       {
         id: "v40", group: "g5", wordHtml: "<ruby>進捗<rt>しんちょく</rt></ruby>", kanji: "進捗", reading: "しんちょく",
-        hanViet: "TIẾN CHẬP", hanVietDetail: "進 TIẾN · 捗 CHẬP (tiến triển công việc)",
+        hanViet: "TIẾN DUỆ", hanVietDetail: "進 TIẾN (tiến lên) · 捗 DUỆ (tiến triển, trôi chảy)",
         pos: "Danh từ IT/PM", vi: "Tiến độ công việc", note: "Từ sống còn trong Daily Standup: 進捗を報告する.",
         exHtml: "<ruby>先輩<rt>せんぱい</rt></ruby>、<ruby>進捗<rt>しんちょく</rt></ruby>を<ruby>報告<rt>ほうこく</rt></ruby>します。", exPlain: "先輩、進捗を報告します。", exVi: "Anh/chị ơi, em xin báo cáo tiến độ ạ."
       },
@@ -361,10 +361,10 @@ window.JISSEN_DAYS[2] = {
       { id: "mq17", viPrompt: "Nở (hoa - thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "桜の花が [ ___ ]。", accepted: ["さく", "咲く"], hanViet: "TIẾU", display: "<ruby>咲<rt>さ</rt></ruby>く (さく)", reading: "さく" },
       { id: "mq18", viPrompt: "Chơi (thể từ điển)", posHint: "Động từ Nhóm 1", contextClue: "海や山で [ ___ ] のが好きです。", accepted: ["あそぶ", "遊ぶ"], hanViet: "DU", display: "<ruby>遊<rt>あそ</rt></ruby>ぶ (あそぶ)", reading: "あそぶ" },
       { id: "mq19", viPrompt: "Bắt đầu (tha động từ - thể từ điển)", posHint: "Động từ Nhóm 2", contextClue: "勉強し [ ___ ] てから1年になります。", accepted: ["はじめる", "始める"], hanViet: "THỦY", display: "<ruby>始<rt>はじ</rt></ruby>める (はじめる)", reading: "はじめる" },
-      { id: "mq20", viPrompt: "Về (một chủ đề trước động từ)", posHint: "Cụm trợ từ (vá lỗi ar20)", contextClue: "研修 [ ___ ] 質問してもよろしいでしょうか。", accepted: ["について"], hanViet: "N + について + V", display: "〜について", reading: "について" },
+      { id: "mq20", viPrompt: "Về (một chủ đề trước động từ)", posHint: "Cụm trợ từ (vá lỗi ar20)", contextClue: "研修 [ ___ ] 質問してもよろしいでしょうか。", accepted: ["について"], hanViet: "", display: "〜について", reading: "について" },
       { id: "mq21", viPrompt: "Blog công nghệ", posHint: "Danh từ IT", contextClue: "休みの日に [ ___ ] を読みます。", accepted: ["ぎじゅつぶろぐ", "技術ブログ"], hanViet: "KỸ THUẬT", display: "<ruby>技術<rt>ぎじゅつ</rt></ruby>ブログ", reading: "ぎじゅつぶろぐ" },
       { id: "mq22", viPrompt: "Nhân viên mới", posHint: "Danh từ công sở", contextClue: "[ ___ ] の研修について質問します。", accepted: ["しんにゅうしゃいん", "新入社員"], hanViet: "TÂN NHẬP XÃ VIÊN", display: "<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>", reading: "しんにゅうしゃいん" },
-      { id: "mq23", viPrompt: "Tiến độ công việc", posHint: "Danh từ IT/PM", contextClue: "先輩、[ ___ ] を報告します。", accepted: ["しんちょく", "進捗"], hanViet: "TIẾN CHẬP", display: "<ruby>進捗<rt>しんちょく</rt></ruby> (しんちょく)", reading: "しんちょく" },
+      { id: "mq23", viPrompt: "Tiến độ công việc", posHint: "Danh từ IT/PM", contextClue: "先輩、[ ___ ] を報告します。", accepted: ["しんちょく", "進捗"], hanViet: "TIẾN DUỆ", display: "<ruby>進捗<rt>しんちょく</rt></ruby> (しんちょく)", reading: "しんちょく" },
       { id: "mq24", viPrompt: "Báo cáo (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "エラーを [ ___ ] します。", accepted: ["ほうこく", "報告", "ほうこくする", "報告する"], hanViet: "BÁO CÁO", display: "<ruby>報告<rt>ほうこく</rt></ruby>(する)", reading: "ほうこくする" },
       { id: "mq25", viPrompt: "Chỉnh sửa / fix lỗi (bỏ する)", posHint: "Danh từ / Nhóm 3", contextClue: "バグを [ ___ ] しました。", accepted: ["しゅうせい", "修正", "しゅうせいする", "修正する"], hanViet: "TU CHÍNH", display: "<ruby>修正<rt>しゅうせい</rt></ruby>(する)", reading: "しゅうせいする" }
     ],
@@ -455,7 +455,7 @@ window.JISSEN_DAYS[2] = {
       { id: "rq27", prompt: "技術", hint: "Công nghệ, kỹ thuật", hanViet: "KỸ THUẬT", answer: "ぎじゅつ", explain: "技術 = ぎじゅつ (không có trường âm sau じゅ)." },
       { id: "rq28", prompt: "新入社員", hint: "Nhân viên mới", hanViet: "TÂN NHẬP XÃ VIÊN", answer: "しんにゅうしゃいん", explain: "新入社員 = しんにゅうしゃいん." },
       { id: "rq29", prompt: "研修", hint: "Đào tạo", hanViet: "NGHIÊN TU", answer: "けんしゅう", explain: "研修 = けんしゅう." },
-      { id: "rq30", prompt: "進捗", hint: "Tiến độ", hanViet: "TIẾN CHẬP", answer: "しんちょく", explain: "進捗 = しんちょく." },
+      { id: "rq30", prompt: "進捗", hint: "Tiến độ", hanViet: "TIẾN DUỆ", answer: "しんちょく", explain: "進捗 = しんちょく." },
       { id: "rq31", prompt: "報告", hint: "Báo cáo", hanViet: "BÁO CÁO", answer: "ほうこく", explain: "報告 = ほうこく." },
       { id: "rq32", prompt: "修正", hint: "Chỉnh sửa / fix lỗi", hanViet: "TU CHÍNH", answer: "しゅうせい", explain: "修正 = しゅうせい." },
       { id: "rq33", prompt: "予定", hint: "Dự kiến, kế hoạch", hanViet: "DỰ ĐỊNH", answer: "よてい", explain: "予定 = よてい." },

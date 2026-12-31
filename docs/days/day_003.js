@@ -88,7 +88,7 @@ window.JISSEN_DAYS[3] = {
       },
       {
         id: "v5", group: "g1", wordHtml: "にぎやか", kanji: "にぎやか", reading: "にぎやか",
-        hanViet: "CHẤN", hanVietDetail: "賑 CHẤN (đông vui, náo nhiệt — thường viết Hiragana)",
+        hanViet: "CHẨN (viết Hiragana)", hanVietDetail: "賑 CHẨN (đông vui, náo nhiệt) — thường viết Hiragana",
         pos: "Tính từ な", vi: "Náo nhiệt, đông vui", note: "Hay viết bằng Hiragana. Nối thuận: にぎやかで.",
         exHtml: "とてもにぎやかで、<ruby>便利<rt>べんり</rt></ruby>です。", exPlain: "とてもにぎやかで、便利です。", exVi: "Rất náo nhiệt và tiện lợi."
       },
@@ -188,13 +188,13 @@ window.JISSEN_DAYS[3] = {
       },
       {
         id: "v21", group: "g3", wordHtml: "<ruby>交差点<rt>こうさてん</rt></ruby>", kanji: "交差点", reading: "こうさてん",
-        hanViet: "GIAO THOA ĐIỂM", hanVietDetail: "交 GIAO · 差 THOA (cắt nhau) · 点 ĐIỂM",
+        hanViet: "GIAO SAI ĐIỂM", hanVietDetail: "交 GIAO (giao nhau) · 差 SAI (đan chéo) · 点 ĐIỂM (điểm)",
         pos: "Danh từ", vi: "Ngã tư, giao lộ", note: "Trường âm こう ở đầu — dễ gõ nhầm thành こさてん.",
         exHtml: "あの<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がります。", exPlain: "あの交差点を右に曲がります。", exVi: "Rẽ phải ở giao lộ kia."
       },
       {
         id: "v22", group: "g3", wordHtml: "<ruby>横断歩道<rt>おうだんほどう</rt></ruby>", kanji: "横断歩道", reading: "おうだんほどう",
-        hanViet: "HOÀNH ĐOẠN BỘ ĐẠO", hanVietDetail: "横断 (băng ngang) · 歩道 (đường đi bộ)",
+        hanViet: "HOÀNH ĐOẠN BỘ ĐẠO", hanVietDetail: "横 HOÀNH (ngang) · 断 ĐOẠN (cắt qua) · 歩 BỘ (đi bộ) · 道 ĐẠO (đường)",
         pos: "Danh từ", vi: "Vạch sang đường", note: "Có 2 trường âm: おう và どう.",
         exHtml: "<ruby>横断歩道<rt>おうだんほどう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ってください。", exPlain: "横断歩道を渡ってください。", exVi: "Hãy băng qua vạch sang đường."
       },
@@ -274,7 +274,7 @@ window.JISSEN_DAYS[3] = {
       },
       {
         id: "v35", group: "g4", wordHtml: "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>", kanji: "郵便局", reading: "ゆうびんきょく",
-        hanViet: "BƯU TIỆN CỤC", hanVietDetail: "郵 BƯU · 便 TIỆN · 局 CỤC (bưu điện)",
+        hanViet: "BƯU TIỆN CỤC", hanVietDetail: "郵 BƯU (bưu chính) · 便 TIỆN (thư tín) · 局 CỤC (cơ quan)",
         pos: "Danh từ", vi: "Bưu điện", note: "Trường âm ゆう ở đầu + âm ghép きょく.",
         exHtml: "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>はどう<ruby>行<rt>い</rt></ruby>ったらいいですか。", exPlain: "郵便局はどう行ったらいいですか。", exVi: "Đi đến bưu điện thì đi như thế nào ạ?"
       },
@@ -288,7 +288,7 @@ window.JISSEN_DAYS[3] = {
       // Nhóm 5: Công Sở IT & Vá Lỗi Ngày 02
       {
         id: "v37", group: "g5", wordHtml: "<ruby>神社<rt>じんじゃ</rt></ruby>", kanji: "神社", reading: "じんじゃ",
-        hanViet: "THẦN XÃ", hanVietDetail: "神 THẦN · 社 XÃ (đền Thần đạo)",
+        hanViet: "THẦN XÃ", hanVietDetail: "神 THẦN (thần linh) · 社 XÃ (miếu, đền)",
         pos: "Danh từ", vi: "Đền Thần đạo", note: "Có cổng đỏ torii. Âm ghép biến âm じゃ (KHÔNG đọc しんしゃ).",
         exHtml: "<ruby>神社<rt>じんじゃ</rt></ruby>の<ruby>隣<rt>となり</rt></ruby>にお<ruby>寺<rt>てら</rt></ruby>があります。", exPlain: "神社の隣にお寺があります。", exVi: "Bên cạnh đền có một ngôi chùa."
       },
@@ -306,7 +306,7 @@ window.JISSEN_DAYS[3] = {
       },
       {
         id: "v40", group: "g5", wordHtml: "<ruby>開発環境<rt>かいはつかんきょう</rt></ruby>", kanji: "開発環境", reading: "かいはつかんきょう",
-        hanViet: "KHAI PHÁT HOÀN CẢNH", hanVietDetail: "開発 (phát triển) · 環境 (môi trường)",
+        hanViet: "KHAI PHÁT HOÀN CẢNH", hanVietDetail: "開 KHAI (mở) · 発 PHÁT (phát triển) · 環 HOÀN (vòng quanh) · 境 CẢNH (môi trường)",
         pos: "Danh từ IT", vi: "Môi trường phát triển (Dev env)", note: "Thay vì nói mơ hồ 'ITについて', dùng từ cụ thể như 開発環境について.",
         exHtml: "<ruby>開発環境<rt>かいはつかんきょう</rt></ruby>について、<ruby>質問<rt>しつもん</rt></ruby>してもよろしいでしょうか。", exPlain: "開発環境について、質問してもよろしいでしょうか。", exVi: "Em xin phép hỏi về môi trường phát triển được không ạ?"
       },
@@ -318,13 +318,13 @@ window.JISSEN_DAYS[3] = {
       },
       {
         id: "v42", group: "g5", wordHtml: "ログイン", kanji: "ログイン", reading: "ろぐいん",
-        hanViet: "Katakana IT", hanVietDetail: "Login (đăng nhập) ≠ ロギング (Logging = ghi log hệ thống!)",
+        hanViet: "", hanVietDetail: "",
         pos: "Danh từ IT", vi: "Đăng nhập (Login)", note: "Vá lỗi Ngày 02: gõ nhầm ロギング (logging) là đổi hẳn nghĩa tính năng!",
         exHtml: "ロギングじゃなくて、ログイン<ruby>機能<rt>きのう</rt></ruby>です。", exPlain: "ロギングじゃなくて、ログイン機能です。", exVi: "Không phải tính năng ghi log mà là tính năng đăng nhập."
       },
       {
         id: "v43", group: "g5", wordHtml: "デプロイ", kanji: "デプロイ", reading: "でぷろい",
-        hanViet: "Katakana IT", hanVietDetail: "Deploy (triển khai lên server/production)",
+        hanViet: "", hanVietDetail: "",
         pos: "Danh từ IT", vi: "Deploy / đưa lên server", note: "Báo cáo IT: 本番環境にデプロイしました.",
         exHtml: "このアプリはすぐデプロイすることができます。", exPlain: "このアプリはすぐデプロイすることができます。", exVi: "App này có thể deploy ngay được."
       },
@@ -347,7 +347,7 @@ window.JISSEN_DAYS[3] = {
       { id: "mq2", viPrompt: "Tiện lợi", posHint: "Tính từ な", contextClue: "店が多くて、[ ___ ] です。", accepted: ["べんり", "便利"], hanViet: "TIỆN LỢI", display: "<ruby>便利<rt>べんり</rt></ruby> (べんり)", reading: "べんり" },
       { id: "mq3", viPrompt: "Bất tiện", posHint: "Tính từ な", contextClue: "場所は [ ___ ] だけど、きれいです。", accepted: ["ふべん", "不便"], hanViet: "BẤT TIỆN", display: "<ruby>不便<rt>ふべん</rt></ruby> (ふべん)", reading: "ふべん" },
       { id: "mq4", viPrompt: "Yên tĩnh", posHint: "Tính từ な", contextClue: "緑が多くて、[ ___ ] でいいですね。", accepted: ["しずか", "静か"], hanViet: "TĨNH", display: "<ruby>静<rt>しず</rt></ruby>か (しずか)", reading: "しずか" },
-      { id: "mq5", viPrompt: "Náo nhiệt, đông vui", posHint: "Tính từ な", contextClue: "とても [ ___ ] で、便利です。", accepted: ["にぎやか"], hanViet: "CHẤN", display: "にぎやか", reading: "にぎやか" },
+      { id: "mq5", viPrompt: "Náo nhiệt, đông vui", posHint: "Tính từ な", contextClue: "とても [ ___ ] で、便利です。", accepted: ["にぎやか"], hanViet: "CHẨN (viết Hiragana)", display: "にぎやか", reading: "にぎやか" },
       { id: "mq6", viPrompt: "Nổi tiếng", posHint: "Tính từ な", contextClue: "この食堂は [ ___ ] です。", accepted: ["ゆうめい", "有名"], hanViet: "HỮU DANH", display: "<ruby>有名<rt>ゆうめい</rt></ruby> (ゆうめい)", reading: "ゆうめい" },
       { id: "mq7", viPrompt: "Thành phố lớn, đô thị", posHint: "Danh từ", contextClue: "[ ___ ] だけど、緑が多いですね。", accepted: ["とかい", "都会"], hanViet: "ĐÔ HỘI", display: "<ruby>都会<rt>とかい</rt></ruby> (とかい)", reading: "とかい" },
       { id: "mq8", viPrompt: "Nông thôn, miền quê", posHint: "Danh từ", contextClue: "ここは [ ___ ] で、のんびりしています。", accepted: ["いなか", "田舎"], hanViet: "ĐIỀN XÁ", display: "<ruby>田舎<rt>いなか</rt></ruby> (いなか)", reading: "いなか" },
@@ -356,7 +356,7 @@ window.JISSEN_DAYS[3] = {
       { id: "mq11", viPrompt: "Cây xanh", posHint: "Danh từ", contextClue: "[ ___ ] がちょっと少ないですね。", accepted: ["みどり", "緑"], hanViet: "LỤC", display: "<ruby>緑<rt>みどり</rt></ruby> (みどり)", reading: "みどり" },
       { id: "mq12", viPrompt: "Tòa nhà", posHint: "Danh từ", contextClue: "[ ___ ] は古いけど、安くていいです。", accepted: ["たてもの", "建物"], hanViet: "KIẾN VẬT", display: "<ruby>建物<rt>たてもの</rt></ruby> (たてもの)", reading: "たてもの" },
       { id: "mq13", viPrompt: "Đèn giao thông", posHint: "Danh từ", contextClue: "次の [ ___ ] を左に曲がってください。", accepted: ["しんごう", "信号"], hanViet: "TÍN HIỆU", display: "<ruby>信号<rt>しんごう</rt></ruby> (しんごう)", reading: "しんごう" },
-      { id: "mq14", viPrompt: "Ngã tư, giao lộ", posHint: "Danh từ", contextClue: "あの [ ___ ] を右に曲がります。", accepted: ["こうさてん", "交差点"], hanViet: "GIAO THOA ĐIỂM", display: "<ruby>交差点<rt>こうさてん</rt></ruby> (こうさてん)", reading: "こうさてん" },
+      { id: "mq14", viPrompt: "Ngã tư, giao lộ", posHint: "Danh từ", contextClue: "あの [ ___ ] を右に曲がります。", accepted: ["こうさてん", "交差点"], hanViet: "GIAO SAI ĐIỂM", display: "<ruby>交差点<rt>こうさてん</rt></ruby> (こうさてん)", reading: "こうさてん" },
       { id: "mq15", viPrompt: "Vạch sang đường", posHint: "Danh từ", contextClue: "[ ___ ] を渡ってください。", accepted: ["おうだんほどう", "横断歩道"], hanViet: "HOÀNH ĐOẠN BỘ ĐẠO", display: "<ruby>横断歩道<rt>おうだんほどう</rt></ruby>", reading: "おうだんほどう" },
       { id: "mq16", viPrompt: "Góc đường", posHint: "Danh từ", contextClue: "その [ ___ ] を右に入ってください。", accepted: ["かど", "角"], hanViet: "GIÁC", display: "<ruby>角<rt>かど</rt></ruby> (かど)", reading: "かど" },
       { id: "mq17", viPrompt: "Cây cầu", posHint: "Danh từ", contextClue: "[ ___ ] を渡って、すぐ右です。", accepted: ["はし", "橋"], hanViet: "KIỀU", display: "<ruby>橋<rt>はし</rt></ruby> (はし)", reading: "はし" },
@@ -448,7 +448,7 @@ window.JISSEN_DAYS[3] = {
       { id: "rq18", prompt: "食堂", hint: "Nhà ăn", hanViet: "THỰC ĐƯỜNG", answer: "しょくどう", explain: "食堂 = しょくどう." },
       { id: "rq19", prompt: "道", hint: "Con đường", hanViet: "ĐẠO", answer: "みち", explain: "道 = みち." },
       { id: "rq20", prompt: "信号", hint: "Đèn giao thông", hanViet: "TÍN HIỆU", answer: "しんごう", explain: "信号 = しんごう." },
-      { id: "rq21", prompt: "交差点", hint: "Ngã tư", hanViet: "GIAO THOA ĐIỂM", answer: "こうさてん", explain: "Có trường âm こう → こうさてん." },
+      { id: "rq21", prompt: "交差点", hint: "Ngã tư", hanViet: "GIAO SAI ĐIỂM", answer: "こうさてん", explain: "Có trường âm こう → こうさてん." },
       { id: "rq22", prompt: "横断歩道", hint: "Vạch sang đường", hanViet: "HOÀNH ĐOẠN BỘ ĐẠO", answer: "おうだんほどう", explain: "横断歩道 = おうだんほどう." },
       { id: "rq23", prompt: "角", hint: "Góc đường", hanViet: "GIÁC", answer: "かど", explain: "角 = かど." },
       { id: "rq24", prompt: "橋", hint: "Cây cầu", hanViet: "KIỀU", answer: "はし", explain: "橋 = はし." },
