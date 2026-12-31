@@ -682,7 +682,7 @@ window.JISSEN_DAYS[7] = {
     eyebrow: "CA 3 · 60 PHÚT · PHÒNG THU IRODORI BÀI 13 & BÀI 14 (ĐÁP ÁN CHIA ĐỀU 4A · 4B · 4C)",
     title: "12 Track Phòng Thu Bài 13–14 (Hộp preVocab + Cắt Nhỏ Shadowing)",
     subtitle:
-      "Đáp án Nghe chay chia đều đúng 4A · 4B · 4C, không trùng liên tiếp. Các từ riêng ngoài vocabDeck đều có sẵn trong hộp preVocab phía trên ô chép chính tả.",
+      "Đáp án Nghe chay chia đều đúng 4A · 4B · 4C, không trùng liên tiếp. 9 track ngắn luyện chép chính tả cả câu; riêng 3 track hội thoại dài (_kaiwa) dùng 2 tầng câu hỏi nghe hiểu sâu (khóa 4s nếu chọn sai).",
 
     tracks: [
       {
@@ -798,6 +798,12 @@ window.JISSEN_DAYS[7] = {
           { label: "Luôn luôn in màu cho đẹp tài liệu", correct: false },
           { label: "Máy photocopy đang hết mực màu", correct: false },
           { label: "In màu đắt nên cố gắng in đen trắng hết sức có thể", correct: true }
+        ],
+        detailQuestion: "Theo hướng dẫn của anh Omori, trước khi ấn nút Start (スタートボタン) phải làm 2 bước nào theo đúng thứ tự?",
+        detailChoices: [
+          { label: "Đặt bản gốc (原稿) vào trước, rồi nhập số bản (枚数) bằng chữ số", correct: true },
+          { label: "Ấn nút chọn 2 mặt (両面) trước, rồi mới đặt bản gốc vào", correct: false },
+          { label: "Ấn nút đen trắng (白黒) trước, rồi nhập mật khẩu cá nhân", correct: false }
         ],
         dictationPrompt: "Gõ lại câu ('Ấn nút này thì sẽ chuyển thành bản màu đấy'):",
         dictationAccepted: ["このぼたんをおすとからーになりますよ", "このボタンを押すとカラーになりますよ"],
@@ -953,6 +959,12 @@ window.JISSEN_DAYS[7] = {
           { label: "Vì bị ho nặng phải đi bệnh viện", correct: false },
           { label: "Vì bạn bè từ Tokyo tới thăm", correct: false }
         ],
+        detailQuestion: "Ngày hôm sau đi làm lại, anh Bank đã nói gì với giám đốc và việc riêng kết quả thế nào?",
+        detailChoices: [
+          { label: "Xin nghỉ thêm buổi chiều vì thủ tục ở ủy ban chưa xong", correct: false },
+          { label: "Xin lỗi vì hôm qua đã về sớm, và báo việc bận (用事) đã xong xuôi", correct: true },
+          { label: "Cảm ơn giám đốc và nộp tiếp đơn xin nghỉ cho tuần sau", correct: false }
+        ],
         dictationPrompt: "Gõ lại câu ('Chiều mai tôi xin về sớm có được không ạ?'):",
         dictationAccepted: ["あしたのごごそうたいしてもいいでしょうか", "明日の午後早退してもいいでしょうか"],
         dictationDisplay: "明日の午後、早退してもいいでしょうか？",
@@ -980,6 +992,12 @@ window.JISSEN_DAYS[7] = {
           { label: "Về nước nghỉ hè 1 tuần", correct: false },
           { label: "Đón và dẫn người bạn từ Tokyo đi tham quan phố", correct: true },
           { label: "Làm lại giấy tờ cư trú ở cơ quan hành chính", correct: false }
+        ],
+        detailQuestion: "Chị Monica xin nghỉ chính xác vào ngày nào và trưởng nhóm (主任) trả lời ra sao?",
+        detailChoices: [
+          { label: "Thứ 6 ngày 12 tháng sau — trưởng nhóm bảo phải hỏi giám đốc trước", correct: false },
+          { label: "Thứ 2 ngày 20 tuần này — trưởng nhóm từ chối vì đang thiếu người", correct: false },
+          { label: "Thứ 2 ngày 20 tháng sau (来月20日の月曜日) — trưởng nhóm xem lịch rồi đồng ý", correct: true }
         ],
         dictationPrompt: "Gõ lại câu ('Ngày 20 thứ 2 tháng sau tôi xin nghỉ được không ạ?'):",
         dictationAccepted: ["らいげつはつかのげつようびやすみをとってもいいでしょうか", "らいげつ20にちのげつようびやすみをとってもいいでしょうか", "来月20日の月曜日休みを取ってもいいでしょうか"],

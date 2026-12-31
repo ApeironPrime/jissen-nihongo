@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261231v28";
+  const APP_VERSION = "20261231v29";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -43,6 +43,7 @@
     listening: {
       activeTrackId: "tr1",
       blindAnswered: {},
+      detailAnswered: {},
       dictationPassed: {},
       dictationDrafts: {},
       dictationAttempts: {},
@@ -2927,6 +2928,8 @@
   /* ------------------------------------------------------------------------
      CA 3 — 60p · Listening & Dictation Studio (16 Tracks)
      ------------------------------------------------------------------------ */
+  const ca3ChoiceCooldownUntil = {};
+
   function renderCa3Listening(root) {
     const c = DATA.listeningSession;
     const masteredSet = new Set(state.listening.shadowMastered);
@@ -2937,12 +2940,19 @@
     const tr = c.tracks[activeIdx] || c.tracks[0];
     state.listening.activeTrackId = tr.id;
 
+    const hasDetailQuiz = Array.isArray(tr.detailChoices) && tr.detailChoices.length > 0;
     const blindState = state.listening.blindAnswered[tr.id];
     const blindOk = !!(blindState && blindState.correct);
-    const dictOk = !!state.listening.dictationPassed[tr.id];
+    const detailState = (state.listening.detailAnswered || {})[tr.id];
+    const dictOk = hasDetailQuiz
+      ? !!(detailState && detailState.correct) || !!state.listening.dictationPassed[tr.id]
+      : !!state.listening.dictationPassed[tr.id];
     const dictAttempts = state.listening.dictationAttempts[tr.id] || 0;
     const dictDraft = state.listening.dictationDrafts[tr.id] || "";
     const canComplete = blindOk && dictOk;
+    const nowTs = Date.now();
+    const b1Locked = hasDetailQuiz && !blindOk && (ca3ChoiceCooldownUntil[`${tr.id}:b1`] || 0) > nowTs;
+    const b2Locked = hasDetailQuiz && !dictOk && (ca3ChoiceCooldownUntil[`${tr.id}:b2`] || 0) > nowTs;
 
     const isRevealed = !!state.listening.scriptRevealed[tr.id] || (blindOk && dictOk);
     const isMastered = masteredSet.has(tr.id);
@@ -3026,22 +3036,27 @@
                       if (blindState && blindState.selected === cIdx) {
                         cls = ch.correct ? "is-correct" : "is-wrong";
                       }
-                      return `<button class="choice-btn ${cls} js-blind-choice" data-track-id="${tr.id}" data-choice-idx="${cIdx}" type="button">${escapeHtml(ch.label)}</button>`;
+                      return `<button class="choice-btn ${cls} js-blind-choice" data-track-id="${tr.id}" data-choice-idx="${cIdx}" type="button" ${b1Locked ? "disabled" : ""}>${escapeHtml(ch.label)}</button>`;
                     })
                     .join("")}
                 </div>
+                ${
+                  b1Locked
+                    ? `<div class="feedback-box is-err" style="margin-top:8px"><strong>✗ Chưa đúng — đang khóa 4 giây chống bấm mò.</strong> Hãy nghe lại đúng đoạn chứa ý chính rồi chọn lại.</div>`
+                    : ""
+                }
               </div>
 
               <div class="panel">
                 <div class="section-head">
-                  <h2 class="section-title">Bước 2 · Nghe Chép Chính Tả (Dictation)</h2>
+                  <h2 class="section-title">${hasDetailQuiz ? "Bước 2 · Nghe Sâu Chi Tiết (Hội Thoại Dài — Không Cần Gõ Câu)" : "Bước 2 · Nghe Chép Chính Tả (Dictation)"}</h2>
                   <span class="tag ${dictOk ? "tag-ok" : ""}">${dictOk ? "✓ Đạt" : "Bắt buộc"}</span>
                 </div>
                 ${
                   Array.isArray(tr.preVocab) && tr.preVocab.length > 0
                     ? `
                   <div class="prevocab-box">
-                    <div class="prevocab-title">Từ riêng trong Track này (bấm để nghe trước khi gõ):</div>
+                    <div class="prevocab-title">${hasDetailQuiz ? "Từ riêng trong Track này (bấm nghe trước khi chọn):" : "Từ riêng trong Track này (bấm để nghe trước khi gõ):"}</div>
                     <div class="prevocab-chips">
                       ${tr.preVocab
                         .map(
@@ -3060,17 +3075,43 @@
                 `
                     : ""
                 }
-                <p class="drill-hint" style="margin-bottom:8px">${tr.dictationPrompt}</p>
-                <div class="input-row dict-input-row">
-                  <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật (số thường, số Hán, Kanji hoặc Hiragana đều được)..." autocomplete="off" />
-                  <button id="ca3-dict-submit" class="btn btn-primary" type="button">Kiểm tra</button>
-                </div>
                 ${
-                  dictOk
-                    ? `<div class="feedback-box is-ok"><strong>Chuẩn xác!</strong> <span class="jp">${escapeHtml(tr.dictationDisplay)}</span></div>`
-                    : listeningDictFeedback
-                      ? `<div class="feedback-box is-err"><strong>Chưa khớp hoàn toàn.</strong> ${dictAttempts >= 2 ? `Gợi ý đáp án: <span class="jp"><strong>${escapeHtml(tr.dictationDisplay)}</strong></span> — hãy tự gõ lại để qua bước này.` : "Hãy bấm -3s nghe kỹ lại phần cuối câu rồi gõ lại."}</div>`
-                      : ""
+                  hasDetailQuiz
+                    ? `
+                  <p style="margin:0 0 8px;font-size:13.5px;font-weight:500">${escapeHtml(tr.detailQuestion)}</p>
+                  <div class="choice-stack">
+                    ${tr.detailChoices
+                      .map((ch, cIdx) => {
+                        let cls = "";
+                        if (detailState && detailState.selected === cIdx) {
+                          cls = ch.correct ? "is-correct" : "is-wrong";
+                        }
+                        return `<button class="choice-btn ${cls} js-detail-choice" data-track-id="${tr.id}" data-choice-idx="${cIdx}" type="button" ${b2Locked && !dictOk ? "disabled" : ""}>${escapeHtml(ch.label)}</button>`;
+                      })
+                      .join("")}
+                  </div>
+                  ${
+                    dictOk
+                      ? `<div class="feedback-box is-ok"><strong>✓ Chuẩn xác cả chi tiết!</strong>${tr.dictationDisplay ? ` Câu chốt trong băng: <span class="jp">${escapeHtml(tr.dictationDisplay)}</span>` : ""}</div>`
+                      : detailState && !detailState.correct
+                        ? `<div class="feedback-box is-err"><strong>✗ Chưa khớp chi tiết trong băng.</strong> ${b2Locked ? "Đang khóa 4 giây — hãy tua nghe lại đúng đoạn chi tiết rồi chọn lại (không bấm mò)." : "Hãy nghe kỹ lại đoạn đó rồi chọn lại đáp án đúng."}</div>`
+                        : ""
+                  }
+                `
+                    : `
+                  <p class="drill-hint" style="margin-bottom:8px">${tr.dictationPrompt}</p>
+                  <div class="input-row dict-input-row">
+                    <input id="ca3-dict-input" class="text-input" type="text" value="${escapeHtml(dictDraft)}" placeholder="Nghe băng và gõ tiếng Nhật (số thường, số Hán, Kanji hoặc Hiragana đều được)..." autocomplete="off" />
+                    <button id="ca3-dict-submit" class="btn btn-primary" type="button">Kiểm tra</button>
+                  </div>
+                  ${
+                    dictOk
+                      ? `<div class="feedback-box is-ok"><strong>Chuẩn xác!</strong> <span class="jp">${escapeHtml(tr.dictationDisplay)}</span></div>`
+                      : listeningDictFeedback
+                        ? `<div class="feedback-box is-err"><strong>Chưa khớp hoàn toàn.</strong> ${dictAttempts >= 2 ? `Gợi ý đáp án: <span class="jp"><strong>${escapeHtml(tr.dictationDisplay)}</strong></span> — hãy tự gõ lại để qua bước này.` : "Hãy bấm -3s nghe kỹ lại phần cuối câu rồi gõ lại."}</div>`
+                        : ""
+                  }
+                `
                 }
               </div>
 
@@ -3130,7 +3171,7 @@
                 `
                     : `
                   <div class="script-locked">
-                    <p style="margin:0 0 12px">Script tự động mở khi bạn vượt qua Bước 1 + Bước 2. Nếu bí quá vẫn có thể mở xem trước, nhưng nút "Chốt hoàn thành Track" vẫn yêu cầu bạn gõ xong chính tả.</p>
+                    <p style="margin:0 0 12px">Script tự động mở khi bạn vượt qua Bước 1 + Bước 2. Nếu bí quá vẫn có thể mở xem trước, nhưng nút "Chốt hoàn thành Track" vẫn yêu cầu bạn ${hasDetailQuiz ? "hoàn thành đủ Bước 1 + Bước 2" : "gõ xong chính tả"}.</p>
                     <button class="btn btn-sm js-reveal-script" data-track-id="${tr.id}" type="button">Mở Script xem trước</button>
                   </div>
                 `
@@ -3169,17 +3210,55 @@
     root.querySelectorAll(".js-blind-choice").forEach((btn) => {
       btn.addEventListener("click", () => {
         const trackId = btn.dataset.trackId;
+        if ((ca3ChoiceCooldownUntil[`${trackId}:b1`] || 0) > Date.now()) return;
         const cIdx = Number(btn.dataset.choiceIdx);
         const ok = !!tr.blindChoices[cIdx].correct;
         state.listening.blindAnswered[trackId] = { selected: cIdx, correct: ok };
         if (!ok) {
           logWrongAttempt("ca3Blind", trackId, tr.blindChoices[cIdx]?.label || `Lựa chọn ${cIdx + 1}`);
+          if (hasDetailQuiz) {
+            ca3ChoiceCooldownUntil[`${trackId}:b1`] = Date.now() + 4000;
+            setTimeout(() => {
+              if (state.activeCa === 3 && state.listening.activeTrackId === trackId) renderCurrentCa();
+            }, 4050);
+          }
         }
         recordAttemptResult(ok);
         persistState();
-        if (ok && !state.listening.dictationPassed[trackId]) {
+        if (ok && !hasDetailQuiz && !state.listening.dictationPassed[trackId]) {
           requestFocus("#ca3-dict-input", { cursorEnd: true });
         }
+        renderCurrentCa();
+      });
+    });
+
+    root.querySelectorAll(".js-detail-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const trackId = btn.dataset.trackId;
+        if ((ca3ChoiceCooldownUntil[`${trackId}:b2`] || 0) > Date.now()) return;
+        const cIdx = Number(btn.dataset.choiceIdx);
+        const ok = !!(tr.detailChoices && tr.detailChoices[cIdx] && tr.detailChoices[cIdx].correct);
+        if (!state.listening.detailAnswered) state.listening.detailAnswered = {};
+        state.listening.detailAnswered[trackId] = { selected: cIdx, correct: ok };
+        if (ok) {
+          state.listening.dictationPassed[trackId] = true;
+          if (blindOk) state.listening.scriptRevealed[trackId] = true;
+        } else {
+          state.listening.dictationPassed[trackId] = false;
+          state.listening.dictationAttempts[trackId] =
+            (state.listening.dictationAttempts[trackId] || 0) + 1;
+          logWrongAttempt(
+            "ca3Dict",
+            trackId,
+            "[Chi tiết] " + ((tr.detailChoices && tr.detailChoices[cIdx]?.label) || `Lựa chọn ${cIdx + 1}`)
+          );
+          ca3ChoiceCooldownUntil[`${trackId}:b2`] = Date.now() + 4000;
+          setTimeout(() => {
+            if (state.activeCa === 3 && state.listening.activeTrackId === trackId) renderCurrentCa();
+          }, 4050);
+        }
+        recordAttemptResult(ok);
+        persistState();
         renderCurrentCa();
       });
     });

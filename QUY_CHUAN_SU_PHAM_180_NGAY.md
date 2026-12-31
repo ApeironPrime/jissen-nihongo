@@ -24,7 +24,7 @@ Tài liệu này là chốt chặn bắt buộc phải kiểm tra bằng script 
 | **GĐ 3–4 (N3 `150+` & PV sâu)** | `106–180` | Phản xạ phỏng vấn nhiều tầng & `深掘り` | Độ trôi chảy, logic đồ án Web/AI, cứu nguy tự nhiên |
 
 ## 4. Kiểm Định Kỹ Thuật Bắt Buộc Trước Khi Push
-1. **Đáp án Nghe chay Ca 3 (`blindChoices`):** chia đều `A / B / C` (`4A · 4B · 4C` với 12 track), không có 2 câu liên tiếp trùng đáp án.
+1. **Đáp án Nghe chay Ca 3 (`blindChoices`) & Phân loại `_kiku` vs `_kaiwa`:** chia đều `A / B / C` (`4A · 4B · 4C` với 12 track), không có 2 câu liên tiếp trùng đáp án. Track ngắn (`< 45s`, `_kiku`): Bước 1 Trắc nghiệm + Bước 2 Gõ chép chính tả cả câu. Track hội thoại dài (`≥ 45s`, `_kaiwa` / có `shadowFocus`): Bước 1 Trắc nghiệm ý chính + Bước 2 Trắc nghiệm chi tiết bẫy (`detailChoices`, khác vị trí đáp án với Bước 1, kèm khóa chống đoán mò `4s`).
 2. **Định dạng Ca 2:** không để mã biến nội bộ (`p1:`, `ar1:`, `tr10:`) rò ra giao diện; mỗi thẻ `autopsy` là **1 câu đơn 1-đối-1**, `line-height` đủ thoáng cho Furigana (`≥ 2.05`).
 3. **Không trùng lặp Ca 4:** `0` câu trùng với các ngày trước và `0` trùng nội bộ.
 4. **Kiểm định UI & mã nguồn:** `node --check` pass toàn bộ JS; `check_ui_surface.py` đạt `0 findings` và `global_tabular_nums: true`.
