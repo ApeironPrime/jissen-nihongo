@@ -611,7 +611,7 @@ window.JISSEN_DAYS[7] = {
       { id: "vd14", kind: "HỎI CÁCH LÀM", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "使いたいとき、[ ? ] (thì phải làm thế nào ạ?)", target: "Gõ cụm hỏi lời khuyên quen thuộc Bài 13", formula: "どうすればいいですか", accepted: ["どうすればいいですか"], reading: "どうすればいいですか", display: "どうすればいいですか", note: "V-たいときは、どうすればいいですか。" },
       { id: "vd15", kind: "ĐIỀU KIỆN · V-ると", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "このボタンを [ ? ]、始まります (ấn nút này thì bắt đầu)", target: "Chia 押す sang dạng đi với と", formula: "V-る + と", accepted: ["おすと", "押すと"], reading: "おすと", display: "<ruby>押<rt>お</rt></ruby>すと", note: "Điều kiện máy móc dùng thể từ điển + と." },
       { id: "vd16", kind: "ĐÁP PHỦ ĐỊNH", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "A: コピー機、使ったことないですか？ → B: 'Vâng, tôi chưa từng'", target: "Gõ câu trả lời đúng kiểu Nhật (chú ý はい!)", formula: "はい、ないです", accepted: ["はいないです", "はいありません"], reading: "はいないです", display: "はい、ないです", note: "Đồng ý với dự đoán phủ định → bắt buộc mở bằng はい!" },
-      { id: "vd17", kind: "ĐÁP PHỦ ĐỊNH", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "A: 使ったことないですか？ → C: 'Không, tôi từng dùng rồi'", target: "Phản bác câu hỏi phủ định với いいえ", formula: "いいえ、使ったことがあります", accepted: ["いいえつかったことがあります", "いいえ使ったことがあります", "いいえあります"], reading: "いいえつかったことがあります", display: "いいえ、<ruby>使<rt>つか</rt></ruby>ったことがあります", note: "Phản bác câu hỏi phủ định → いいえ + khẳng định." },
+      { id: "vd17", kind: "ĐÁP PHỦ ĐỊNH", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "A: 使ったことないですか？ → C: 'Không, tôi từng dùng rồi'", target: "Phản bác câu hỏi phủ định với いいえ", formula: "いいえ、使ったことがあります", accepted: ["いいえつかったことがあります", "いいえ使ったことがあります", "いいえ一度使ったことがあります", "いいえ1度使ったことがあります", "いいえいちどつかったことがあります", "いいえあります"], reading: "いいえつかったことがあります", display: "いいえ、<ruby>使<rt>つか</rt></ruby>ったことがあります", note: "Phản bác câu hỏi phủ định → いいえ + khẳng định." },
       { id: "vd18", kind: "THỂ ない · NHÓM 2", stage: "Cấp 2 · Bài 13 Sự cố & Thiết bị", prompt: "開ける (mở) → thể ない", target: "Chia động từ Nhóm 2 sang thể ない", formula: "開け + ない", accepted: ["あけない", "開けない"], reading: "あけない", display: "<ruby>開<rt>あ</rt></ruby>けない", note: "Nhóm 2 chỉ cần bỏ る + ない." },
 
       // Cấp 3: Bài 14 — Lý do て/で, Xin phép, Nghĩa vụ & 4 câu đọc Hiragana thuần
@@ -1175,7 +1175,7 @@ window.JISSEN_DAYS[7] = {
         hint: "すみませんが、今日は少し遅くなりそうです。",
         modelHtml: "すみませんが、<ruby>今日<rt>きょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おそ</rt></ruby>くなりそうです。",
         modelPlain: "すみませんが、今日は少し遅くなりそうです。",
-        requiredGroups: [["きょう", "今日"], ["おそくなりそうです", "遅くなりそうです"]],
+        requiredGroups: [["きょう", "今日"], ["おそくなりそうです", "遅くなりそうです", "おくれそうです", "遅れそうです"]],
         traps: []
       },
       {
@@ -1202,7 +1202,7 @@ window.JISSEN_DAYS[7] = {
         hint: "明日の午後、早退してもいいでしょうか。",
         modelHtml: "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、<ruby>早退<rt>そうたい</rt></ruby>してもいいでしょうか。",
         modelPlain: "明日の午後、早退してもいいでしょうか。",
-        requiredGroups: [["あしたのごご", "明日の午後"], ["そうたいしてもいいでしょうか", "早退してもいいでしょうか"]],
+        requiredGroups: [["あしたのごご", "明日の午後"], ["そうたいしてもいいでしょうか", "早退してもいいでしょうか", "そうたいさせていただけませんか", "早退させていただけませんか", "そうたいさせていただけますか", "早退させていただけますか"]],
         traps: []
       },
       {

@@ -1,5 +1,5 @@
 {
-  "appVersion": "20261231v29",
+  "appVersion": "20261231v30",
   "days": [
     {
       "day": 1,
@@ -35,6 +35,12 @@
       "day": 7,
       "file": "day_007.js",
       "title": "Vá 6 Lỗi Ngày 06 · Vị Trí Văn Phòng · Báo Sự Cố, Tiến Độ & Xin Phép (Bài 13–14)"
+    },
+    {
+      "day": 8,
+      "file": "day_008.js",
+      "title": "Vá Lỗi Âm Đọc Ngày 07 · Cơ Thể, Khám Bệnh & Thói Quen Sức Khỏe (Bài 15–16)",
+      "summary": { "done": 0, "total": 128, "pct": 0 }
     }
   ]
 }
