@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261231v26";
+  const APP_VERSION = "20261231v27";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -2089,6 +2089,7 @@
         meaningNeedsCorrection = false;
         readingNeedsCorrection = false;
         persistState();
+        requestFocus(btn.dataset.mode === "reading" ? "#ca1-reading-input" : "#ca1-meaning-input");
         renderCurrentCa();
       });
     });
@@ -2114,6 +2115,7 @@
           meaningLastResult.whyWrong =
             "Hãy nhìn đáp án đúng ngay bên dưới và gõ lại chính xác 1 lần trước khi sang từ mới.";
         }
+        requestFocus("#ca1-meaning-input");
         renderCurrentCa();
         return;
       }
@@ -2147,6 +2149,7 @@
       recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca1-meaning-input");
       renderCurrentCa();
     };
     mSubmit?.addEventListener("click", handleMeaning);
@@ -2156,10 +2159,12 @@
       if (id) meaningQueue.push(id);
       meaningNeedsCorrection = false;
       meaningLastResult = null;
+      requestFocus("#ca1-meaning-input");
       renderCurrentCa();
     });
     if (mInput) {
       mInput.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === "Enter") {
           e.preventDefault();
           handleMeaning();
@@ -2174,6 +2179,7 @@
       rebuildQueues();
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca1-meaning-input");
       renderCurrentCa();
     });
 
@@ -2191,6 +2197,7 @@
           answer: "",
           explain: "Hãy gõ bằng Hiragana thuần (không bấm Space đổi Kanji) để kiểm tra chính xác trường âm và xúc âm!",
         };
+        requestFocus("#ca1-reading-input");
         renderCurrentCa();
         return;
       }
@@ -2210,6 +2217,7 @@
           readingLastResult.explain =
             "Hãy nhìn âm Hiragana đúng ngay bên dưới và gõ lại chính xác 1 lần trước khi sang thẻ mới.";
         }
+        requestFocus("#ca1-reading-input");
         renderCurrentCa();
         return;
       }
@@ -2244,6 +2252,7 @@
       recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca1-reading-input");
       renderCurrentCa();
     };
     rSubmit?.addEventListener("click", handleReading);
@@ -2253,10 +2262,12 @@
       if (id) readingQueue.push(id);
       readingNeedsCorrection = false;
       readingLastResult = null;
+      requestFocus("#ca1-reading-input");
       renderCurrentCa();
     });
     if (rInput) {
       rInput.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === "Enter") {
           e.preventDefault();
           handleReading();
@@ -2271,6 +2282,7 @@
       rebuildQueues();
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca1-reading-input");
       renderCurrentCa();
     });
     promptShownAt.ca1m = Date.now();
@@ -2796,6 +2808,7 @@
           grammarLastResult.whyWrong =
             "Hãy nhìn dòng 'Đáp án đúng' ngay bên dưới và gõ lại chính xác 1 lần trước khi sang câu mới.";
         }
+        requestFocus("#ca2-drill-input");
         renderCurrentCa();
         return;
       }
@@ -2831,6 +2844,7 @@
       recordAttemptResult(ok);
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca2-drill-input");
       renderCurrentCa();
     };
 
@@ -2840,6 +2854,7 @@
       if (id) grammarQueue.push(id);
       grammarNeedsCorrection = false;
       grammarLastResult = null;
+      requestFocus("#ca2-drill-input");
       renderCurrentCa();
     });
 
@@ -2859,6 +2874,7 @@
     if (drillSubmit) drillSubmit.addEventListener("click", handleDrillSubmit);
     if (drillInput) {
       drillInput.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === "Enter") {
           e.preventDefault();
           handleDrillSubmit();
@@ -2874,6 +2890,7 @@
       rebuildQueues();
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca2-drill-input");
       renderCurrentCa();
     });
 
@@ -3160,6 +3177,9 @@
         }
         recordAttemptResult(ok);
         persistState();
+        if (ok && !state.listening.dictationPassed[trackId]) {
+          requestFocus("#ca3-dict-input", { cursorEnd: true });
+        }
         renderCurrentCa();
       });
     });
@@ -3171,6 +3191,7 @@
         state.listening.dictationDrafts[tr.id] = e.target.value;
       });
       dictInput.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === "Enter") {
           e.preventDefault();
           dictSubmit?.click();
@@ -3192,6 +3213,7 @@
           (state.listening.dictationAttempts[tr.id] || 0) + 1;
         logWrongAttempt("ca3Dict", tr.id, rawDict);
         listeningDictFeedback = "wrong";
+        requestFocus("#ca3-dict-input", { cursorEnd: true });
       }
       recordAttemptResult(ok);
       persistState();
@@ -3609,6 +3631,13 @@
         state.reflex.drafts[current.id] = e.target.value;
         persistState();
       });
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById("ca4-check-btn")?.click();
+        }
+      });
     }
 
     document.getElementById("ca4-hint-toggle")?.addEventListener("click", () => {
@@ -3639,6 +3668,7 @@
           "Bạn cần tự gõ câu tiếng Nhật đầy đủ (tối thiểu 6 ký tự tiếng Nhật) trước khi so sánh.";
         reflexCanPass = false;
         reflexRevealed = true;
+        requestFocus("#ca4-input", { cursorEnd: true });
         renderCurrentCa();
         return;
       }
@@ -3675,6 +3705,7 @@
       }
       reflexRevealed = true;
       recordAttemptResult(reflexCanPass);
+      requestFocus(reflexCanPass ? "#ca4-pass-btn" : "#ca4-input", { cursorEnd: !reflexCanPass });
       renderCurrentCa();
       speakJapanese(current.modelPlain);
     });
@@ -3689,6 +3720,7 @@
       reflexTrapWarnings = [];
       reflexMissingHint = "";
       persistState();
+      requestFocus("#ca4-input");
       renderCurrentCa();
     });
 
@@ -3703,6 +3735,7 @@
       recordAttemptResult(true);
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca4-input");
       renderCurrentCa();
     };
 
@@ -3720,6 +3753,7 @@
       rebuildQueues();
       persistState();
       updateHeaderProgress();
+      requestFocus("#ca4-input");
       renderCurrentCa();
     });
 
@@ -3758,6 +3792,11 @@
   /* ------------------------------------------------------------------------
      View Switcher & Global Controls
      ------------------------------------------------------------------------ */
+  let pendingFocusRequest = null;
+  function requestFocus(selector, opts) {
+    pendingFocusRequest = { selector, cursorEnd: !!(opts && opts.cursorEnd) };
+  }
+
   function renderCurrentCa() {
     cleanupAudioPlayers();
     const container = document.getElementById("ca-container");
@@ -3801,6 +3840,25 @@
         speakJapanese(poke.jp, 1.0);
       });
     });
+
+    if (pendingFocusRequest) {
+      const req = pendingFocusRequest;
+      pendingFocusRequest = null;
+      const targetEl = document.querySelector(req.selector);
+      if (targetEl && typeof targetEl.focus === "function") {
+        targetEl.focus({ preventScroll: true });
+        if (
+          req.cursorEnd &&
+          typeof targetEl.value === "string" &&
+          typeof targetEl.setSelectionRange === "function"
+        ) {
+          const len = targetEl.value.length;
+          try {
+            targetEl.setSelectionRange(len, len);
+          } catch (_) {}
+        }
+      }
+    }
   }
 
   function switchCa(caNum) {
