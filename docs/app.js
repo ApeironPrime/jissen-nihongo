@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261231v27";
+  const APP_VERSION = "20261231v28";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -2495,7 +2495,7 @@
                 <span class="tag">Động từ luôn chốt cuối câu</span>
               </div>
               <div class="spine-grid">
-                ${g.spineNodes
+                ${(g.spineNodes || [])
                   .map(
                     (n, idx) => `
                   <div class="spine-cell ${n.anchor ? "is-anchor" : ""}">
@@ -2514,7 +2514,7 @@
 
             <section class="section-block">
               <div class="section-head">
-                <h2 class="section-title">${escapeHtml(g.autopsiesTitle || `2. Giải Phẫu ${g.autopsies.length} Lỗi Thực Tế Từ Bài Test`)}</h2>
+                <h2 class="section-title">${escapeHtml(g.autopsiesTitle || g.autopsyTitle || `2. Giải Phẫu ${g.autopsies.length} Lỗi Thực Tế Từ Bài Test`)}</h2>
                 <span class="tag tag-danger">Sửa tận gốc</span>
               </div>
               <div class="autopsy-table">
@@ -3881,6 +3881,9 @@
     persistState();
     updateHeaderProgress();
     renderTimer();
+    if (caNum === 2 && grammarQueue.length > 0) {
+      requestFocus("#ca2-drill-input");
+    }
     renderCurrentCa();
   }
 

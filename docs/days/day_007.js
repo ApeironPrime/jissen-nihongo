@@ -466,7 +466,16 @@ window.JISSEN_DAYS[7] = {
     subtitle:
       "Mỗi thẻ sửa lỗi dưới đây lấy đúng 1 câu thật bạn bị lọt lỗi ở Ngày 06 (gồm cả 3 câu Ca 4 lọt kiểm tra từ khóa). Nắm chắc Thể ない và cặp 〜そうです (tính từ vs động từ) là chìa khóa N3.",
 
-    autopsyTitle: "1. Giải Phẫu 6 Lỗi Thật Từ Ngày 06",
+    spineTitle: "1. Khung Xương Bài 13–14 (5 Mảnh Ghép Công Sở Cốt Lõi)",
+    spineNodes: [
+      { label: "Báo sự cố", particle: "V-ない / V-た んですが…", example: "動かないんですが" },
+      { label: "Ước lượng tiến độ", particle: "あと〜で V(bỏ ます)そうです", example: "10分で終わりそうです" },
+      { label: "Thao tác thiết bị", particle: "V-たいときは / V-ると", example: "押すと始まります" },
+      { label: "Báo trễ & Lý do", particle: "V-て / イAくて / それで", example: "遅くなって申し訳ありません" },
+      { label: "XIN PHÉP & NGHĨA VỤ", particle: "〜てもいいでしょうか / なければなりません", anchor: true, example: "早退してもいいでしょうか" }
+    ],
+
+    autopsiesTitle: "2. Giải Phẫu 6 Lỗi Thật Từ Ngày 06",
     autopsies: [
       {
         bad: "漢字の読むのは簡単そうですが、書くのは難しいです。",
