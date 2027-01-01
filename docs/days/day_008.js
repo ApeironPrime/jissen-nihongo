@@ -184,7 +184,7 @@ window.JISSEN_DAYS[8] = {
         id: "v20", group: "g3", wordHtml: "<ruby>風邪<rt>かぜ</rt></ruby>", kanji: "風邪", reading: "かぜ",
         hanViet: "PHONG TÀ", hanVietDetail: "風 PHONG (gió) · 邪 TÀ (khí độc)",
         pos: "Danh từ", vi: "Cảm lạnh", note: "Cùng âm かぜ với 風 (gió Ngày 02), nhưng thêm 邪 là bệnh cảm!",
-        exHtml: "<ruby>風邪<rt>かぜ</rt></ruby>なんです。<ruby>今日<rt>きょう</rt></ruby>はお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないでください。", exPlain: "風邪なんです。今日はお風呂に入らないでください。", exVi: "Tôi bị cảm đấy. Hôm nay đừng tắm bồn nhé."
+        exHtml: "<ruby>風邪<rt>かぜ</rt></ruby>ですから、<ruby>今日<rt>きょう</rt></ruby>はお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないでください。", exPlain: "風邪ですから、今日はお風呂に入らないでください。", exVi: "Vì bạn bị cảm nên hôm nay đừng ngâm bồn nhé."
       },
       {
         id: "v21", group: "g3", wordHtml: "<ruby>医者<rt>いしゃ</rt></ruby>", kanji: "医者", reading: "いしゃ",
@@ -348,26 +348,26 @@ window.JISSEN_DAYS[8] = {
       { id: "mq3", viPrompt: "Bờ vai", posHint: "Danh từ", contextClue: "[ ___ ] がこって、頭が痛いです。", accepted: ["かた", "肩"], hanViet: "KIÊN", display: "<ruby>肩<rt>かた</rt></ruby>", reading: "かた" },
       { id: "mq4", viPrompt: "Dạ dày", posHint: "Danh từ", contextClue: "これは [ ___ ] を守る薬です。", accepted: ["い", "胃"], hanViet: "VỊ", display: "<ruby>胃<rt>い</rt></ruby>", reading: "い" },
       { id: "mq5", viPrompt: "Đau (tính từ い)", posHint: "Tính từ い", contextClue: "昨日からのどが [ ___ ] んです。", accepted: ["いたい", "痛い"], hanViet: "THỐNG", display: "<ruby>痛い<rt>いたい</rt></ruby>", reading: "いたい" },
-      { id: "mq6", viPrompt: "Buồn ngủ", posHint: "Tính từ い", contextClue: "飲むと [ ___ ] なります。", accepted: ["ねむい", "眠い"], hanViet: "MIÊN", display: "<ruby>眠い<rt>ねむい</rt></ruby>", reading: "ねむい" },
+      { id: "mq6", viPrompt: "Buồn ngủ", posHint: "Tính từ い", contextClue: "[ ___ ] ときは、運転しないでください。", accepted: ["ねむい", "眠い"], hanViet: "MIÊN", display: "<ruby>眠い<rt>ねむい</rt></ruby>", reading: "ねむい" },
       { id: "mq7", viPrompt: "Bệnh, ốm", posHint: "Danh từ", contextClue: "大きな [ ___ ] にかかったことはないです。", accepted: ["びょうき", "病気"], hanViet: "BỆNH KHÍ", display: "<ruby>病気<rt>びょうき</rt></ruby>", reading: "びょうき" },
       { id: "mq8", viPrompt: "Cảm lạnh (≠ 風 gió)", posHint: "Danh từ", contextClue: "[ ___ ] なんです。今日は休みます。", accepted: ["かぜ", "風邪"], hanViet: "PHONG TÀ", display: "<ruby>風邪<rt>かぜ</rt></ruby>", reading: "かぜ" },
       { id: "mq9", viPrompt: "Bác sĩ", posHint: "Danh từ", contextClue: "病院で [ ___ ] に相談します。", accepted: ["いしゃ", "医者"], hanViet: "Y GIẢ", display: "<ruby>医者<rt>いしゃ</rt></ruby>", reading: "いしゃ" },
       { id: "mq10", viPrompt: "Thuốc", posHint: "Danh từ", contextClue: "寝る前に [ ___ ] を飲んでください。", accepted: ["くすり", "薬"], hanViet: "DƯỢC", display: "<ruby>薬<rt>くすり</rt></ruby>", reading: "くすり" },
       { id: "mq11", viPrompt: "Nhà thuốc, hiệu thuốc", posHint: "Danh từ", contextClue: "[ ___ ] で薬をもらってください。", accepted: ["やっきょく", "薬局"], hanViet: "DƯỢC CỤC", display: "<ruby>薬局<rt>やっきょく</rt></ruby>", reading: "やっきょく" },
       { id: "mq12", viPrompt: "Xét nghiệm, kiểm tra", posHint: "Danh từ / Nhóm 3", contextClue: "インフルエンザの [ ___ ] をします。", accepted: ["けんさ", "検査"], hanViet: "KIỂM TRA", display: "<ruby>検査<rt>けんさ</rt></ruby>", reading: "けんさ" },
-      { id: "mq13", viPrompt: "Điền vào (phiếu/biểu mẫu)", posHint: "Danh từ / Nhóm 3", contextClue: "問診票を [ ___ ] してお待ちください。", accepted: ["きにゅう", "記入"], hanViet: "KÝ NHẬP", display: "<ruby>記入<rt>きにゅう</rt></ruby>", reading: "きにゅう" },
+      { id: "mq13", viPrompt: "Điền vào (phiếu/biểu mẫu)", posHint: "Danh từ / Nhóm 3", contextClue: "問診票に住所を [ ___ ] 前に、説明を読みます。", accepted: ["きにゅうする", "記入する", "きにゅう", "記入"], hanViet: "KÝ NHẬP", display: "<ruby>記入<rt>きにゅう</rt></ruby>する", reading: "きにゅうする" },
       { id: "mq14", viPrompt: "Địa chỉ", posHint: "Danh từ", contextClue: "名前と [ ___ ] を書いてください。", accepted: ["じゅうしょ", "住所"], hanViet: "TRÚ SỞ", display: "<ruby>住所<rt>じゅうしょ</rt></ruby>", reading: "じゅうしょ" },
-      { id: "mq15", viPrompt: "Ngủ, đi ngủ", posHint: "Động từ Nhóm 2", contextClue: "毎日早く [ ___ ] るようにしています。", accepted: ["ねる", "寝る"], hanViet: "TẨM", display: "<ruby>寝る<rt>ねる</rt></ruby>", reading: "ねる" },
-      { id: "mq16", viPrompt: "Ngã, té", posHint: "Động từ Nhóm 1", contextClue: "昨日、道で [ ___ ] んで足をくじきました。", accepted: ["ころぶ", "転ぶ"], hanViet: "CHUYỂN", display: "<ruby>転ぶ<rt>ころぶ</rt></ruby>", reading: "ころぶ" },
-      { id: "mq17", viPrompt: "Làm hạ xuống (tha động từ)", posHint: "Động từ Nhóm 2", contextClue: "熱を [ ___ ] る薬です。", accepted: ["さげる", "下げる"], hanViet: "HẠ", display: "<ruby>下げる<rt>さげる</rt></ruby>", reading: "さげる" },
-      { id: "mq18", viPrompt: "Làm dịu, kìm nén (ho/sổ mũi)", posHint: "Động từ Nhóm 2", contextClue: "せきを [ ___ ] る薬です。", accepted: ["おさえる", "抑える"], hanViet: "ỨC", display: "<ruby>抑える<rt>おさえる</rt></ruby>", reading: "おさえる" },
-      { id: "mq19", viPrompt: "Bảo vệ, giữ gìn", posHint: "Động từ Nhóm 1", contextClue: "胃を [ ___ ] る薬といっしょに飲みます。", accepted: ["まもる", "守る"], hanViet: "THỦ", display: "<ruby>守る<rt>まもる</rt></ruby>", reading: "まもる" },
+      { id: "mq15", viPrompt: "Ngủ, đi ngủ", posHint: "Động từ Nhóm 2", contextClue: "毎日早く [ ___ ] ようにしています。", accepted: ["ねる", "寝る"], hanViet: "TẨM", display: "<ruby>寝る<rt>ねる</rt></ruby>", reading: "ねる" },
+      { id: "mq16", viPrompt: "Ngã, té", posHint: "Động từ Nhóm 1", contextClue: "ここで [ ___ ] と、危ないですよ。", accepted: ["ころぶ", "転ぶ"], hanViet: "CHUYỂN", display: "<ruby>転ぶ<rt>ころぶ</rt></ruby>", reading: "ころぶ" },
+      { id: "mq17", viPrompt: "Làm hạ xuống (tha động từ)", posHint: "Động từ Nhóm 2", contextClue: "熱を [ ___ ] 薬です。", accepted: ["さげる", "下げる"], hanViet: "HẠ", display: "<ruby>下げる<rt>さげる</rt></ruby>", reading: "さげる" },
+      { id: "mq18", viPrompt: "Làm dịu, kìm nén (ho/sổ mũi)", posHint: "Động từ Nhóm 2", contextClue: "せきを [ ___ ] 薬です。", accepted: ["おさえる", "抑える"], hanViet: "ỨC", display: "<ruby>抑える<rt>おさえる</rt></ruby>", reading: "おさえる" },
+      { id: "mq19", viPrompt: "Bảo vệ, giữ gìn", posHint: "Động từ Nhóm 1", contextClue: "胃を [ ___ ] 薬といっしょに飲みます。", accepted: ["まもる", "守る"], hanViet: "THỦ", display: "<ruby>守る<rt>まもる</rt></ruby>", reading: "まもる" },
       { id: "mq20", viPrompt: "Lái xe", posHint: "Danh từ / Nhóm 3", contextClue: "飲んだあと、[ ___ ] しないでくださいね。", accepted: ["うんてん", "運転"], hanViet: "VẬN CHUYỂN", display: "<ruby>運転<rt>うんてん</rt></ruby>", reading: "うんてん" },
-      { id: "mq21", viPrompt: "Rửa", posHint: "Động từ Nhóm 1", contextClue: "石けんでよく手を [ ___ ] ってください。", accepted: ["あらう", "洗う"], hanViet: "TẨY", display: "<ruby>洗う<rt>あらう</rt></ruby>", reading: "あらう" },
+      { id: "mq21", viPrompt: "Rửa", posHint: "Động từ Nhóm 1", contextClue: "食事の前に手を [ ___ ] ようにしています。", accepted: ["あらう", "洗う"], hanViet: "TẨY", display: "<ruby>洗う<rt>あらう</rt></ruby>", reading: "あらう" },
       { id: "mq22", viPrompt: "Sức khỏe", posHint: "Danh từ / Tính từ な", contextClue: "[ ___ ] のために、食べすぎない。", accepted: ["けんこう", "健康"], hanViet: "KIỆN KHANG", display: "<ruby>健康<rt>けんこう</rt></ruby>", reading: "けんこう" },
       { id: "mq23", viPrompt: "Vận động, tập thể dục", posHint: "Danh từ / Nhóm 3", contextClue: "毎日 [ ___ ] するようにしています。", accepted: ["うんどう", "運動"], hanViet: "VẬN ĐỘNG", display: "<ruby>運動<rt>うんどう</rt></ruby>", reading: "うんどう" },
-      { id: "mq24", viPrompt: "Đi bộ", posHint: "Động từ Nhóm 1", contextClue: "毎日 [ ___ ] いたり走ったりしています。", accepted: ["あるく", "歩く"], hanViet: "BỘ", display: "<ruby>歩く<rt>あるく</rt></ruby>", reading: "あるく" },
-      { id: "mq25", viPrompt: "Chú ý, cẩn thận (cụm động từ)", posHint: "Cụm động từ Nhóm 2", contextClue: "健康のために、何に [ ___ ] ていますか。", accepted: ["きをつける", "気をつける"], hanViet: "KHÍ", display: "<ruby>気<rt>き</rt></ruby>をつける", reading: "きをつける" }
+      { id: "mq24", viPrompt: "Đi bộ", posHint: "Động từ Nhóm 1", contextClue: "毎日、駅まで [ ___ ] ようにしています。", accepted: ["あるく", "歩く"], hanViet: "BỘ", display: "<ruby>歩く<rt>あるく</rt></ruby>", reading: "あるく" },
+      { id: "mq25", viPrompt: "Chú ý, cẩn thận (cụm động từ)", posHint: "Cụm động từ Nhóm 2", contextClue: "健康のために、食事に [ ___ ] ようにしています。", accepted: ["きをつける", "気をつける", "気を付ける", "気をつけて", "気を付けて", "きをつけて"], hanViet: "KHÍ", display: "<ruby>気<rt>き</rt></ruby>をつける", reading: "きをつける" }
     ],
 
     counterStations: [
@@ -779,7 +779,7 @@ window.JISSEN_DAYS[8] = {
           { label: "Trả ngay 3.200 yên tiền khám", correct: false }
         ],
         dictationPrompt: "Gõ lại câu ('Xin hãy điền vào phiếu khám này rồi chờ ạ'):",
-        dictationAccepted: ["こちらのもんしんひょうをきにゅうしておまちください", "こちらの問診票を記入してお待ちください"],
+        dictationAccepted: ["こちらのもんしんひょうをきにゅうしておまちください", "こちらの問診票を記入してお待ちください", "ではこちらの問診票を記入してお待ちください", "ではこちらのもんしんひょうをきにゅうしておまちください"],
         dictationDisplay: "こちらの問診票を記入してお待ちください。",
         lines: [
           { speaker: "郭", jp: "すみません。この<ruby>病院<rt>びょういん</rt></ruby>、はじめてなんですが……。", vi: "Xin lỗi, đây là lần đầu tôi đến bệnh viện này ạ..." },
@@ -975,7 +975,7 @@ window.JISSEN_DAYS[8] = {
           { label: "Không đi bộ khi trời lạnh", correct: false }
         ],
         dictationPrompt: "Gõ lại câu ('Tôi cố gắng không uống rượu quá nhiều ạ'):",
-        dictationAccepted: ["おさけをのみすぎないようにしています", "お酒を飲みすぎないようにしています"],
+        dictationAccepted: ["おさけをのみすぎないようにしています", "お酒を飲みすぎないようにしています", "それとお酒を飲みすぎないようにしています", "それとおさけをのみすぎないようにしています"],
         dictationDisplay: "お酒を飲みすぎないようにしています。",
         lines: [
           { speaker: "A", jp: "<ruby>健康<rt>けんこう</rt></ruby>のために、<ruby>何<rt>なに</rt></ruby>か<ruby>気<rt>き</rt></ruby>をつけていますか？", vi: "Bạn có lưu tâm làm gì để giữ sức khỏe không?" },
@@ -1108,7 +1108,7 @@ window.JISSEN_DAYS[8] = {
         hint: "昨日から熱があって、のどが痛いんです。",
         modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>から<ruby>熱<rt>ねつ</rt></ruby>があって、のどが<ruby>痛<rt>いた</rt></ruby>いんです。",
         modelPlain: "昨日から熱があって、のどが痛いんです。",
-        requiredGroups: [["きのうから", "昨日から"], ["ねつがあって", "熱があって"], ["のどがいたいんです", "のどが痛いんです"]],
+        requiredGroups: [["きのうから", "昨日から"], ["ねつがあって", "熱があって"], ["のどが痛い", "のども痛い", "喉が痛い", "喉も痛い", "のどがいたい", "のどもいたい"]],
         traps: []
       },
       {
@@ -1117,7 +1117,7 @@ window.JISSEN_DAYS[8] = {
         hint: "昨日からお腹が痛くて、食欲がないんです。",
         modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>からお<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くて、<ruby>食欲<rt>しょくよく</rt></ruby>がないんです。",
         modelPlain: "昨日からお腹が痛くて、食欲がないんです。",
-        requiredGroups: [["おなかがいたくて", "お腹が痛くて"], ["しょくよくがないんです", "食欲がないんです"]],
+        requiredGroups: [["昨日から", "きのうから"], ["お腹が痛くて", "お腹が痛いんで", "お腹が痛いので", "お腹が痛いから", "おなかがいたくて", "おなかがいたいんで", "おなかがいたいので", "おなかがいたいから"], ["食欲がない", "食欲がありません", "しょくよくがない", "しょくよくがありません"]],
         traps: []
       },
       {
@@ -1131,11 +1131,11 @@ window.JISSEN_DAYS[8] = {
       },
       {
         id: "ar10", round: "Vòng 2 · Bài 15 Khám bệnh & Thuốc",
-        vi: "Tôi bị cảm đấy. Hôm nay đừng vào bồn tắm nhé.",
-        hint: "風邪なんです。今日はお風呂に入らないでください。",
-        modelHtml: "<ruby>風邪<rt>かぜ</rt></ruby>なんです。<ruby>今日<rt>きょう</rt></ruby>はお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないでください。",
-        modelPlain: "風邪なんです。今日はお風呂に入らないでください。",
-        requiredGroups: [["かぜなんです", "風邪なんです"], ["おふろ", "お風呂"], ["はいらないでください", "入らないでください"]],
+        vi: "Bác sĩ dặn: Bạn bị cảm rồi, hôm nay đừng ngâm bồn nhé.",
+        hint: "風邪ですから、今日はお風呂に入らないでください。",
+        modelHtml: "<ruby>風邪<rt>かぜ</rt></ruby>ですから、<ruby>今日<rt>きょう</rt></ruby>はお<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないでください。",
+        modelPlain: "風邪ですから、今日はお風呂に入らないでください。",
+        requiredGroups: [["風邪です", "かぜです", "風邪なので", "かぜなので", "かぜなんです", "風邪なんです"], ["今日", "きょう"], ["おふろ", "お風呂"], ["はいらないでください", "入らないでください"]],
         traps: [
           { pattern: "風邪んです", msg: "Sau danh từ bắt buộc thêm「な」→ 風邪なんです!" }
         ]
@@ -1202,11 +1202,11 @@ window.JISSEN_DAYS[8] = {
       },
       {
         id: "ar17", round: "Vòng 3 · Bài 16 Tư vấn & Thói quen",
-        vi: "Vì nhìn máy tính quá nhiều nên mắt bị đau rồi.",
+        vi: "Vì nhìn máy tính quá nhiều nên giờ tôi đau mắt.",
         hint: "パソコンを見すぎて、目が痛くなりました。",
         modelHtml: "パソコンを<ruby>見<rt>み</rt></ruby>すぎて、<ruby>目<rt>め</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くなりました。",
         modelPlain: "パソコンを見すぎて、目が痛くなりました。",
-        requiredGroups: [["ぱそこん", "パソコン"], ["みすぎて", "見すぎて", "みすぎたので", "見すぎたので", "みすぎたから", "見すぎたから"], ["めがいたくなりました", "目が痛くなりました"]],
+        requiredGroups: [["ぱそこん", "パソコン"], ["みすぎて", "見すぎて", "みすぎたので", "見すぎたので", "みすぎたから", "見すぎたから"], ["めがいたくなりました", "目が痛くなりました", "目が痛いです", "目が痛いんです", "めがいたいです", "めがいたいんです"]],
         traps: [
           { pattern: "パスコン", msg: "Sai Katakana! Máy tính cá nhân là「パソコン」!" }
         ]

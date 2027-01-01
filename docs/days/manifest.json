@@ -1,5 +1,5 @@
 {
-  "appVersion": "20270101v32",
+  "appVersion": "20270101v33",
   "days": [
     {
       "day": 1,
@@ -40,6 +40,12 @@
       "day": 8,
       "file": "day_008.js",
       "title": "Vá Lỗi Âm Đọc Ngày 07 · Cơ Thể, Khám Bệnh & Thói Quen Sức Khỏe (Bài 15–16)",
+      "summary": { "done": 0, "total": 128, "pct": 0 }
+    },
+    {
+      "day": 9,
+      "file": "day_009.js",
+      "title": "Thăm nhà, tặng quà và kể lại điều đã nghe · Bài 17–18",
       "summary": { "done": 0, "total": 128, "pct": 0 }
     }
   ]

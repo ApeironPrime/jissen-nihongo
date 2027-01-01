@@ -1062,7 +1062,7 @@ window.JISSEN_DAYS[7] = {
         hint: "この飲み物は苦くて、ちょっと苦手です。",
         modelHtml: "この<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>は<ruby>苦<rt>にが</rt></ruby>くて、ちょっと<ruby>苦手<rt>にがて</rt></ruby>です。",
         modelPlain: "この飲み物は苦くて、ちょっと苦手です。",
-        requiredGroups: [["のみもの", "飲み物"], ["にがくて", "苦くて"], ["にがて", "苦手"]],
+        requiredGroups: [["のみもの", "飲み物"], ["にがくて", "苦くて", "苦いので", "にがいので", "苦いから", "にがいから"], ["にがて", "苦手"]],
         traps: [
           { pattern: "苦い手", msg: "苦手 (にがて) viết liền, cấm chèn い vào giữa thành 苦い手!" },
           { pattern: "苦っくて", msg: "Chia thể て tính từ い là 苦くて, không thêm xúc âm っ!" }

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20270101v32";
+  const APP_VERSION = "20270101v33";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -931,9 +931,9 @@
     if (/今日中(食べ|たべ|準備|じゅんび|確認|かくにん|報告|ほうこく|連絡|れんらく|出|だ|送|おく|終わ|おわ|しま|やり)/.test(halfDigits)) {
       warnings.push("Thiếu trợ từ「に」chỉ hạn chót! Phải nói「今日中に + V」(hoàn thành V nội trong hôm nay)!");
     }
-    // 16. IME homophone 置く for 遅く & missing long vowel in 申し訳 (from Day 07 vd20)
+    // 16. Confusion between 置く and 遅く & missing long vowel in 申し訳 (from Day 07 vd20)
     if (/置くなっ/.test(halfDigits)) {
-      warnings.push("Lỗi chữ Hán đồng âm IME!「置く」(おく = đặt/để), còn đến muộn phải là「遅くなって」(おそくなって)!");
+      warnings.push("Nhầm từ!「置く」(おく = đặt/để), còn đến muộn phải là「遅くなって」(おそくなって)!");
     }
     if (/もし訳|もしわけ/.test(halfDigits)) {
       warnings.push("Thiếu trường âm「う」! Xin lỗi trang trọng là「申し訳ありません」(もうしわけありません), không phải もしわけ!");
@@ -970,6 +970,8 @@
     ["遅く", "置く"],
     ["上司", "掃除"],
     ["数字", "掃除"],
+    ["会わ", "合わ"],
+    ["お待ち", "お持ち"],
   ];
 
   function hasConfusableKanjiConflict(rawInput, targets) {
@@ -1008,6 +1010,10 @@
       normalizeJp(inputStr).includes(normalizeJp(tokenStr)) ||
       normalizeJpEquiv(inputStr).includes(normalizeJpEquiv(tokenStr))
     );
+  }
+
+  function isPureHiragana(raw) {
+    return /^[ぁ-ゖー]+$/.test(normalizeJp(raw));
   }
 
   function hasKanji(str) {
@@ -2352,8 +2358,8 @@
      CA 2 — 90p · Grammar & Conjugation
      ------------------------------------------------------------------------ */
   function diagnoseGrammarMistake(userRaw, drill) {
-    if (/hiragana thuần/i.test((drill && drill.target) || "") && hasKanji(userRaw)) {
-      return "Câu này khóa âm đọc — hãy gõ bằng Hiragana thuần (không bấm Space đổi sang chữ Hán)!";
+    if (/hiragana thuần/i.test((drill && drill.target) || "") && !isPureHiragana(userRaw)) {
+      return "Bài này kiểm tra âm đọc. Hãy gõ bằng Hiragana, không đổi sang Kanji hoặc Katakana.";
     }
     const u = normalizeJp(userRaw);
     const ansList = (drill.accepted || []).map((a) => normalizeJp(a));
@@ -2853,7 +2859,9 @@
       if (!normalizeJp(raw)) return;
       const requiresPureHiragana = /hiragana thuần/i.test(currentDrill.target || "");
       const drillTargets = [stripRubyHtml(currentDrill.display || ""), ...(currentDrill.accepted || [])].filter(Boolean);
-      const ok = requiresPureHiragana && hasKanji(raw) ? false : matchesAcceptedList(raw, drillTargets);
+      const ok = requiresPureHiragana
+        ? isPureHiragana(raw) && drillTargets.some((t) => normalizeJp(t) === normalizeJp(raw))
+        : matchesAcceptedList(raw, drillTargets);
 
       if (grammarNeedsCorrection) {
         if (ok) {
