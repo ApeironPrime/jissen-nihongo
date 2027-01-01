@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20261231v30";
+  const APP_VERSION = "20270101v31";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -579,7 +579,11 @@
     ["登り", "のぼり"], ["登っ", "のぼっ"], ["登る", "のぼる"],
     ["住み", "すみ"], ["住む", "すむ"],
     ["その後", "そのあと"], ["の後で", "のあとで"], ["の後", "のあと"], ["後で", "あとで"],
-    ["の前に", "のまえに"], ["の前に", "のまえに"], ["前に", "まえに"], ["の前", "のまえ"],
+    ["た後で", "たあとで"], ["だ後で", "だあとで"], ["た後", "たあと"], ["だ後", "だあと"],
+    ["の前に", "のまえに"], ["る前に", "るまえに"], ["る前", "るまえ"], ["前に", "まえに"], ["の前", "のまえ"],
+    ["ない時", "ないとき"], ["い時", "いとき"], ["る時", "るとき"], ["た時", "たとき"], ["だ時", "だとき"], ["な時", "なとき"], ["の時", "のとき"],
+    ["過ぎる", "すぎる"], ["過ぎて", "すぎて"], ["過ぎた", "すぎた"], ["過ぎない", "すぎない"], ["過ぎ", "すぎ"],
+    ["良い", "いい"],
     ["行く", "いく"], ["行き", "いき"], ["行っ", "いっ"], ["行か", "いか"], ["行け", "いけ"], ["行こ", "いこ"],
     ["来る", "くる"], ["来ます", "きます"], ["来まし", "きまし"], ["来て", "きて"], ["来た", "きた"], ["来ない", "こない"], ["来ましょ", "きましょ"],
     ["見に行く", "みにいく"], ["見る", "みる"], ["見せて", "みせて"], ["見せ", "みせ"], ["見ま", "みま"], ["見て", "みて"], ["見た", "みた"],
@@ -825,12 +829,21 @@
       .replace(/(\d+)人/g, "$1にん")
       .replace(/(\d+)間/g, "$1かん")
       .replace(/(\d+)度/g, "$1ど");
-    // 4. Canonicalize longest-first Kanji <-> Kana pairs (static + dynamic from current day's ruby)
+    // 4. Pre-canonicalize common grammar-kanji suffixes so compound pairs like 見すぎ match 見過ぎて
+    s = s
+      .replace(/([ただ])後で/g, "$1あとで")
+      .replace(/([ただ])後/g, "$1あと")
+      .replace(/る前に/g, "るまえに")
+      .replace(/る前/g, "るまえ")
+      .replace(/(ない|[いるただなの])時/g, "$1とき")
+      .replace(/過ぎ/g, "すぎ")
+      .replace(/良い/g, "いい");
+    // 5. Canonicalize longest-first Kanji <-> Kana pairs (static + dynamic from current day's ruby)
     const pairs = dynamicKanjiPairs.length ? dynamicKanjiPairs : KANJI_KANA_EQUIV;
     for (const [from, to] of pairs) {
       if (s.includes(from)) s = s.split(from).join(to);
     }
-    // 5. Fold Katakana to Hiragana while preserving long vowel mark ー
+    // 6. Fold Katakana to Hiragana while preserving long vowel mark ー
     s = katakanaToHiragana(s);
     return s;
   }
