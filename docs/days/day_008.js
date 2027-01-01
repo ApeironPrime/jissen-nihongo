@@ -1126,7 +1126,7 @@ window.JISSEN_DAYS[8] = {
         hint: "昨日、道で転んで、足が痛いんです。",
         modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>道<rt>みち</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>んで、<ruby>足<rt>あし</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いんです。",
         modelPlain: "昨日、道で転んで、足が痛いんです。",
-        requiredGroups: [["みちでころんで", "道で転んで"], ["あしがいたいんです", "足が痛いんです"]],
+        requiredGroups: [["みちでころんで", "道で転んで", "みちでころんだので", "道で転んだので", "みちでころんだから", "道で転んだから"], ["あしがいたいんです", "足が痛いんです"]],
         traps: []
       },
       {
@@ -1197,7 +1197,7 @@ window.JISSEN_DAYS[8] = {
         hint: "昨日、食べすぎて、お腹が痛いんです。",
         modelHtml: "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>食<rt>た</rt></ruby>べすぎて、お<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いんです。",
         modelPlain: "昨日、食べすぎて、お腹が痛いんです。",
-        requiredGroups: [["たべすぎて", "食べすぎて"], ["おなかがいたい", "お腹が痛い"]],
+        requiredGroups: [["たべすぎて", "食べすぎて", "たべすぎたので", "食べすぎたので", "たべすぎたから", "食べすぎたから"], ["おなかがいたい", "お腹が痛い"]],
         traps: []
       },
       {
@@ -1206,7 +1206,7 @@ window.JISSEN_DAYS[8] = {
         hint: "パソコンを見すぎて、目が痛くなりました。",
         modelHtml: "パソコンを<ruby>見<rt>み</rt></ruby>すぎて、<ruby>目<rt>め</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くなりました。",
         modelPlain: "パソコンを見すぎて、目が痛くなりました。",
-        requiredGroups: [["ぱそこん", "パソコン"], ["みすぎて", "見すぎて"], ["めがいたくなりました", "目が痛くなりました"]],
+        requiredGroups: [["ぱそこん", "パソコン"], ["みすぎて", "見すぎて", "みすぎたので", "見すぎたので", "みすぎたから", "見すぎたから"], ["めがいたくなりました", "目が痛くなりました"]],
         traps: [
           { pattern: "パスコン", msg: "Sai Katakana! Máy tính cá nhân là「パソコン」!" }
         ]
