@@ -1,5 +1,5 @@
 {
-  "appVersion": "20270101v33",
+  "appVersion": "20270102v34",
   "days": [
     {
       "day": 1,
@@ -46,6 +46,12 @@
       "day": 9,
       "file": "day_009.js",
       "title": "Thăm nhà, tặng quà và kể lại điều đã nghe · Bài 17–18",
+      "summary": { "done": 0, "total": 128, "pct": 0 }
+    },
+    {
+      "day": 10,
+      "file": "day_010.js",
+      "title": "Mở Khóa Sơ Cấp 2 · Tự Giới Thiệu Công Sở, Quê Quán & Nhận Diện Người (Bài 1–2)",
       "summary": { "done": 0, "total": 128, "pct": 0 }
     }
   ]

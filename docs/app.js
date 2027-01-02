@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20270101v33";
+  const APP_VERSION = "20270102v34";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
@@ -703,6 +703,31 @@
     ["悪い", "わるい"], ["悪く", "わるく"],
     ["後ろ", "うしろ"], ["入口", "いりぐち"], ["机", "つくえ"], ["音", "おと"], ["熱", "ねつ"],
     ["棚", "たな"], ["扉", "とびら"], ["外", "そと"], ["横", "よこ"],
+    ["真面目", "まじめ"], ["厳しい", "きびしい"], ["厳し", "きびし"],
+    ["怖い", "こわい"], ["怖く", "こわく"], ["怖そう", "こわそう"],
+    ["嬉しい", "うれしい"], ["嬉し", "うれし"],
+    ["頑張る", "がんばる"], ["頑張り", "がんばり"], ["頑張って", "がんばって"],
+    ["眼鏡", "めがね"], ["靴", "くつ"], ["髭", "ひげ"],
+    ["被る", "かぶる"], ["被って", "かぶって"],
+    ["履く", "はく"], ["履いて", "はいて"],
+    ["掛ける", "かける"], ["掛けて", "かけて"],
+    ["生やす", "はやす"], ["生やし", "はやし"],
+    ["見た目", "みため"], ["大勢", "おおぜい"],
+    ["自己紹介", "じこしょうかい"], ["紹介", "しょうかい"], ["出身", "しゅっしん"],
+    ["職場", "しょくば"], ["担当", "たんとう"], ["手続き", "てつづき"], ["一生懸命", "いっしょうけんめい"],
+    ["首都", "しゅと"], ["観光地", "かんこうち"], ["観光客", "かんこうきゃく"], ["高原", "こうげん"],
+    ["恋人", "こいびと"], ["心配", "しんぱい"], ["歌手", "かしゅ"], ["俳優", "はいゆう"],
+    ["引退", "いんたい"], ["上手", "じょうず"], ["演技", "えんぎ"], ["世界中", "せかいじゅう"], ["映画祭", "えいがさい"],
+    ["黄色い", "きいろい"], ["黒い", "くろい"], ["白い", "しろい"], ["青い", "あおい"], ["赤い", "あかい"],
+    ["高い", "たかい"], ["低い", "ひくい"], ["明るい", "あかるい"],
+    ["座る", "すわる"], ["座って", "すわって"], ["立つ", "たつ"], ["立って", "たって"],
+    ["着る", "きる"], ["泣く", "なく"], ["泣いて", "ないて"],
+    ["驚く", "おどろく"], ["驚いて", "おどろいて"],
+    ["呼ぶ", "よぶ"], ["呼んで", "よんで"],
+    ["申す", "もうす"], ["申し", "もうし"],
+    ["川", "かわ"], ["島", "しま"], ["森", "もり"],
+    ["東", "ひがし"], ["西", "にし"], ["南", "みなみ"], ["北", "きた"],
+    ["髪", "かみ"], ["背", "せ"], ["服", "ふく"], ["孫", "まご"], ["娘", "むすめ"], ["歌", "うた"],
   ];
 
   // Exclude numerals, counters, and homophones/multi-reading single kanji where auto-mapping could mask real IME errors
@@ -949,6 +974,18 @@
     if (/(再起動し|試し|使い|食べ|飲み|見|聞き|行き)みて/.test(halfDigits)) {
       warnings.push("Thiếu「て」trong mẫu thử làm「V-て + みます / みてください」(vd: 再起動してみてください / 試してみます)!");
     }
+    // 19. 大切する instead of 大切にする (from Day 09 mq17/vd30)
+    if (/大切(する|します|して|した|しない|しよう)/.test(halfDigits)) {
+      warnings.push("「大切」là tính từ đuôi な, KHÔNG phải động từ する! Muốn nói 'trân trọng' phải dùng「大切にする」, còn 'quan trọng' là「大切だ / 大切です」!");
+    }
+    // 20. するだ instead of plain verb without だ (from Day 09 vd30)
+    if (/するだ(と|から|し|そう)/.test(halfDigits)) {
+      warnings.push("Sau động từ thể thường KHÔNG được chèn「だ」(cấm viết するだ)! Chỉ danh từ và tính từ な mới đi với「だ」!");
+    }
+    // 21. 人に合う instead of 人に会う (IME homophone from Day 09 ar6)
+    if (/(友だち|友達|人|先生|上司|家族|両親|母|父|兄|姉|弟|妹|恋人)に(合う|合わない|合いました|合って)/.test(halfDigits)) {
+      warnings.push("Nhầm chữ Hán đồng âm IME! Gặp gỡ người khác phải dùng「会う / 会わない」(HỘI), còn「合う」(HỢP) là vừa vặn / phù hợp!");
+    }
     return warnings;
   }
 
@@ -972,6 +1009,8 @@
     ["数字", "掃除"],
     ["会わ", "合わ"],
     ["お待ち", "お持ち"],
+    ["呼んで", "読んで"],
+    ["着て", "来て"],
   ];
 
   function hasConfusableKanjiConflict(rawInput, targets) {
@@ -3047,7 +3086,7 @@
                   <button class="rail-item ${active ? "is-active" : ""} js-select-track" data-track-id="${item.id}" type="button">
                     <div>
                       <div class="rail-item-title">${idx + 1}. ${escapeHtml(item.title.replace(/^Track\s+[\d-]+\s*·\s*/, ""))}</div>
-                      <div class="rail-item-meta mono">${escapeHtml(item.file.replace("Y_[", "").replace("].mp3", ""))}</div>
+                      <div class="rail-item-meta mono">${escapeHtml(item.file.replace(/^[XYZ]_\[/, "").replace("].mp3", ""))}</div>
                     </div>
                     <span class="rail-dot ${done ? "is-done" : ""}"></span>
                   </button>

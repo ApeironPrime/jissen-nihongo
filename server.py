@@ -33,6 +33,9 @@ ZIP_A1 = Path(
 ZIP_SC1 = Path(
     r"d:\Student\Languages\Japanese\Thu_vien_Kaiwa_Giao_tiep_Nhat\04_Am_thanh\Am_thanh_Irodori_So_cap_1.zip"
 )
+ZIP_SC2 = Path(
+    r"d:\Student\Languages\Japanese\Thu_vien_Kaiwa_Giao_tiep_Nhat\04_Am_thanh\Am_thanh_Irodori_So_cap_2.zip"
+)
 
 AUDIO_MANIFEST: list[tuple[Path, list[str]]] = [
     (
@@ -130,6 +133,31 @@ AUDIO_MANIFEST: list[tuple[Path, list[str]]] = [
             "Y_[18-10]_kaiwa.mp3",
             "Y_[18-11]_katachi.mp3",
             "Y_[18-13]_kaiwa.mp3",
+        ],
+    ),
+    (
+        ZIP_SC2,
+        [
+            # Day 10 · Irodori Elementary 2, lessons 1–2
+            "Z_[01-01]_kiku1.mp3",
+            "Z_[01-04]_kiku4.mp3",
+            "Z_[01-05]_kaiwa.mp3",
+            "Z_[01-06]_katachi.mp3",
+            "Z_[01-11]_kiku2.mp3",
+            "Z_[01-12]_kiku3.mp3",
+            "Z_[01-13]_kiku4.mp3",
+            "Z_[01-14]_katachi1.mp3",
+            "Z_[01-15]_katachi2.mp3",
+            "Z_[02-04]_kiku2.mp3",
+            "Z_[02-06]_kiku4.mp3",
+            "Z_[02-07]_katachi1.mp3",
+            "Z_[02-08]_katachi2.mp3",
+            "Z_[02-11]_kiku1.mp3",
+            "Z_[02-13]_kiku3.mp3",
+            "Z_[02-14]_kiku4.mp3",
+            "Z_[02-15]_katachi.mp3",
+            "Z_[02-18]_kaiwa.mp3",
+            "Z_[02-19]_katachi.mp3",
         ],
     ),
 ]
