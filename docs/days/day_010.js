@@ -41,23 +41,23 @@ window.JISSEN_DAYS[10] = {
     vocabGroups: [
       {
         id: "g1",
-        title: "Nhóm 1 · Tự giới thiệu & Công sở (9 từ)"
+        label: "Nhóm 1 · Tự giới thiệu & Công sở (9 từ)"
       },
       {
         id: "g2",
-        title: "Nhóm 2 · Nỗ lực & Phương hướng (9 từ)"
+        label: "Nhóm 2 · Nỗ lực & Phương hướng (9 từ)"
       },
       {
         id: "g3",
-        title: "Nhóm 3 · Đặc trưng vùng miền (9 từ)"
+        label: "Nhóm 3 · Đặc trưng vùng miền (9 từ)"
       },
       {
         id: "g4",
-        title: "Nhóm 4 · Ngoại hình & Trang phục (9 từ)"
+        label: "Nhóm 4 · Ngoại hình & Trang phục (9 từ)"
       },
       {
         id: "g5",
-        title: "Nhóm 5 · Ấn tượng, Tính cách & Cơ duyên (9 từ)"
+        label: "Nhóm 5 · Ấn tượng, Tính cách & Cơ duyên (9 từ)"
       }
     ],
     vocabDeck: [
@@ -1580,27 +1580,27 @@ window.JISSEN_DAYS[10] = {
       {
         group: "着る（きる · Nhóm 2）",
         rule: "Mặc từ vai xuống thân trên",
-        examples: "シャツを着ている人 / ワンピースを着ている人"
+        examples: ["シャツを着ている人", "ワンピースを着ている人"]
       },
       {
         group: "はく（履く · Nhóm 1）",
         rule: "Đi/mặc từ eo trở xuống",
-        examples: "くつをはいている人 / ズボンをはいている人"
+        examples: ["くつをはいている人", "ズボンをはいている人"]
       },
       {
         group: "かぶる（被る · Nhóm 1）",
         rule: "Đội lên đầu",
-        examples: "帽子をかぶっている人"
+        examples: ["帽子をかぶっている人"]
       },
       {
         group: "かける（掛ける · Nhóm 2）",
         rule: "Đeo vật có gọng móc",
-        examples: "めがねをかけている人"
+        examples: ["めがねをかけている人"]
       },
       {
         group: "する / はやす",
         rule: "Phụ kiện nhỏ / để râu",
-        examples: "ネクタイをしている人 / ピアスをしている人 / ひげをはやしている人"
+        examples: ["ネクタイをしている人", "ピアスをしている人", "ひげをはやしている人"]
       }
     ],
     corePatterns: [

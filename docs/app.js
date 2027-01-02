@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "20270102v34";
+  const APP_VERSION = "20270102v35";
   let DATA = null;
   let currentDayNum = 1;
   let availableDays = [];
