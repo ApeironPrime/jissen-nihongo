@@ -38,7 +38,8 @@ Tài liệu này là chốt chặn bắt buộc phải kiểm tra bằng script 
 - **Tách phông chữ JP/VN tuyệt đối:** Mọi chữ tiếng Việt (nhất là nguyên âm dấu chồng `ố, ệ, ự, ắ, ẫ, ứ`) **bắt buộc** dùng `--font-ui` (`Chakra Petch`); `--font-jp` (`Shippori Mincho`) chỉ áp dụng riêng cho ký tự tiếng Nhật (`renderMixedJpText()` / `.hv-kanji`), tuyệt đối cấm đặt cả dòng tiếng Việt lẫn tiếng Nhật vào `.jp`.
 
 ## 6. Định Lượng Theo Lịch Học Đại Học: Ngày Thường (`102 mục`) vs Cuối Tuần (`200 mục`)
-Giữ nguyên kỷ luật **1 ngày = 1 bài hoàn chỉnh đủ 4 Ca** khớp lịch học đại học 31 tiết/tuần (nặng T2–T6, trống hoàn toàn T7–CN). Bộ đếm `computeCompletion()` trong `docs/app.js` đọc động theo `.length` của từng mảng nên tương thích trực tiếp cả 2 cấu hình mà không cần sửa mã ứng dụng.
+- **Mốc kích hoạt tự động:** **Từ Thứ Hai `18/01/2027`** (ngày bắt đầu học kỳ mới theo thời khóa biểu 31 tiết/tuần đã gửi). Trước mốc này (đợt nghỉ hiện tại đến hết `17/01/2027`), giữ nguyên cấu hình chuẩn **`128 mục/ngày`**. Khi soạn mỗi ngày mới từ `18/01/2027` trở đi, **tự kiểm tra thứ trong tuần** theo ngày thực tế để chọn đúng `102 mục` (T2–T6) hay `200 mục` (T7–CN); khi người học báo có đợt nghỉ dài mới sẽ tạm quay về chế độ nghỉ.
+- Giữ nguyên kỷ luật **1 ngày = 1 bài hoàn chỉnh đủ 4 Ca** khớp lịch học đại học 31 tiết/tuần (nặng T2–T6, trống hoàn toàn T7–CN). Bộ đếm `computeCompletion()` trong `docs/app.js` đọc động theo `.length` của từng mảng nên tương thích trực tiếp cả 2 cấu hình mà không cần sửa mã ứng dụng.
 
 | Ca học | Ngày thường (Thứ 2 – Thứ 6 · **`102 mục`**) | Cuối tuần (Thứ 7 & Chủ Nhật · **`200 mục`**) |
 | :--- | :--- | :--- |
